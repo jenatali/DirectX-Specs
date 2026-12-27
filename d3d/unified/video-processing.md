@@ -801,7 +801,7 @@ typedef struct D3D12_VIDEO_PROCESS_INPUT_STREAM_DESC1
 
 [`ConfigurationLUT`](#d3d12-video-process-lut-transform-configuration)
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:47:authored:configuration -->Configures LUT processing for this input. See the [restrictions on reference-only encoder picture scaling](#source-s08-032).<!-- d3d12-review-inline:end:video-processing:retailvideo621:47:authored:configuration --></ins>
+<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:47:authored:configuration -->Configures LUT processing for this input. For [reference-only encoder picture scaling](#source-s08-032), set `ConfigFlags` to `D3D12_VIDEO_PROCESS_LUT_TRANSFORM_CONFIGURATION_FLAG_NONE`.<!-- d3d12-review-inline:end:video-processing:retailvideo621:47:authored:configuration --></ins>
 
 <a id="d3d12-video-process-lut-transform-configuration"></a>
 
@@ -1108,7 +1108,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE2
 
 ## Processor creation and immutable reflection
 
-<ins><!-- d3d12-review-inline:begin:video-processing:architecture:0:authored:dpb-creation -->See [processor creation restrictions for scaling reference-only DPB pictures](#source-s08-032).<!-- d3d12-review-inline:end:video-processing:architecture:0:authored:dpb-creation --></ins>
+<ins><!-- d3d12-review-inline:begin:video-processing:architecture:0:authored:dpb-creation -->For [reference-only DPB scaling](#source-s08-032), use opaque alpha fill and disable orientation, filters, deinterlacing, alpha blending, luma keying, automatic processing and LUT processing.<!-- d3d12-review-inline:end:video-processing:architecture:0:authored:dpb-creation --></ins>
 
 <a id="create-video-processor"></a>
 
@@ -1861,7 +1861,7 @@ where:
 - Ap = The planar alpha value
 - Ae = The palette-entry alpha value, or 1.0 (palette-entry alpha values apply only to palettized color formats)
 
-<ins><!-- d3d12-review-inline:begin:video-process:N-blend-qualification:0:authored:migration-3f4d89dda8f3eb4b-0 -->The expression describes blending, not the precision, rounding, saturation or color space conversion rules. The palette term applies only where the resource format is supported. For linear-light blending with lookup tables, see [ProcessFrames2](#process-frames2).<!-- d3d12-review-inline:end:video-process:N-blend-qualification:0:authored:migration-3f4d89dda8f3eb4b-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-process:N-blend-qualification:0:authored:migration-3f4d89dda8f3eb4b-0 -->The expression describes blending, not the precision, rounding, saturation or color space conversion rules. The palette term applies only where the resource format is supported. With [lookup tables](#process-frames2), the processor converts the 3D LUT output to linear light if necessary before blending.<!-- d3d12-review-inline:end:video-process:N-blend-qualification:0:authored:migration-3f4d89dda8f3eb4b-0 --></ins>
 
 <a id="d3d12-video-process-input-stream-arguments"></a>
 
@@ -2096,7 +2096,7 @@ void ProcessFrames(
 
 Records a video processing operation to the command list, operating on one or more input samples and writing the result to an output surface.
 
-<ins><!-- d3d12-review-inline:begin:video-process:N-process-forward:0:authored:migration-ff7cbe5647d14044-0 -->See [Common processing argument rules](#process-argument-rules).<!-- d3d12-review-inline:end:video-process:N-process-forward:0:authored:migration-ff7cbe5647d14044-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-process:N-process-forward:0:authored:migration-ff7cbe5647d14044-0 -->Supply one input argument per [input stream description](#process-argument-rules), in processor creation order.<!-- d3d12-review-inline:end:video-process:N-process-forward:0:authored:migration-ff7cbe5647d14044-0 --></ins>
 
 #### Parameters
 
@@ -2139,7 +2139,7 @@ void ProcessFrames1(
 
 Records a video processing operation to the command list, operating on one or more input samples and writing the result to an output surface. This version of the method supports changing the [D3D12_VIDEO_FIELD_TYPE](#d3d12-video-field-type) for each call, unlike [ID3D12VideoProcessCommandList::ProcessFrames](#process-frames).
 
-<ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:19:authored:revision -->See [Common processing argument rules](#process-argument-rules).<!-- d3d12-review-inline:end:video-processing:destination-20261218:19:authored:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:19:authored:revision -->Supply one input argument per [input stream description](#process-argument-rules), in processor creation order.<!-- d3d12-review-inline:end:video-processing:destination-20261218:19:authored:revision --></ins>
 
 #### Parameters
 
@@ -2179,7 +2179,7 @@ void ProcessFrames2(
 
 #### Behavior
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:15:authored:frames -->Records a [video processing operation](#process-frames1) with per-stream LUT arguments. The [common processing argument rules](#process-argument-rules) apply.<!-- d3d12-review-inline:end:video-processing:retailvideo621:15:authored:frames --></ins>
+<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:15:authored:frames -->Records a [video processing operation](#process-frames1) with per-stream LUT arguments. Supply one input argument per [input stream description](#process-argument-rules), in processor creation order.<!-- d3d12-review-inline:end:video-processing:retailvideo621:15:authored:frames --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-processing:video-predicate621:0:authored:unconfirmed-lut -->The effect of [predication on frame processing and LUT updates](counters-queries-and-predication.md#process-frames2-predication) is unconfirmed.<!-- d3d12-review-inline:end:video-processing:video-predicate621:0:authored:unconfirmed-lut --></ins>
 

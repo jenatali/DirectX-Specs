@@ -401,7 +401,7 @@ Since the Hull Shader has multiple phases, each of which can be instanced (e.g. 
 
 <ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:20:modified:revision -->The generated shader code also outputs intermediate values for the [domain shader](#domain-shader), up to 12 additional values for a quad patch. For example, the ratio of unrounded to rounded factors can be used for blending with pow2 partitioning.<!-- d3d12-review-inline:end:tessellation:destination-20261218:20:modified:revision --></ins>
 
-Further information about how Tessellation Factors are interpreted is in [TessFactor Interpretation](#tessellation-factor-interpretation). <ins><!-- d3d12-review-inline:begin:tessellation:architecture:1:authored:views -->For consistent topology across views, see [Tessellation factor selection](vertex-processing.md#geometry-view-tessellation).<!-- d3d12-review-inline:end:tessellation:architecture:1:authored:views --></ins>
+Further information about how Tessellation Factors are interpreted is in [TessFactor Interpretation](#tessellation-factor-interpretation). <ins><!-- d3d12-review-inline:begin:tessellation:architecture:1:authored:views -->To keep [topology consistent across views](vertex-processing.md#geometry-view-tessellation), compute the same tessellation factors for every view.<!-- d3d12-review-inline:end:tessellation:architecture:1:authored:views --></ins>
 
 <a id="tri-tessellation-factors"></a>
 

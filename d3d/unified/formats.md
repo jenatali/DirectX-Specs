@@ -539,7 +539,7 @@ For non-multisampled 2D and 2D array views of a planar video format, `PlaneSlice
 
 For the formats in the table above, plane 0 contains full-resolution luma. An `R8` or `R16` view reads a single component from the selected plane. For `NV12`, `NV11`, `P010` and `P016`, a two-channel view of plane 1 maps U to R and V to G. The listed formats support SRVs, RTVs and UAVs subject to [format support](#support) and the UAV-only restriction in the table.
 
-At resource creation, the luma width and height must be multiples of the horizontal and vertical subsampling factors, respectively. The runtime rejects resource dimensions that would give a fractional chroma width or height. See [copyable plane layouts](resource-operations.md#plane-copy-layouts) for transfer formats and pitches.
+At resource creation, the luma width and height must be multiples of the horizontal and vertical subsampling factors, respectively. The runtime rejects resource dimensions that would give a fractional chroma width or height. See [planar texture footprints](resources.md#plane-copy-layouts) for transfer formats and pitches.
 
 
 ##### Planar YUV 4:2:0
@@ -767,6 +767,35 @@ typedef struct D3D12_FEATURE_DATA_FORMAT_INFO
 [`PlaneCount`](#planes)
 
 [out] The number of logical planes in the specified format.
+
+<a id="dxgi-sample-desc"></a>
+
+### DXGI_SAMPLE_DESC
+
+Resources and graphics pipelines use `DXGI_SAMPLE_DESC` to specify the number of samples per pixel and the sample pattern. For the default single-sample configuration, set `Count` to 1 and `Quality` to 0.
+
+```cpp
+typedef struct DXGI_SAMPLE_DESC {
+  UINT Count;
+  UINT Quality;
+} DXGI_SAMPLE_DESC;
+```
+
+#### Members
+
+`Count`
+
+The number of multisamples per pixel.
+
+`Quality`
+
+A zero-based quality level index or a special sample pattern selector. To determine the supported indices, query [`D3D12_FEATURE_MULTISAMPLE_QUALITY_LEVELS`](#d3d12-feature-data-multisample-quality-levels) for the format and `Count`. An index must be less than `NumQualityLevels`.
+
+D3D12 defines [standard and center sample patterns](rasterization.md#sample-patterns) only for 1, 2, 4, 8 and 16 samples per pixel. When the format supports one of these counts, the application can use `D3D12_STANDARD_MULTISAMPLE_PATTERN` (`0xffffffff`) or `D3D12_CENTER_MULTISAMPLE_PATTERN` (`0xfffffffe`) instead of a quality level index. The first selects the standard sample positions. The second places all samples at the pixel center.
+
+Devices can support other sample counts. For example, if the device reports `NumQualityLevels` greater than zero for 32 samples per pixel, the application must use a quality level index for that count. Neither special selector is valid.
+
+For a graphics pipeline with no render targets or depth/stencil attachment, see [Sample configuration without output attachments](pipeline-state.md#no-output-samples).
 
 ### D3D12_MULTISAMPLE_QUALITY_LEVEL_FLAGS
 

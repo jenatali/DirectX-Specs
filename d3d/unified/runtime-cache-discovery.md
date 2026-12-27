@@ -95,7 +95,7 @@ bool IsPsdbCompatible(
 
 <ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:18:modified:revision -->If the runtime obtains a registered application during device cache initialization, it must read the description with [GetDesc](shader-cache-registration.md#id3dshadercacheapplication-getdesc). Failure of this call or of the required driver ABI query can propagate instead of triggering the filename fallback of [initial identity resolution](#effective-identity). Allocation failures outside the unsuccessful-open result handling can also fail initialization with `E_OUTOFMEMORY`.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:18:modified:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:cache-discovery:lifetime:0:authored:migration-0e5d7ba021aa04e5-0 -->The runtime copies the configuration, identity strings and selected path during initialization. Strings returned by the catalog follow the [registration object lifetime](shader-cache-registration.md#id3dshadercachecomponent-getprecompiledcachepath). The device retains the opened session for its lifetime. Changes to registration or driver compatibility information affect subsequent initializations.<!-- d3d12-review-inline:end:cache-discovery:lifetime:0:authored:migration-0e5d7ba021aa04e5-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:cache-discovery:lifetime:0:authored:migration-0e5d7ba021aa04e5-0 -->During initialization, the runtime copies the configuration, the identity strings owned by the [application object](shader-cache-registration.md#id3dshadercacheapplication-getdesc) and the path owned by the [component](shader-cache-registration.md#id3dshadercachecomponent-getprecompiledcachepath). The device retains the opened session for its lifetime. Changes to registration or driver compatibility information affect subsequent initializations.<!-- d3d12-review-inline:end:cache-discovery:lifetime:0:authored:migration-0e5d7ba021aa04e5-0 --></ins>
 
 <ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:19:modified:revision -->See [Control scope and failure ordering](shader-delivery-and-caching.md#cache-control-scope) for the per-device effects of [ShaderCacheControl](shader-delivery-and-caching.md#id3d12device9-shadercachecontrol) and shared cache clearing.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:19:modified:revision --></ins>
 
@@ -156,9 +156,7 @@ by operations in progress and existing objects unchanged.<!-- d3d12-review-inlin
 
 `pSession`
 
-<ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:psdb-621:9:authored:edit-29 -->[in, optional] A session satisfying the [explicit session requirements](shader-delivery-and-caching.md#psdb-subobject).
-Null clears the override, even without explicit PSDB support or a configured
-application identity.<!-- d3d12-review-inline:end:runtime-cache-discovery:psdb-621:9:authored:edit-29 --></ins>
+<ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:psdb-621:9:authored:edit-29 -->[in, optional] A session in any of the four modes. A non-null session requires [explicit PSDB support](shader-delivery-and-caching.md#explicit-psdbs) and an application identity configured before device creation. Null clears the override even if either requirement is unmet.<!-- d3d12-review-inline:end:runtime-cache-discovery:psdb-621:9:authored:edit-29 --></ins>
 
 `Flags`
 
@@ -510,7 +508,7 @@ typedef HRESULT (APIENTRY CALLBACK *PFND3D12DDI_SHADERCACHEGETVALUE_CB_0114)(
 
 `Flags`
 
-<ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:49:modified:revision -->`D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_NONE` is zero. `D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_STORED_VALUES_ONLY` is `0x1`. `D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_0118_PSDB_MISS_EXPECTED` (`0x2`) marks the lookup as optional for [creation statistics](#device-state-object-statistics). It does not change the selected cache slots. Unrecognized get flags return `E_INVALIDARG`. See [lookup order](#compiled-value-lookup) for the effect of `STORED_VALUES_ONLY`.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:49:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:49:modified:revision -->`D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_NONE` is zero. `D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_STORED_VALUES_ONLY` (`0x1`) skips the precompiled slot in the [lookup order](#compiled-value-lookup). `D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_0118_PSDB_MISS_EXPECTED` (`0x2`) marks the lookup as optional for [creation statistics](#device-state-object-statistics). It does not change the selected cache slots. Unrecognized get flags return `E_INVALIDARG`.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:49:modified:revision --></ins>
 
 `pObjectCode`
 
@@ -594,7 +592,7 @@ typedef HRESULT(APIENTRY CALLBACK *PFND3D12DDI_SHADERCACHESTOREVALUE_CB_0114)(
 
 `pObjectCode`
 
-<ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:61:modified:revision -->[in] Object code is required. Each supplied value descriptor must identify a non-null buffer containing a nonempty value.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:61:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:61:modified:revision -->[in] Object code is required. Each supplied `D3D12DDI_SHADER_CACHE_VALUE` must identify a non-null buffer containing a nonempty value.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:61:modified:revision --></ins>
 
 `pCompilerMetadata`
 

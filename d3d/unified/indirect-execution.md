@@ -74,7 +74,7 @@ Exactly one work argument is required, and it must be the last argument descript
 | `DRAW_INDEXED` | Graphics | [`DrawIndexedInstanced`](vertex-processing.md#drawindexedinstanced) | [Draw state](vertex-processing.md#recording-requirements), [graphics pipeline](pipeline-state.md#graphics-description) |
 | `DISPATCH` | Compute | [`Dispatch`](compute.md#dispatch) | [Compute stage](compute.md#stage-model), [grid dimensions](compute.md#shared-grid-limits) |
 | `DISPATCH_MESH` | Graphics | [`DispatchMesh`](amplification-and-mesh-shaders.md#dispatchmesh) | [Mesh shader tier and shader requirements](amplification-and-mesh-shaders.md#availability), [amplification shader payload and child grid](amplification-and-mesh-shaders.md#payload-and-amplification), [common grid limits](compute.md#shared-grid-limits) |
-| `DISPATCH_RAYS` | Compute | [`DispatchRays`](raytracing-pipelines.md#id3d12graphicscommandlist4dispatchrays) | [Raytracing tier 1.1](devices-and-capabilities.md#d3d12_raytracing_tier), [descriptor and shader table limits](raytracing-pipelines.md#d3d12_dispatch_rays_desc) |
+| `DISPATCH_RAYS` | Compute | [`DispatchRays`](raytracing-pipelines.md#id3d12graphicscommandlist4dispatchrays) | [Raytracing tier 1.1](devices-and-capabilities.md#d3d12_raytracing_tier), [dispatch dimensions and shader table limits](raytracing-pipelines.md#d3d12_dispatch_rays_desc) |
 
 <a id="indirect-argument-desc"></a>
 
@@ -164,7 +164,7 @@ Each record stores only the payload for each argument description, not the descr
 | `DISPATCH_MESH` | [`D3D12_DISPATCH_MESH_ARGUMENTS`](#mesh-arguments) | 12 |
 | `INCREMENTING_CONSTANT` | [No argument buffer payload](#incrementing-constant) | 0 |
 
-Argument offsets are the prefix sum of these payload sizes in descriptor order. There is no implicit alignment gap between arguments, including before an eight-byte GPU virtual address. [`ByteStride`](#command-signature-desc) must be four-byte aligned and at least the sum of the payload sizes. Additional bytes may occur after the argument payload and before the next record.
+Each argument offset is the sum of the payload sizes of the preceding entries in `pArgumentDescs`. There is no implicit alignment gap between arguments, including before an eight-byte GPU virtual address. [`ByteStride`](#command-signature-desc) must be four-byte aligned and at least the sum of the payload sizes. Additional bytes may occur after the argument payload and before the next record.
 
 ### Vertex and index buffer arguments
 
@@ -662,7 +662,7 @@ The root constant parameters at indices 2 and 6 must each have at least one valu
 
 ## Driver and hardware responsibilities
 
-The runtime translates [CreateCommandSignature](#createcommandsignature) inputs into `D3D12DDIARG_CREATE_COMMAND_SIGNATURE_0001`. The DDI descriptor uses a driver root signature handle and resolved node mask.
+The runtime translates [CreateCommandSignature](#createcommandsignature) inputs into `D3D12DDIARG_CREATE_COMMAND_SIGNATURE_0001`. The DDI structure contains the driver root signature handle and the resolved node mask.
 
 The `_0001` command signature creation DDIs and unversioned `PFND3D12DDI_EXECUTE_INDIRECT`, implementing [ExecuteIndirect](#executeindirect), are also used for ray dispatch, mesh dispatch and incrementing constant arguments.
 

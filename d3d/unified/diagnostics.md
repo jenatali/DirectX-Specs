@@ -1841,15 +1841,15 @@ Array of message IDs to allow or deny. Array must have at least *NumIDs* members
 
 A storage filter is applied when a message is produced. A message denied by it is not stored. A retrieval filter selects among already stored messages. Changing it does not delete them and does not retroactively change storage filter counters. Debug text (`OutputDebugString`) and break processing follow the storage filters, not the retrieval filters.
 
-For a filter descriptor, an empty allow list accepts all messages. A nonempty allow list accepts a message matching any listed category, severity or ID (OR, not AND). A match in any deny list rejects the message even if an allow entry matches. Thus an entirely empty filter permits all messages. Each nonzero `NumCategories`, `NumSeverities` or `NumIDs` requires an array of at least that many elements. Zero-count arrays are not read.
+An empty allow list accepts all messages. A nonempty allow list accepts a message matching any listed category, severity or ID (OR, not AND). A match in any deny list rejects the message even if an allow entry matches. Thus an entirely empty filter permits all messages. Each nonzero `NumCategories`, `NumSeverities` or `NumIDs` requires an array of at least that many elements. Zero-count arrays are not read.
 
 The top of a filter stack is the most recently pushed filter. `AddStorageFilterEntries` and `AddRetrievalFilterEntries` add the supplied entries to the top filter's allow and deny lists. If the stack is empty, they create its first filter.
 
-Push-empty creates a new permissive top. Push copy duplicates the current top. Push filter copies the supplied descriptor and arrays. The caller retains its input storage. Clear empties the top filter without popping it. Pop restores the preceding top. Popping an empty stack has no effect. An empty stack has no filtering restriction of its own. Stack size getters count filters, not bytes.
+Push-empty creates a new permissive top. Push copy duplicates the current top. Push filter copies the supplied filter and its arrays. The caller retains its input storage. Clear empties the top filter without popping it. Pop restores the preceding top. Popping an empty stack has no effect. An empty stack has no filtering restriction of its own. Stack size getters count filters, not bytes.
 
 By default, the debug layer's storage filter suppresses `INFO` messages. Without preexisting system or tool filters, the storage stack starts with that one default filter and the retrieval stack starts empty. Break conditions start disabled and debug output starts unmuted. System or tool settings can change these initial filters and the effective diagnostic behavior.
 
-For the methods that add filter entries or push a supplied filter, a null descriptor, or a null list pointer with a nonzero list count, is invalid and returns `E_INVALIDARG`. A failed push does not establish a new top filter.
+Methods that add filter entries or push a supplied filter return `E_INVALIDARG` for a null filter pointer or a null list pointer with a nonzero list count. A failed push does not establish a new top filter.
 
 Muting debug output suppresses debug text and callbacks registered with `NONE`, which are filtered like debug text. It does not affect configured breaks, storage, retrieval or callbacks registered with `IGNORE_FILTERS`.
 
@@ -2023,7 +2023,7 @@ Add storage filter entries to the top of the storage filter stack.
 
 [`pFilter`](#d3d12-info-queue-filter)
 
-[in] Pointer to one filter descriptor; its counted member arrays specify the entries to add.
+[in] Pointer to the filter whose arrays specify the entries to add.
 
 ##### Return values
 
@@ -2205,7 +2205,7 @@ Add retrieval filter entries to the top of the retrieval filter stack.
 
 [`pFilter`](#d3d12-info-queue-filter)
 
-[in] Pointer to one filter descriptor; its counted member arrays specify the entries to add.
+[in] Pointer to the filter whose arrays specify the entries to add.
 
 ##### Return values
 

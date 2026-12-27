@@ -1043,7 +1043,7 @@ for use as a UAV with a local access pattern in the next pass.
 
 `ENDING_ACCESS_RESOLVE` resolves a multisampled surface at the end of the render pass. A tile-based renderer can perform the resolve while the samples are still in tile memory.
 
-A render pass resolve always requires a separate destination resource, even when [ResolveSubresourceRegion](resource-operations.md#resolvesubresourceregion) permits an in-place operation. At the end of the pass the destination must be in `RESOLVE_DEST` state with legacy barriers or have the required [resolve destination access and layout](resource-operations.md#recording-and-access) with enhanced barriers.
+A render pass resolve always requires a separate destination resource, even when [ResolveSubresourceRegion](resource-operations.md#resolvesubresourceregion) permits an in-place operation. At the end of the pass the destination must be in `RESOLVE_DEST` state with legacy barriers or have the required [resolve destination access and layout](synchronization.md#resource-operation-barriers) with enhanced barriers.
 
 The resolve source will be left in its initial resource state at the time the Render Pass
 ends. Resolve operations submitted by a render pass will not implicitly change the state of any resources.

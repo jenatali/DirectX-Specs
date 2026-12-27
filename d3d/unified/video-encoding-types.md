@@ -3542,7 +3542,7 @@ typedef struct D3D12_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER
 
 ### D3D12_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_ARGUMENTS
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-types:retailvideo621:91:authored:cpu-output -->See [optional metadata flags](video-encoding-controls.md#source-s06-003) and [CPU destinations for optional statistics](video-encoding-controls.md#cpu-statistics-destinations) for output selection, row pitches and frame PSNR capacity.<!-- d3d12-review-inline:end:video-encoding-types:retailvideo621:91:authored:cpu-output --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-types:retailvideo621:91:authored:cpu-output -->For each requested optional output, set the corresponding [metadata flag](video-encoding-controls.md#source-s06-003) and supply a non-null `pData`. Use the [reported row pitches](video-encoding-controls.md#cpu-statistics-destinations) for maps. A frame PSNR destination must hold at least one record.<!-- d3d12-review-inline:end:video-encoding-types:retailvideo621:91:authored:cpu-output --></ins>
 
 ```cpp
 typedef struct D3D12_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_ARGUMENTS

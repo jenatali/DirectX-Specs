@@ -751,7 +751,7 @@ void ResolveQueryDataAsync(
 
 #### Behavior
 
-Writes consecutive [query results](#result-layout) to a buffer. The application must use the [asynchronous command](resource-operations.md#async-recording) copy scope and destination access to synchronize dependent buffer operations. The DIRECT, COMPUTE and COPY rows of [GPU resolution support](#gpu-resolve-support) apply. The runtime records `E_INVALIDARG` for a mismatched heap or query type, a query range that exceeds the heap, a destination range that exceeds the buffer, or a misaligned offset. See [Close](execution.md#close).
+Writes consecutive [query results](#result-layout) to a buffer. The application must use the [asynchronous command](synchronization.md#resource-operation-barriers) copy scope and destination access to synchronize dependent buffer operations. The DIRECT, COMPUTE and COPY rows of [GPU resolution support](#gpu-resolve-support) apply. The runtime records `E_INVALIDARG` for a mismatched heap or query type, a query range that exceeds the heap, a destination range that exceeds the buffer, or a misaligned offset. See [Close](execution.md#close).
 
 An active [predicate](#predication-operation-matrix) does not suppress this command.
 

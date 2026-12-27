@@ -190,7 +190,7 @@ typedef struct D3D12_SHADER_CACHE_SESSION_DESC
 
 | Field | Description |
 | --- | --- |
-| `Identifier` | A unique identifier for this specific cache. <ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:destination-20261218:32:modified:edit -->See [session identity](#session-identity) for sharing and reopening rules.<!-- d3d12-review-inline:end:shader-delivery-and-caching:destination-20261218:32:modified:edit --></ins> |
+| `Identifier` | A unique identifier for this specific cache. <ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:destination-20261218:32:modified:edit -->Sessions in the same process with the same [effective cache identity](#session-identity) share storage.<!-- d3d12-review-inline:end:shader-delivery-and-caching:destination-20261218:32:modified:edit --></ins> |
 | `Mode` | Determines what kind of cache to create/open. |
 | `Flags` | Modifies behavior of the cache. |
 | `MaximumInMemoryCacheSizeBytes` | <ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:destination-20261218:33:modified:edit -->In `MEMORY` mode, controls the byte size policy for the in-memory cache. It does not impose a separate temporary entry cache limit in `DISK` mode.<!-- d3d12-review-inline:end:shader-delivery-and-caching:destination-20261218:33:modified:edit --></ins> |
@@ -203,10 +203,10 @@ typedef struct D3D12_SHADER_CACHE_SESSION_DESC
 <ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:delivery-fixes:0:authored:identifier-test -->To test a non-null `Identifier` for reservation, call [`CreateShaderCacheSession`](#id3d12device9-createshadercachesession) with `Mode` set to `MEMORY`, `Flags` set to `NONE` and `ppvSession` set to null. With application-managed caching enabled, the method returns `E_INVALIDARG` for a reserved identifier and `S_FALSE` for a valid identifier. This test does not open the cache or check its version.<!-- d3d12-review-inline:end:shader-delivery-and-caching:delivery-fixes:0:authored:identifier-test --></ins>
 
 <ins><!-- d3d12-review-inline:begin:shader-cache:semantics-D3D12_SHADER_CACHE_SESSION_DESC:1 -->No fixed default limits are specified. The applicable cache policy can
-reinterpret descriptor inputs, including zero-valued size fields, when it
+reinterpret fields in the session description, including zero-valued size fields, when it
 resolves the session's configuration. A zero field does not promise a particular
 fixed byte quota or unlimited storage. [GetDesc](#id3d12shadercachesession-getdesc)
-reports the resolved descriptor.<!-- d3d12-review-inline:end:shader-cache:semantics-D3D12_SHADER_CACHE_SESSION_DESC:1 --></ins>
+reports the resolved session description.<!-- d3d12-review-inline:end:shader-cache:semantics-D3D12_SHADER_CACHE_SESSION_DESC:1 --></ins>
 
 <a id="session-identity"></a>
 
@@ -220,7 +220,7 @@ different identifiers are stored side-by-side. `DRIVER_VERSIONED` adds
 adapter and driver identity. Sessions in one process with the same effective
 cache identity share storage.<!-- d3d12-review-inline:end:shader-delivery-and-caching:destination-20261218:41:modified:edit --></ins>
 
-<ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:destination-20261218:42:modified:edit -->An additional session for a live cache does not update its descriptor.
+<ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:destination-20261218:42:modified:edit -->An additional session for a live cache does not change the cache description.
 Reopening the cache neither resizes it nor turns an existing memory cache into
 a disk cache.<!-- d3d12-review-inline:end:shader-delivery-and-caching:destination-20261218:42:modified:edit --></ins>
 
@@ -290,7 +290,7 @@ typedef struct D3D12_SHADER_CACHE_SESSION_DESC1
 `Disk`
 
 <ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:destination-20261218:46:modified:edit -->For `DISK`, the same common fields apply. `MaximumValueFileSizeBytes` is
-a 64-bit limit subject to the [file size bound](#cache-file-limits). A non-null `pDirectory` specifies the cache directory,
+a 64-bit limit of at most [`1073741823 * 4096` bytes](#cache-file-limits). A non-null `pDirectory` specifies the cache directory,
 requires `SESSION_DESC1` support and excludes `USE_WORKING_DIR`.
 The [disk flags](#d3d12-shader-cache-flags) also allow read-only access,
 opening existing caches only, [trimming and reservation](#cache-file-options).<!-- d3d12-review-inline:end:shader-delivery-and-caching:destination-20261218:46:modified:edit --></ins>
@@ -462,7 +462,7 @@ use [CreateShaderCacheSession1](#create-session1).<!-- d3d12-review-inline:end:s
 
 `ppvSession`
 
-<ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:requirements-20261218:0:modified:session-output -->[out, optional] On successful creation, receives a pointer to the [`ID3D12ShaderCacheSession`](#cache-sessions) interface that owns the session. If descriptor validation fails, the method may leave the output unchanged.<!-- d3d12-review-inline:end:shader-delivery-and-caching:requirements-20261218:0:modified:session-output --></ins>
+<ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:requirements-20261218:0:modified:session-output -->[out, optional] On successful creation, receives a pointer to the [`ID3D12ShaderCacheSession`](#cache-sessions) interface that owns the session. If validation of the session description fails, the method may leave the output unchanged.<!-- d3d12-review-inline:end:shader-delivery-and-caching:requirements-20261218:0:modified:session-output --></ins>
 
 #### Return values
 
@@ -1051,7 +1051,7 @@ typedef enum D3D12_SHADER_CACHE_CONTROL_FLAGS
 | --- | --- |
 | `D3D12_SHADER_CACHE_CONTROL_FLAG_DISABLE` | The cache should not be used to look up data, and should not have new data stored in it. <ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:destination-20261218:39:modified:edit -->Creating a session, looking up an entry or storing an entry while the cache kind is disabled returns `DXGI_ERROR_NOT_CURRENTLY_AVAILABLE`.<!-- d3d12-review-inline:end:shader-delivery-and-caching:destination-20261218:39:modified:edit --></ins> |
 | `D3D12_SHADER_CACHE_CONTROL_FLAG_ENABLE` | Resumes use of the cache. |
-| `D3D12_SHADER_CACHE_CONTROL_FLAG_CLEAR` | Any existing contents of the cache should be deleted. <ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:destination-20261218:40:authored:edit -->See the [read-only exception](#cache-control-scope).<!-- d3d12-review-inline:end:shader-delivery-and-caching:destination-20261218:40:authored:edit --></ins> |
+| `D3D12_SHADER_CACHE_CONTROL_FLAG_CLEAR` | Any existing contents of the cache should be deleted. <ins><!-- d3d12-review-inline:begin:shader-delivery-and-caching:destination-20261218:40:authored:edit -->`CLEAR` skips [read-only sessions](#cache-control-scope) and has no effect on `D3D12_SHADER_CACHE_KIND_FLAG_PSDB`.<!-- d3d12-review-inline:end:shader-delivery-and-caching:destination-20261218:40:authored:edit --></ins> |
 
 <a id="id3d12device9-shadercachecontrol"></a>
 
@@ -1203,10 +1203,6 @@ the requested interface.<!-- d3d12-review-inline:end:shader-delivery-and-caching
 At no point in the lifecycle of a pipeline library is there duplication between PSOs with identical sub-components.
 
 A recommended solution for managing the lifetime of the provided pointer while only having to ref-count the returned interface is to leverage [`ID3D12Object::SetPrivateDataInterface`](devices-and-capabilities.md#id3d12object-setprivatedatainterface), and use an object which implements `IUnknown`, and frees the memory when the ref-count reaches 0.
-
-##### Examples
-
-See the [Direct3D 12 pipeline state cache sample](https://github.com/microsoft/DirectX-Graphics-Samples/tree/master/Samples/Desktop/D3D12PipelineStateCache).
 
 <a id="id3d12pipelinelibrary-storepipeline"></a>
 

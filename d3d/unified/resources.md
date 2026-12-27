@@ -253,7 +253,7 @@ Specifies one member of [`DXGI_FORMAT`](formats.md#dxgi-format).
 
 ### `SampleDesc`
 
-Specifies a [`DXGI_SAMPLE_DESC`](https://learn.microsoft.com/en-us/windows/desktop/api/dxgicommon/ns-dxgicommon-dxgi_sample_desc) structure.
+Specifies a [`DXGI_SAMPLE_DESC`](formats.md#dxgi-sample-desc) structure.
 
 ### `Layout`
 
@@ -402,9 +402,9 @@ They may also use `D3D12_RESOURCE_FLAG_ALLOW_SIMULTANEOUS_ACCESS`; their [legacy
 
 If the implementation's interpretation of a cleared feedback map is equivalent to all-zero allocations for the resource, and the resource has not been created with the D3D12_HEAP_FLAG_CREATE_NOT_ZEROED flag, then it can be said that "committed feedback maps are created cleared".
 
-Placed feedback maps have undefined contents upon creation.
+Placed feedback maps have undefined contents upon creation. To initialize a map with no mip requests, use [`ClearUnorderedAccessViewUint`](resource-operations.md#clearing-feedback-maps).
 
-See [feedback map interpretation and updating](common-shader-internals.md#feedback-map-interpretation) and [copy, clear and transcoding](resource-operations.md#feedback-transcoding).
+See [feedback map interpretation and updating](common-shader-internals.md#feedback-map-interpretation), [copying](resource-operations.md#feedback-map-copies) and [transcoding](resource-operations.md#feedback-transcoding).
 
 <a id="resource-desc2"></a>
 
@@ -1578,7 +1578,7 @@ For single-GPU operation, set this to zero. If there are multiple GPU nodes, the
 
 `numResourceDescs`
 
-The number of resource descriptors in the *pResourceDescs* array.
+The number of resource descriptions in the *pResourceDescs* array.
 
 `pResourceDescs`
 
@@ -4808,6 +4808,30 @@ Each [`D3D12_PLACED_SUBRESOURCE_FOOTPRINT`](resource-operations.md#d3d12-placed-
 
 The runtime aligns row pitches to `D3D12_TEXTURE_DATA_PITCH_ALIGNMENT`. Planar formats can require `D3D12_TEXTURE_DATA_PLACEMENT_ALIGNMENT` for the row pitch. The runtime aligns each subresource offset to `D3D12_TEXTURE_DATA_PLACEMENT_ALIGNMENT` before adding `BaseOffset`.
 
+<a id="plane-copy-layouts"></a>
+
+#### Planar texture footprints
+
+Each plane of a planar texture has its own [subresource index](#subresource-indexing) and footprint. In the table, `W` and `H` are the width and height of the selected mip level before subsampling. `ceil` rounds fractional values up. Format names omit the `DXGI_FORMAT_` prefix.
+
+| Resource format family | Plane | Transfer format family | Plane width | Plane height | Minimum pitch width in plane elements |
+|---|---:|---|---|---|---|
+| `NV12` | 0 | `R8_TYPELESS` | W | H | W |
+| `NV12` | 1 | `R8G8_TYPELESS` | ceil(W/2) | ceil(H/2) | ceil(W/2) |
+| `P010`, `P016` | 0 | `R16_TYPELESS` | W | H | W |
+| `P010`, `P016` | 1 | `R16G16_TYPELESS` | ceil(W/2) | ceil(H/2) | ceil(W/2) |
+| `P208` | 0 | `R8_TYPELESS` | W | H | W |
+| `P208` | 1 | `R8G8_TYPELESS` | ceil(W/2) | H | ceil(W/2) |
+| `V208` | 0 | `R8_TYPELESS` | W | H | W |
+| `V208` | 1, 2 | `R8_TYPELESS` | W | ceil(H/2) | W |
+| `V408` | 0, 1, 2 | `R8_TYPELESS` | W | H | W |
+| `NV11` | 0 | `R8_TYPELESS` | W | H | W |
+| `NV11` | 1 | `R8G8_TYPELESS` | ceil(W/4) | H | ceil(W/2) |
+| `R24G8_TYPELESS`, `R32G8X24_TYPELESS` | 0 | `R32_TYPELESS` | W | H | W |
+| `R24G8_TYPELESS`, `R32G8X24_TYPELESS` | 1 | `R8_TYPELESS` | W | H | W |
+
+The runtime computes the unpadded row size from the plane width. To compute `RowPitch`, it multiplies the minimum pitch width by the transfer element size in bytes, then applies the pitch alignment. For `NV11` chroma, the minimum pitch width exceeds the plane width to allow for padding on the right.
+
 <a id="get-copyable-footprints"></a>
 
 ### ID3D12Device::GetCopyableFootprints
@@ -5154,7 +5178,7 @@ This method enables applications to calculate the size of resources and understa
 
 This method can be called from multiple threads and must return the same result when the same input resource and flag parameters are passed.
 
-Sizes must be nondecreasing with respect to dimensions. A resource descriptor with the same parameters but greater or equal dimensions must return a size that is greater or equal to the other resource descriptor.
+Sizes must be nondecreasing with respect to dimensions. If two resource descriptions differ only in their dimensions and no dimension of the second is smaller, the driver must not report a smaller size for the second resource.
 
 The alignment fields must be a power of two, and the alignment requirements must not be larger than 64KiB, unless the number of MSAA samples is greater than 1.
 

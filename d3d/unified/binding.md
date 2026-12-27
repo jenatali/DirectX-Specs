@@ -8,14 +8,12 @@ Resource binding determines which data a shader can access for a draw or dispatc
 
 Descriptors are the primary unit of binding in D3D12.
 
-A descriptor is a relatively small block of data that fully describes an
-object to the GPU, in a GPU specific format that may be opaque or
-visible to the application depending on the circumstance.
+A descriptor occupies a region of memory in a [descriptor heap](#descriptor-heaps) or takes the form of a [root descriptor](#root-descriptors) in the root arguments. For example, the application supplies a shader resource view description to `CreateShaderResourceView`. The driver uses that description to write the descriptor into the heap.
 
 There are many different types of descriptors. Shader Resource Views
 (SRVs), Unordered Access Views (UAVs) and Samplers are a few examples.
 
-The size of a descriptor varies by hardware/driver and by object type.
+The size of a descriptor in a heap varies by hardware/driver and by object type.
 There is no guaranteed upper bound.
 
 > [!NOTE]
@@ -122,8 +120,8 @@ contain many object types that are not part of a Pipeline State, such as
 SRVs, UAVs, Constant Buffer Views (CBVs), Samplers.
 
 The primary point of a descriptor heap is to encompass the bulk of
-memory allocation required for storing the descriptor specifications of
-object types that shaders reference, for as large of a window of
+memory allocation required for storing descriptors for the objects
+that shaders reference, for as large of a window of
 rendering as possible (ideally an entire frame of rendering or more). If
 an application is switching which textures the pipeline sees rapidly
 from the API, there has to be space in the descriptor heap to define
@@ -214,45 +212,13 @@ descriptor storage in a scene graph that is gathered from as needed at
 command list record (rendering) time into a shader visible descriptor
 heap.
 
-A few descriptor types don't need descriptor heaps. These are simple
-descriptors types that the application can define and don't need driver
-translation (or if needed it is trivial). The descriptor types that fall
-in this category are Vertex Buffer Views, Index Buffer Views, Stream
-Output Views as well as descriptors placed directly in the root
-arguments, described later in more detail. Briefly, descriptors used in
-root arguments are a subset/special case of full SRV/UAV/CBVs that can
-be used in descriptor heaps. This special set of descriptors for root
-arguments can be described using only a GPU virtual address pointer to
-Buffer style memory without needing any additional data tied to the
-descriptor.
+The application supplies vertex buffer views, index buffer views and stream output views directly to command list methods. These methods record the view data without using a descriptor heap. For example, after `IASetVertexBuffers` returns, the application can reuse the memory that held the array of views. RTVs and DSVs also have their contents recorded at bind time, but the application supplies handles to opaque descriptors in a heap.
 
-These descriptors get bound to the pipeline similarly to RTVs and DSVs
-described previously -- the descriptor contents recorded into /
-interpreted by the command list directly, rather than being pointed to
-via descriptor tables. As soon as a bind call, like IASetVertexBuffers()
-on the command list, returns back to the app, the source descriptor
-memory is free to be immediately changed by the application in
-preparation for the next call. In other words the driver doesn't hold a
-reference to application provided memory.
-
-The only difference between transparent descriptors described here
-(VBV/IBV/SOV and root descriptors) and RTV/DSV descriptors described
-above is RTV/DSV descriptors are more complex so their hardware
-translation is stored in an opaque descriptor.
-
-Another use for transparent descriptors is that since the definition is
-visible to applications, they can generate these descriptors
-procedurally, even on the GPU. In particular, a buffer of multiple sets
-of {descriptor changes + draw/dispatch parameters} can be produced and
-fed to ExecuteIndirect() to issue multiple draw/dispatch operations at
-once. `ExecuteIndirect` state effects are defined in [indirect execution](command-list-state.md#indirect).
+For a [root descriptor](#root-descriptors), the application supplies a GPU virtual address directly as a root argument. The application can also generate vertex and index buffer views and root descriptors on the GPU as part of the argument records for [`ExecuteIndirect`](command-list-state.md#indirect).
 
 <a id="descriptor-population"></a>
 
 ### Descriptor population and CPU access
-
-Now back to discussing opaque descriptors that live in descriptor heaps:
-fully general SRV / UAV / CBV and Samplers.
 
 When an application has created a descriptor heap it can use methods on
 the device to either generate descriptors directly into the heap or copy
@@ -740,7 +706,7 @@ always be less than or equal to the original Resource. Each stage
 of the pipeline requires a unique type of View, and each type of View
 may have its own custom set of state parameters that are needed to
 complete the process of binding a particular Resource to the graphics
-pipeline stage. Resource creation flags impose the applicable view restrictions independently of descriptor binding. Views are represented by descriptors. The [binding contract](#foundations) provides more details about how views/descriptors are accessed by the hardware.
+pipeline stage. Resource creation flags impose the applicable view restrictions independently of descriptor binding. The [binding model](#foundations) describes how the hardware accesses views through descriptors.
 
 A resource view is distinct from the underlying resource from which the view was
 created, so where views are used, the view properties (number of mipmaps, number

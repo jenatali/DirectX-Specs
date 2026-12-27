@@ -2559,7 +2559,9 @@ Each texel in a decoded MinMip feedback map corresponds to a mip region of the p
 
 The value of each texel is the most-detailed mip level that has been requested within the mip region, with no mip level clamping applied. Put another way, each texel’s value is the “ideal” most-detailed mip level that would have been used for that region.
 
-The feedback-writing operations do not expose ways of subtracting feedback, e.g., performing writes that convey no mip has been requested. Instead, [clearing or encoding](resource-operations.md#feedback-transcoding) is used to reset feedback values.
+With a MinMip feedback map, encoding a value of 0xFF is taken to mean "no feedback is requested" for that mip region.
+
+The feedback-writing operations do not expose ways of subtracting feedback, e.g., performing writes that convey no mip has been requested. Instead, [clearing](resource-operations.md#clearing-feedback-maps) or [encoding](resource-operations.md#feedback-transcoding) is used to reset feedback values.
 
 The application is free to initialize the feedback map as it sees fit, either through shader code or [transcoding](resource-operations.md#feedback-transcoding).
 
@@ -2677,6 +2679,8 @@ Each texel's value holds a boolean true or false value that indicates the desire
 
 The boolean value, in the transcoded R8_UINT format with one byte per texel, is represented as **255**, or **0xFF** for true and **0x0** for false.
 
+With a MipRegionUsed feedback map, encoding values of 0x0 is taken to mean "no feedback is requested" for a given mip level and mip region.
+
 The application is free to initialize the feedback map as it sees fit, either through shader code or [transcoding](resource-operations.md#feedback-transcoding).
 
 ##### Sampling and updating
@@ -2696,3 +2700,27 @@ Hardware samples and updates a MipRegionUsed feedback map as follows (in steps t
 A MipRegionUsed feedback map contains strictly more information than a MinMip feedback map:
 * A MipRegionUsed feedback map conveys what can be thought of as a "bitfield of mip levels".
 * A MinMip feedback map conveys an "index of the rightmost-set bit in that bitfield of mip levels".
+
+#### Example: a non-power-of-two paired texture
+
+Each texel of a decoded feedback map represents a mip region of the paired texture. Mip region dimensions must be powers of two. A 4×4 region covers 16 texels, but a texture dimension need not be a multiple of four.
+
+Consider a mip region size of 4x4, with a 15x15 paired texture that has two mips. For this, a 4x4 feedback map (in transcoded space) is used. Suppose the feedback map already had some data written to it:
+
+![Npot0](../images/SamplerFeedback/Npot0.png "Npot0")
+
+In this figure, blue feedback map texels indicate they came from a sample of the blue region of the paired texture, and so on for different colors.
+
+Suppose that there was feedback that needed to be written for a sample at mip level 1:
+
+![Npot1](../images/SamplerFeedback/Npot1.png "Npot1")
+
+In this case, a “grid” should be considered spatially projected over-top of the feedback map, to determine the co-ordinate (i.e., in transcoded space) of where to write the feedback.
+
+![Npot2](../images/SamplerFeedback/Npot2.png "Npot2")
+
+Feedback is written to the appropriate spot.
+
+![Npot3](../images/SamplerFeedback/Npot3.png "Npot3")
+
+In this way, there is predictability of where feedback will be written for non-power-of-two texture cases.

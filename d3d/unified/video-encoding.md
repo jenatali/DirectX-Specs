@@ -41,11 +41,11 @@ two-pass requires the frame analysis heap flag and supported frame analysis
 configuration. The factor applies to every dynamic resolution in that heap's
 list. Encoding performs no implicit downscaling. The application prepares the
 downscaled input and maintains matching full-resolution and downscaled decoded picture buffers (DPBs).
-Changing the factor requires a new heap and is subject to the [key frame and DPB restrictions](video-encoding-controls.md#family-lowerresolution-2pass).<!-- d3d12-review-inline:end:video-encoding:objects:2:authored:migration-fbf7204c86a54483-0 --></ins>
+When the device supports [changing the factor](video-encoding-controls.md#source-s08-019), create a new heap and switch at a key or IDR frame that clears the DPB.<!-- d3d12-review-inline:end:video-encoding:objects:2:authored:migration-fbf7204c86a54483-0 --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-encoding:destination-20261218:6:authored:revision -->The application must supply an output pointer to create an object. The `HRESULT` values in this section describe one runtime implementation. In that implementation, a null output pointer selects a validation-only path that returns `S_FALSE` on success without creating an object. Validation and creation errors propagate.<!-- d3d12-review-inline:end:video-encoding:destination-20261218:6:authored:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-encoding:destination-20261218:7:authored:revision -->For `GetCodecProfile`, `GetCodecConfiguration` and `GetCodecLevel`, pass the destination descriptor by value. Set `DataSize` to the exact size of the codec-specific structure and point the corresponding union member to writable storage of that size.<!-- d3d12-review-inline:end:video-encoding:destination-20261218:7:authored:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding:destination-20261218:7:authored:revision -->For `GetCodecProfile`, `GetCodecConfiguration` and `GetCodecLevel`, pass the destination structure by value. Set `DataSize` to the exact size of the codec-specific structure and point the corresponding union member to writable storage of that size.<!-- d3d12-review-inline:end:video-encoding:destination-20261218:7:authored:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-encoding:destination-20261218:8:authored:revision -->In this implementation, the getters return `S_OK` after copying the data or `E_INVALIDARG` if the selected pointer is null, `DataSize` is incorrect or the codec is unrecognized.<!-- d3d12-review-inline:end:video-encoding:destination-20261218:8:authored:revision --></ins>
 
@@ -790,7 +790,7 @@ A host might follow the steps outlined below to use the low level D3D12 API in a
 
 2. <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:120:modified:revision -->The host tests the selected configuration with the appropriate [combined support query](#encoding-capabilities). It checks `SupportFlags` for constraints such as texture array requirements and for capabilities such as dynamic resolution or rate control changes.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:120:modified:revision --></ins>
 
-3. Host fills in the required descriptor structures and uses the creation API to generate the *Encoder* and *EncoderHeap* instances.
+3. The host supplies the encoder and heap descriptions when creating the *Encoder* and *EncoderHeap* instances.
 
 4. *Preparation for encoding loop;* Host prepares the D3D12 required components such as fences, command lists, command allocators and corresponding D3D12 initialization code, also creates the associated codec picture control structures, etc.
 

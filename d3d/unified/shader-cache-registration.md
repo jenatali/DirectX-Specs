@@ -765,7 +765,7 @@ HRESULT RegisterComponent( const wchar_t* pName, const wchar_t* pStateObjectDBPa
 
 #### Behavior
 
-<ins><!-- d3d12-review-inline:begin:shader-cache-registration:destination-20261218:87:modified:revision -->Registers or updates a named component's SODB path and family-to-PSDB mappings. See [Catalog identity and persistence](#catalog-identity) for partial updates and read-only views.<!-- d3d12-review-inline:end:shader-cache-registration:destination-20261218:87:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:shader-cache-registration:destination-20261218:87:modified:revision -->Registers or updates a named component's SODB path and the PSDB mappings for the supplied adapter families. Mappings for omitted families remain unchanged. Registration through a [read-only catalog view](#catalog-identity) fails.<!-- d3d12-review-inline:end:shader-cache-registration:destination-20261218:87:modified:revision --></ins>
 
 There is a special component name, [`default`](runtime-cache-discovery.md#default-discovery) (case-sensitive) that should be used when the application is not explicitly expecting to find a component by a different name.
 

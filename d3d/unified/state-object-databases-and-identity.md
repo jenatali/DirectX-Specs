@@ -551,7 +551,7 @@ typedef void(__stdcall* D3D12ApplicationDescFunc) (
 
 #### Behavior
 
-<ins><!-- d3d12-review-inline:begin:sodb-input:callback-D3D12ApplicationDescFunc:8 -->[`GetApplicationDesc`](#id3d12stateobjectdatabase-getapplicationdesc) calls this function with the stored application description. See [Reconstruction callbacks](#reconstruction-callbacks) for the lifetime of borrowed data.<!-- d3d12-review-inline:end:sodb-input:callback-D3D12ApplicationDescFunc:8 --></ins>
+<ins><!-- d3d12-review-inline:begin:sodb-input:callback-D3D12ApplicationDescFunc:8 -->[`GetApplicationDesc`](#id3d12stateobjectdatabase-getapplicationdesc) calls this function with the stored application description. The description and its strings are valid [only during the callback](#reconstruction-callbacks).<!-- d3d12-review-inline:end:sodb-input:callback-D3D12ApplicationDescFunc:8 --></ins>
 
 #### Parameters
 
@@ -802,7 +802,7 @@ Optional input. <ins><!-- d3d12-review-inline:begin:sodb-input:existing-members:
    API objects, construct them from serialized blobs and substitute ordinary
    root signature stream records.
 3. <ins><!-- d3d12-review-inline:begin:sodb-input:restore-graph:1:authored:migration-c8e0a435896df10e-2 -->For a state object, restore each referenced existing collection before<!-- d3d12-review-inline:end:sodb-input:restore-graph:1:authored:migration-c8e0a435896df10e-2 --></ins>
-   replacing its key descriptor with an ordinary existing-collection descriptor.
+   replacing its `D3D12_EXISTING_COLLECTION_BY_KEY_DESC` with a `D3D12_EXISTING_COLLECTION_DESC`.
    Retain `NumExports` and `pExports` semantics. Convert serialized global and
    local root signatures to ordinary root signature subobjects when the
    consuming creation API requires that form.
@@ -968,7 +968,7 @@ typedef void(__stdcall* D3D12PipelineStateFunc) (
 
 #### Behavior
 
-<ins><!-- d3d12-review-inline:begin:sodb-input:callback-D3D12PipelineStateFunc:14 -->[`FindPipelineStateDesc`](#id3d12stateobjectdatabase-findpipelinestatedesc) calls this function with the reconstructed pipeline state stream. See [Reconstruction callbacks](#reconstruction-callbacks) for the lifetime of borrowed data.<!-- d3d12-review-inline:end:sodb-input:callback-D3D12PipelineStateFunc:14 --></ins>
+<ins><!-- d3d12-review-inline:begin:sodb-input:callback-D3D12PipelineStateFunc:14 -->[`FindPipelineStateDesc`](#id3d12stateobjectdatabase-findpipelinestatedesc) calls this function with the reconstructed pipeline state stream. The stream and the data it references are valid [only during the callback](#reconstruction-callbacks).<!-- d3d12-review-inline:end:sodb-input:callback-D3D12PipelineStateFunc:14 --></ins>
 
 #### Parameters
 
@@ -1054,7 +1054,7 @@ HRESULT StorePipelineStateDesc1(
 
 [`pGroupKeys`](#d3d12_database_group_key)
 
-<ins><!-- d3d12-review-inline:begin:state-object-databases-and-identity:sodb-620-storepipelinestatedesc1:0:authored:edit-71 -->Optional input. An array of group keys. Each key follows the [group uniqueness rules](#keys-and-versions).<!-- d3d12-review-inline:end:state-object-databases-and-identity:sodb-620-storepipelinestatedesc1:0:authored:edit-71 --></ins>
+<ins><!-- d3d12-review-inline:begin:state-object-databases-and-identity:sodb-620-storepipelinestatedesc1:0:authored:edit-71 -->Optional input. An array of [group keys](#keys-and-versions). An existing key can be reused only for the same description and version.<!-- d3d12-review-inline:end:state-object-databases-and-identity:sodb-620-storepipelinestatedesc1:0:authored:edit-71 --></ins>
 
 `pVersions`
 
@@ -1275,7 +1275,7 @@ typedef void(__stdcall* D3D12StateObjectFunc) (
 
 #### Behavior
 
-<ins><!-- d3d12-review-inline:begin:sodb-input:callback-D3D12StateObjectFunc:18 -->[`FindStateObjectDesc`](#id3d12stateobjectdatabase-findstateobjectdesc) calls this function with the reconstructed state object description and any parent key. See [Reconstruction callbacks](#reconstruction-callbacks) for the lifetime of borrowed data.<!-- d3d12-review-inline:end:sodb-input:callback-D3D12StateObjectFunc:18 --></ins>
+<ins><!-- d3d12-review-inline:begin:sodb-input:callback-D3D12StateObjectFunc:18 -->[`FindStateObjectDesc`](#id3d12stateobjectdatabase-findstateobjectdesc) calls this function with the reconstructed state object description and any parent key. The description, the data it references and any parent key are valid [only during the callback](#reconstruction-callbacks).<!-- d3d12-review-inline:end:sodb-input:callback-D3D12StateObjectFunc:18 --></ins>
 
 #### Parameters
 
@@ -1372,7 +1372,7 @@ HRESULT StoreStateObjectDesc1(
 
 [`pGroupKeys`](#d3d12_database_group_key)
 
-<ins><!-- d3d12-review-inline:begin:state-object-databases-and-identity:sodb-620-storestateobjectdesc1:0:authored:edit-112 -->Optional input. An array of group keys. Each key follows the [group uniqueness rules](#keys-and-versions).<!-- d3d12-review-inline:end:state-object-databases-and-identity:sodb-620-storestateobjectdesc1:0:authored:edit-112 --></ins>
+<ins><!-- d3d12-review-inline:begin:state-object-databases-and-identity:sodb-620-storestateobjectdesc1:0:authored:edit-112 -->Optional input. An array of [group keys](#keys-and-versions). An existing key can be reused only for the same description and version.<!-- d3d12-review-inline:end:state-object-databases-and-identity:sodb-620-storestateobjectdesc1:0:authored:edit-112 --></ins>
 
 `pVersions`
 
@@ -2105,7 +2105,7 @@ HRESULT Checkpoint(
 
 ## Examples
 
-<ins><!-- d3d12-review-inline:begin:sodb-input:example-context:0:authored:migration-8101398f5974a694-0 -->The example uses D3DX12 and the application's `VERIFY_SUCCEEDED`, `GetSODBPath`, `DefaultIL` and `m_DXILHelper` helpers. The application supplies `RootSignatureVS`, `RootSignaturePS1`, `PositionColorVS`, `PositionColorPS`, `m_vsTargetProfile` and `m_psTargetProfile`. The first generic program uses existing `vs` and `ps` blobs. DXC produces the shader bytecode. The database stores the creation inputs for later offline compilation. See [Reconstruction callbacks](#reconstruction-callbacks) for the lifetime of the description pointers.<!-- d3d12-review-inline:end:sodb-input:example-context:0:authored:migration-8101398f5974a694-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:sodb-input:example-context:0:authored:migration-8101398f5974a694-0 -->The example uses D3DX12 and the application's `VERIFY_SUCCEEDED`, `GetSODBPath`, `DefaultIL` and `m_DXILHelper` helpers. The application supplies `RootSignatureVS`, `RootSignaturePS1`, `PositionColorVS`, `PositionColorPS`, `m_vsTargetProfile` and `m_psTargetProfile`. The first generic program uses existing `vs` and `ps` blobs. DXC produces the shader bytecode. The database stores the creation inputs for later offline compilation. To use a reconstructed description after the [callback](#reconstruction-callbacks) returns, copy it and the data it references before returning.<!-- d3d12-review-inline:end:sodb-input:example-context:0:authored:migration-8101398f5974a694-0 --></ins>
 
 ```cpp
 #include <initguid.h>

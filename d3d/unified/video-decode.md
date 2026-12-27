@@ -18,8 +18,7 @@
 
 <ins><!-- d3d12-review-inline:begin:video-foundation:N-frame-route:0:authored:migration-eab8ae4983a40411-0 -->The decoder's [configuration](#d3d12-video-decode-configuration) selects the decode profile, bitstream encryption type and coded-frame interlace type. For an unencrypted bitstream, use `D3D12_BITSTREAM_ENCRYPTION_TYPE_NONE`. The [heap description](#d3d12-video-decoder-heap-desc) specifies the native decode dimensions, format, rates and maximum decoded picture buffer count. The decoder heap holds decoder state separately from the decoded pictures. The [heap size query](#d3d12-feature-data-video-decoder-heap-size) reports its memory requirements in pools L0 and L1.<!-- d3d12-review-inline:end:video-foundation:N-frame-route:0:authored:migration-eab8ae4983a40411-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-foundation:N-frame-route:2:authored:migration-4ca5bd799e7d0a1a-0 -->Changing resolution alone does not require recreating the
-resolution-independent decoder. See [`ppHeaps`](#d3d12-video-decode-reference-frames) for the use of previous-resolution heaps with reference pictures.<!-- d3d12-review-inline:end:video-foundation:N-frame-route:2:authored:migration-4ca5bd799e7d0a1a-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-foundation:N-frame-route:2:authored:migration-4ca5bd799e7d0a1a-0 -->Changing resolution alone does not require recreating the decoder. When the codec and [decoder configuration](#d3d12-video-decode-configuration-flags) allow a resolution change on a non-key frame, use [`ppHeaps`](#d3d12-video-decode-reference-frames) to identify the previous heap for each reference picture that still uses it.<!-- d3d12-review-inline:end:video-foundation:N-frame-route:2:authored:migration-4ca5bd799e7d0a1a-0 --></ins>
 
 <a id="decode-discovery"></a>
 
@@ -1007,7 +1006,7 @@ HRESULT Reset(
 
 Resets a command list back to its initial state as if a new command list was just created.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:reset-effects -->Successful `Reset` puts the list into the recording state and disables predication. `Reset` does not wait for GPU completion. See [`ID3D12CommandAllocator::Reset`](execution.md#allocator-reset) for the separate reuse and completion requirements of the allocator’s recorded storage.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:reset-effects --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:reset-effects -->Successful `Reset` puts the list into the recording state and disables predication. `Reset` does not wait for GPU completion. Before [resetting the allocator](execution.md#allocator-reset), wait for all GPU uses of its recorded storage to finish.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:reset-effects --></ins>
 
 #### Parameters
 
@@ -1187,7 +1186,7 @@ A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the
 
 `Offset`
 
-The offset to the beginning of the first slice. <ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:alignment -->See [Frame arguments and resources](#decode-frame-resources) for alignment and range requirements and [decode tiers](#d3d12-video-decode-tier) for slice layout.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:alignment --></ins>
+The offset to the beginning of the first slice. <ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:alignment -->`Offset` must be a multiple of [256 bytes](#decode-frame-resources). The range must be nonempty and `Offset + Size` must not exceed the buffer size. The [decode tier](#d3d12-video-decode-tier) determines the slice layout.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:alignment --></ins>
 
 `Size`
 
@@ -1450,7 +1449,7 @@ Use [D3D12_FEATURE_VIDEO_DECODE_CONVERSION_SUPPORT](#d3d12-feature-data-video-de
 
 The source and destination resolution and format are communicated by the resource properties of decode textures and the output buffer specified in <ins><!-- d3d12-review-inline:begin:video-decode:P-video_decode_conversion_arguments-remarks:3 -->[ID3D12VideoDecodeCommandList::DecodeFrame](#decode-frame)<!-- d3d12-review-inline:end:video-decode:P-video_decode_conversion_arguments-remarks:3 --></ins>.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:conversion -->Conversion support depends on the configuration, formats, color spaces and reported scaling range and flags. See [Frame arguments and resources](#decode-frame-resources) for the native reference destination requirements.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:conversion --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:conversion -->Conversion support depends on the configuration, formats, color spaces and reported scaling range and flags. When conversion is enabled, supply a [native reference destination](#decode-frame-resources) in the current decoder heap’s format.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:conversion --></ins>
 
 <a id="d3d12-video-decode-conversion-arguments1"></a>
 

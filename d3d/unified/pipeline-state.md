@@ -219,7 +219,7 @@ A [DXGI_FORMAT](formats.md#dxgi-format)-typed value for the depth-stencil format
 
 `SampleDesc`
 
-A [DXGI_SAMPLE_DESC](https://learn.microsoft.com/en-us/windows/win32/api/dxgicommon/ns-dxgicommon-dxgi_sample_desc) structure that specifies multisampling parameters.
+A [`DXGI_SAMPLE_DESC`](formats.md#dxgi-sample-desc) structure that specifies multisampling parameters.
 
 `NodeMask`
 
@@ -396,7 +396,7 @@ typedef enum D3D12_PIPELINE_STATE_SUBOBJECT_TYPE
 | `PRIMITIVE_TOPOLOGY` | [`D3D12_PRIMITIVE_TOPOLOGY_TYPE`](#d3d12-primitive-topology-type) |
 | `RENDER_TARGET_FORMATS` | [`D3D12_RT_FORMAT_ARRAY`](#d3d12_rt_format_array) |
 | `DEPTH_STENCIL_FORMAT` | [`DXGI_FORMAT`](formats.md#dxgi-format) |
-| `SAMPLE_DESC` | [`DXGI_SAMPLE_DESC`](https://learn.microsoft.com/en-us/windows/win32/api/dxgicommon/ns-dxgicommon-dxgi_sample_desc) |
+| `SAMPLE_DESC` | [`DXGI_SAMPLE_DESC`](formats.md#dxgi-sample-desc) |
 | `NODE_MASK` | `UINT` |
 | `CACHED_PSO` | [`D3D12_CACHED_PIPELINE_STATE`](shader-delivery-and-caching.md#d3d12-cached-pipeline-state) |
 | `FLAGS` | [`D3D12_PIPELINE_STATE_FLAGS`](#d3d12-pipeline-state-flags) |

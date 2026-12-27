@@ -403,7 +403,7 @@ A pointer to a memory block that receives a pointer to the `ID3D12VideoMotionEst
 
 #### Return values
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:11:modified:revision -->See [creation validation and results](#motion-objects).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:11:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:11:modified:revision -->With a null `ppVideoMotionEstimator`, the runtime [validates the description](#motion-objects) and returns `S_FALSE` on success without creating an object. For a protected session, the method returns `E_INVALIDARG` if the protection query fails or reports no support.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:11:modified:revision --></ins>
 
 <a id="motion-create-heap"></a>
 
@@ -444,7 +444,7 @@ A pointer to a memory block that receives a pointer to the `ID3D12VideoMotionVec
 
 #### Return values
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:12:modified:revision -->See [creation validation and results](#motion-objects).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:12:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:12:modified:revision -->With a null `ppVideoMotionVectorHeap`, the runtime [validates the description](#motion-objects) and returns `S_FALSE` on success without creating an object. For a protected session, the method returns `E_INVALIDARG` if the protection query fails or reports no support.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:12:modified:revision --></ins>
 
 <a id="motion-estimator-get-desc"></a>
 
@@ -624,7 +624,7 @@ typedef struct D3D12_VIDEO_MOTION_ESTIMATOR_OUTPUT
 
 An [ID3D12VideoMotionVectorHeap](#motion-objects) <ins><!-- d3d12-review-inline:begin:video-motion:M-D3D12_VIDEO_MOTION_ESTIMATOR_OUTPUT:1:modified:migration-49b8bd67f417337a-1 -->containing the hardware-dependent motion estimation output.<!-- d3d12-review-inline:end:video-motion:M-D3D12_VIDEO_MOTION_ESTIMATOR_OUTPUT:1:modified:migration-49b8bd67f417337a-1 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-motion:N-heap-resolve-link:0:authored:migration-8c31f310b0903195-0 -->The resolved texture representation is defined by [resolve output](#d3d12-resolve-video-motion-vector-heap-output).<!-- d3d12-review-inline:end:video-motion:N-heap-resolve-link:0:authored:migration-8c31f310b0903195-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion:N-heap-resolve-link:0:authored:migration-8c31f310b0903195-0 -->[Resolving the heap](#d3d12-resolve-video-motion-vector-heap-output) writes signed X and Y displacements in quarter-pixel units to the R and G channels of a `DXGI_FORMAT_R16G16_SINT` texture.<!-- d3d12-review-inline:end:video-motion:N-heap-resolve-link:0:authored:migration-8c31f310b0903195-0 --></ins>
 
 <a id="d3d12-video-motion-estimator-input"></a>
 

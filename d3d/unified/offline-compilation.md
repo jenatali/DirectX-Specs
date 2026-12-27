@@ -147,7 +147,9 @@ The package version changes whenever the compiler package changes, including cha
 
 <a id="targets"></a>
 
-## Target and application descriptors
+<a id="target-and-application-descriptors"></a>
+
+## Target and application descriptions
 
 [`GetApplicationProfileVersion`](#id3d12compilerfactory-getapplicationprofileversion) takes a `D3D12_COMPILER_TARGET` and a
 [`D3D12_APPLICATION_DESC`](state-object-databases-and-identity.md#d3d12_application_desc).
@@ -713,7 +715,7 @@ The target's adapter family index is local to its factory. The stored identity
 uses the family identifier, ABI and compiler version. The
 [compiler, ABI and application profile version domains](#version-domains),
 the application and engine versions in the
-[application descriptor](state-object-databases-and-identity.md#d3d12_application_desc),
+[application description](state-object-databases-and-identity.md#d3d12_application_desc),
 group versions and database format versions are all separate version domains.
 
 See [Compatibility](runtime-cache-discovery.md#compatibility) and [Failure and lifetime](runtime-cache-discovery.md#failure-and-lifetime). An eligible PSDB need not contain a matching group or value. Runtime eligibility does not permit writable cache maintenance or metadata replacement. A producer that reopens a database for writing uses [CreateCompilerCacheSession](#id3d12compilerfactory-createcompilercachesession), which applies its own full identity checks.
@@ -1062,15 +1064,15 @@ together.
 
 `pTarget` and `pApplicationDesc` are optional only when the database metadata
 supplies the corresponding identity. If no opened database supplies an
-identity, that descriptor must be provided. Otherwise creation returns
+identity, the caller must supply the corresponding description. Otherwise creation returns
 `E_INVALIDARG`. New databases receive the resolved identities. Missing metadata
 in one file may be filled from consistent metadata in another file or from the
-supplied descriptors.
+supplied descriptions.
 
 All existing compiler identities must agree on family identifier, ABI and
 compiler version. All application identities must agree on executable
 filename, application name/version, engine name/version and application profile
-version. Supplied descriptors must agree with stored identities. Null
+version. Supplied descriptions must agree with stored identities. Null
 strings and empty strings are considered equivalent. Application string
 comparisons are case-sensitive. Inconsistent identities
 return `E_INVALIDARG`, rather than silently changing the identity of a populated
@@ -1159,7 +1161,7 @@ None.
 
 ##### Return values
 
-Returns a borrowed, read-only pointer to the resolved application descriptor.
+Returns a borrowed, read-only pointer to the resolved application description.
 
 <a id="id3d12compilercachesession-getcompilertarget"></a>
 
@@ -1235,7 +1237,7 @@ Create an instance of a compiler.
 
 `pCompilerCacheSession` and `ppCompiler` are required. Null inputs cause the function to return
 `E_INVALIDARG`. The compiler retains a reference to its cache session and
-inherits its target, application descriptor and selected value types.
+inherits its target, application description and selected value types.
 The caller owns the returned compiler reference and releases it when no
 longer needed.
 

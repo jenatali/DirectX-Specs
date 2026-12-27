@@ -630,11 +630,11 @@ requirement applies to.
 | [Global root signature](#d3d12_global_root_signature)           | Optional, if present must match shader entry | Call graph reachable from shader entry. |
 | [Local root signature](#d3d12_local_root_signature)            | Optional, if present must match shader entry | Call graph reachable from shader entry (not including calls through shader tables). |
 | [Node mask](#d3d12_node_mask)                                  | Optional, if present match for all exports   | Full state object. |
-| [State object config](#d3d12_state_object_config)               | Optional, if present match for all exports   | <ins><!-- d3d12-review-inline:begin:state-objects:destination:601:modified:edit-22 -->Local state object only, subject to the [collection import rule for additions](#d3d12_state_object_flags).<!-- d3d12-review-inline:end:state-objects:destination:601:modified:edit-22 --></ins> |
+| [State object config](#d3d12_state_object_config)               | Optional, if present match for all exports   | <ins><!-- d3d12-review-inline:begin:state-objects:destination:601:modified:edit-22 -->Local state object only. An executable that allows [state object additions](#d3d12_state_object_flags) can import only collections that also allow additions.<!-- d3d12-review-inline:end:state-objects:destination:601:modified:edit-22 --></ins> |
 
 <a id="association-descriptors"></a>
 
-## Association descriptors
+## Association descriptions
 
 <a id="d3d12_subobject_to_exports_association"></a>
 
@@ -660,7 +660,7 @@ has been seen yet) -- to be resolved later, e.g. on RTPSO creation. See
 Member                              | Definition
 ---------                           | ----------
 `pSubobjectToAssociate` | Pointer to subobject in current state object to define an association to.
-`NumExports` | Size of export array. If 0, this is being explicitly defined as a default association. <ins><!-- d3d12-review-inline:begin:state-objects:destination:631:modified:edit-23 -->For omitted associations, see [default-candidate resolution](#default-resolution).<!-- d3d12-review-inline:end:state-objects:destination:631:modified:edit-23 --></ins>
+`NumExports` | Size of export array. If 0, this is being explicitly defined as a default association. <ins><!-- d3d12-review-inline:begin:state-objects:destination:631:modified:edit-23 -->Without an explicit default, the unassociated candidates of that type in the same scope must have one unique definition to supply an [implicit default](#default-resolution).<!-- d3d12-review-inline:end:state-objects:destination:631:modified:edit-23 --></ins>
 `pExports` | [in] Exports to associate subobject with.
 
 <a id="d3d12_dxil_subobject_to_exports_association"></a>
@@ -682,7 +682,7 @@ that has been seen yet) with shader exports. See [Subobject association behavior
 Member                              | Definition
 ---------                           | ----------
 `SubobjectToAssociate` | Name of subobject defined in a DXIL library.
-`NumExports` | Size of export array. If 0, this is being explicitly defined as a default association. <ins><!-- d3d12-review-inline:begin:state-objects:destination:653:modified:edit-24 -->For omitted associations, see [default-candidate resolution](#default-resolution).<!-- d3d12-review-inline:end:state-objects:destination:653:modified:edit-24 --></ins>
+`NumExports` | Size of export array. If 0, this is being explicitly defined as a default association. <ins><!-- d3d12-review-inline:begin:state-objects:destination:653:modified:edit-24 -->Without an explicit default, the unassociated candidates of that type in the same scope must have one unique definition to supply an [implicit default](#default-resolution).<!-- d3d12-review-inline:end:state-objects:destination:653:modified:edit-24 --></ins>
 `pExports` | [in] Exports to associate subobject with.
 
 <a id="configuration-and-root-signature-relationships"></a>
@@ -1088,7 +1088,7 @@ This subobject is only available on devices with [Tier 1.1](devices-and-capabili
 
 <a id="graph-limits-after-node-overrides"></a>
 
-<ins><!-- d3d12-review-inline:begin:state-objects:N-graph-validation-owner:0:authored:migration-7818b601d6b427ba-0 -->See [graph limits after node overrides](work-graphs.md#graph-validation).<!-- d3d12-review-inline:end:state-objects:N-graph-validation-owner:0:authored:migration-7818b601d6b427ba-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:state-objects:N-graph-validation-owner:0:authored:migration-7818b601d6b427ba-0 -->The graph must satisfy the [work graph limits](work-graphs.md#graph-validation) after all node overrides have been applied.<!-- d3d12-review-inline:end:state-objects:N-graph-validation-owner:0:authored:migration-7818b601d6b427ba-0 --></ins>
 
 <a id="generic-programs"></a>
 

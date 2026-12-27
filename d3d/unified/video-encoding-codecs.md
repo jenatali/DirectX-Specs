@@ -382,7 +382,7 @@ Released declaration: [`D3D12_VIDEO_ENCODER_PICTURE_CONTROL_CODEC_DATA_H264`](vi
 
 Describes the picture level control elements for the associated *EncodeFrame* command.
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:14:modified:revision -->See the [common reference picture flag](video-encoding-controls.md#source-s01-123) for frame type restrictions and the reconstructed picture output requirement.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:14:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:14:modified:revision -->Before setting the [reference picture flag](video-encoding-controls.md#source-s01-123), check that the frame type supports it and supply a destination for the reconstructed picture.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:14:modified:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S01-116:13 -->The H.264 deblocking setting is [`D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_H264.DisableDeblockingFilterConfig`](#source-s01-057), with allowed modes reported in [`D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264.DisableDeblockingFilterSupportedModes`](#source-s01-043).<!-- d3d12-review-inline:end:video-encoding-codecs:S01-116:13 --></ins>
 
@@ -442,9 +442,9 @@ Number of entries in pReferenceFramesReconPictureDescriptors.
 
 `pReferenceFramesReconPictureDescriptors`
 
-Describes the current state of the DPB buffer kept in D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames. The L0/L1 list indices map from past/future references into this descriptor array.
+Describes the current state of the DPB buffer kept in D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames. The L0 and L1 lists index this array of reference picture descriptions.
 
-This array of descriptors, in turn, maps a reference picture for this frame into a resource index in the reconstructed pictures array D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames. Additionally, for each reference picture it indicates the encode and display order number and whether it is a long term reference.
+Each reference picture description identifies a resource by index in `D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC::ReferenceFrames`. Additionally, for each reference picture it indicates the encode and display order number and whether it is a long term reference.
 
 The size of this array always matches <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:focused-review:463:modified:part0 -->D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames.NumTexture2Ds<!-- d3d12-review-inline:end:video-encoding-codecs:focused-review:463:modified:part0 --></ins> for the associated EncodeFrame command.
 
@@ -469,7 +469,7 @@ Requires that **adaptive_ref_pic_marking_mode_flag** is set to 1.
 
 List of *RefPicMarkingOperationsCommandsCount* reference pictures marking operations associated with the current frame.
 
-The operations described by this list need to be reflected in the DPB descriptors accordingly during the encoding session.
+During the encoding session, the DPB entries must reflect the operations in this list.
 
 `List0RefPicModificationsCount`
 
@@ -1006,7 +1006,7 @@ Instantaneous decode refresh frame. Special type of I-frame where no frame after
 | `D3D12_VIDEO_ENCODER_FRAME_TYPE_HEVC_B_FRAME` |  nal_unit_type = TRAIL_R |
 | `D3D12_VIDEO_ENCODER_FRAME_TYPE_HEVC_IDR_FRAME` | nal_unit_type = IDR_W_RADL   |
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:architecture:5:modified:low-delay -->For P frames, see the [low-delay B-frame flag and `AUD_NUT` requirements](#source-s01-044).<!-- d3d12-review-inline:end:video-encoding-codecs:architecture:5:modified:low-delay --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:architecture:5:modified:low-delay -->When the encoder [writes P frames as low-delay B frames](#source-s01-044), the application must signal the B frame type in `AUD_NUT` and elsewhere in the bitstream.<!-- d3d12-review-inline:end:video-encoding-codecs:architecture:5:modified:low-delay --></ins>
 
 <a id="source-s01-118"></a>
 
@@ -1022,7 +1022,7 @@ Maps the current reference picture described by this structure to a resource in 
 
 `IsRefUsedByCurrentPic`
 
-Indicates whether this descriptor entry is being used by the current picture by being indexed from either L0 and/or L1 lists.
+Indicates whether the current picture references this entry through the L0 list, the L1 list or both.
 
 `IsLongTermReference`
 
@@ -1119,9 +1119,9 @@ Number of entries in pReferenceFramesReconPictureDescriptors.
 
 `pReferenceFramesReconPictureDescriptors`
 
-Describes the current state of the DPB buffer kept in D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames. The L0/L1 list indices map from past/future references into this descriptor array.
+Describes the current state of the DPB buffer kept in D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames. The L0 and L1 lists index this array of reference picture descriptions.
 
-This array of descriptors, in turn, maps a reference picture for this frame into a resource index in the reconstructed pictures array D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames. <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:16:modified:revision -->For each reference picture it indicates display order and whether the picture is a long-term reference.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:16:modified:revision --></ins>
+Each reference picture description identifies a resource by index in `D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC::ReferenceFrames`. <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:16:modified:revision -->For each reference picture it indicates display order and whether the picture is a long-term reference.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:16:modified:revision --></ins>
 
 The size of this array always matches <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:focused-review:1147:modified:part0 -->D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames.NumTexture2Ds<!-- d3d12-review-inline:end:video-encoding-codecs:focused-review:1147:modified:part0 --></ins> for the associated EncodeFrame command.
 
@@ -2058,7 +2058,7 @@ The type of frame used to encode the described reference frame associated to thi
 
 `OrderHint`
 
-The reference _ref_order_hint_ AV1 syntax. Even when reference order hints are not coded in the AV1 bitstream, *OrderHint* here must be set to the value used in D3D12_VIDEO_ENCODER_AV1_PICTURE_CONTROL_CODEC_DATA.OrderHint for the previously encoded frame that is now being held as reference by this descriptor.
+The reference _ref_order_hint_ AV1 syntax. Even when reference order hints are not coded in the AV1 bitstream, *OrderHint* here must be set to the value used in D3D12_VIDEO_ENCODER_AV1_PICTURE_CONTROL_CODEC_DATA.OrderHint for the previously encoded frame identified by this reference picture description.
 This information will hint the driver, in a frame type that allows frame references, which are from past frames and which are from future frames (in display order) when comparing against the current frame value of D3D12_VIDEO_ENCODER_AV1_PICTURE_CONTROL_CODEC_DATA.OrderHint.
 
 `PictureIndex`
@@ -2364,27 +2364,27 @@ This value must be within the range [0..D3D12_VIDEO_ENCODER_AV1_CODEC_CONFIGURAT
 
 `ReferenceFramesReconPictureDescriptors`
 
-Describes the current state snapshot of the **complete** (ie. including frames that are not used by current frame but used by future frames, etc) DPB buffer kept in D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames. The reference indices (ie. last, altref, etc) map from past/future references into this descriptor array. The AV1 codec allows up to 8 references in the DPB.
+Describes the current state snapshot of the **complete** (ie. including frames that are not used by current frame but used by future frames, etc) DPB buffer kept in D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames. The reference indices (Last, Altref, etc.) select entries in this array of reference picture descriptions. The AV1 codec allows up to 8 references in the DPB.
 
-This array of descriptors, in turn, maps a reference picture for this frame into a resource index in the reconstructed pictures array D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC.ReferenceFrames.
+Each reference picture description identifies a resource by index in `D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC::ReferenceFrames`.
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S02-069:32 -->The descriptor array has eight slots. The compact resource array's `NumTexture2Ds` follows the complete-DPB management rules; it is not the fixed descriptor array length.<!-- d3d12-review-inline:end:video-encoding-codecs:S02-069:32 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S02-069:32 -->The `ReferenceFramesReconPictureDescriptors` array has eight slots. `NumTexture2Ds` counts entries in the compact resource array under the complete-DPB management rules, not slots in the DPB.<!-- d3d12-review-inline:end:video-encoding-codecs:S02-069:32 --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:72:authored:revision -->The relationship between the eight DPB slots and the compact resource count remains subject to codec confirmation.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:72:authored:revision --></ins>
 
 `ReferenceIndices`
 
-Corresponds to the *ref_frame_idx[i]* AV1 syntax. For a reference type *i*, ReferenceIndices[i] indicates an index between [0..7] into *ReferenceFramesReconPictureDescriptors* where the current frame i-th reference type is stored in the DPB. In other words *ReferenceFramesReconPictureDescriptors[ReferenceIndices[i]]* contains the DPB descriptor for the i-th reference type.
+Corresponds to the *ref_frame_idx[i]* AV1 syntax. For a reference type *i*, ReferenceIndices[i] indicates an index between [0..7] into *ReferenceFramesReconPictureDescriptors* where the current frame i-th reference type is stored in the DPB. In other words *ReferenceFramesReconPictureDescriptors[ReferenceIndices[i]]* contains the DPB entry for the i-th reference type.
 
 The i-th entry of ReferenceIndices[] corresponds to each reference type as follows:
 
 | Index i | Reference type | ReferenceFramesReconPictureDescriptors[ReferenceIndices[i]] |
 |-----------|------------|------------|
-| 0 | Last | DPB Descriptor for Last |
-| 1 | Last2 | DPB Descriptor for Last2 |
-| 2 | Last3 | DPB Descriptor for Last3 |
-| 3 | Golden | DPB Descriptor for Golden |
-| 4 | Bwdref | DPB Descriptor for Bwdref |
+| 0 | Last | DPB entry for Last |
+| 1 | Last2 | DPB entry for Last2 |
+| 2 | Last3 | DPB entry for Last3 |
+| 3 | Golden | DPB entry for Golden |
+| 4 | Bwdref | DPB entry for Bwdref |
 | 5 | <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:73:modified:revision -->Source mapping withheld pending codec review<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:73:modified:revision --></ins> | <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:74:modified:revision -->Source mapping withheld pending codec review<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:74:modified:revision --></ins> |
 | 6 | <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:75:modified:revision -->Source mapping withheld pending codec review<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:75:modified:revision --></ins> | <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:76:modified:revision -->Source mapping withheld pending codec review<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:76:modified:revision --></ins> |
 

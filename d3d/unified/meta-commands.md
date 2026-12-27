@@ -226,15 +226,15 @@ The debug layer validates parameter block sizes and supplied GPU virtual address
 
 ## Enumeration and creation
 
-The application owns the descriptor array storage supplied to enumeration. Both command description `Name` strings and parameter description `Name` strings are borrowed device lifetime storage. The application must not free these strings.
+The application owns the arrays of command and parameter descriptions supplied to the enumeration methods. Both command description `Name` strings and parameter description `Name` strings are borrowed device lifetime storage. The application must not free these strings.
 
 <a id="enumeration-results"></a>
 
 ### Enumeration results
 
-For a valid query, [`EnumerateMetaCommands`](#enumeratemetacommands) and [`EnumerateMetaCommandParameters`](#enumeratemetacommandparameters) write the total available count to the count parameter, not the number of descriptions copied. If the descriptor array pointer is null, the method ignores the input capacity, writes no descriptors and returns `S_OK`.
+For a valid query, [`EnumerateMetaCommands`](#enumeratemetacommands) and [`EnumerateMetaCommandParameters`](#enumeratemetacommandparameters) write the total available count to the count parameter, not the number of descriptions copied. If the output array pointer is null, the method ignores the input capacity, writes no array entries and returns `S_OK`.
 
-Otherwise the input count is the capacity of the array. The method copies the first `min(capacity, total count)` descriptions. If the capacity is insufficient, the method returns `DXGI_ERROR_MORE_DATA` after writing that prefix and the full count. Otherwise it returns `S_OK`. An oversized capacity does not cause extra descriptors to be read or written. If no commands are available or the selected stage has no parameters, the method writes a zero count and no descriptors and returns `S_OK`.
+Otherwise the input count is the capacity of the array. The method copies the first `min(capacity, total count)` descriptions. If the capacity is insufficient, the method returns `DXGI_ERROR_MORE_DATA` after writing that prefix and the full count. Otherwise it returns `S_OK`. The method does not read or write entries beyond the available count. If no commands are available or the selected stage has no parameters, the method writes a zero count and no array entries and returns `S_OK`.
 
 <a id="enumeratemetacommands"></a>
 
@@ -265,7 +265,7 @@ Queries reflection metadata about available meta commands.
 
 #### Return values
 
-The method returns `S_OK` or, for an insufficient descriptor array, `DXGI_ERROR_MORE_DATA` as specified in [Enumeration results](#enumeration-results). For other failures, the method returns an [`HRESULT`](devices-and-capabilities.md#api-result-codes) error code.
+The method returns `S_OK` or, if the output array is too small, `DXGI_ERROR_MORE_DATA` as specified in [Enumeration results](#enumeration-results). For other failures, the method returns an [`HRESULT`](devices-and-capabilities.md#api-result-codes) error code.
 
 <a id="enumeratemetacommandparameters"></a>
 
@@ -299,9 +299,9 @@ Queries reflection metadata about the parameters of the specified meta command.
 
 `pTotalStructureSizeInBytes`
 
-[out, optional] When supplied, `pTotalStructureSizeInBytes` receives the complete stage's parameter value block size, including on a count query or `DXGI_ERROR_MORE_DATA` result. It is not shortened to match a descriptor prefix. For a valid stage with no parameters, the method writes zero to this output.
+[out, optional] When supplied, `pTotalStructureSizeInBytes` receives the complete stage's parameter value block size, including on a count query or `DXGI_ERROR_MORE_DATA` result. This size covers all parameters even if only some parameter descriptions fit in the array. For a valid stage with no parameters, the method writes zero to this output.
 
-`pTotalStructureSizeInBytes` describes the parameter value block, not the array of parameter descriptors and not the size of a [referenced GPU resource](#getrequiredparameterresourcesize).
+`pTotalStructureSizeInBytes` describes the parameter value block, not the array of parameter descriptions and not the size of a [referenced GPU resource](#getrequiredparameterresourcesize).
 
 `pParameterCount`
 
@@ -313,7 +313,7 @@ Queries reflection metadata about the parameters of the specified meta command.
 
 #### Return values
 
-The method returns `S_OK` or, for an insufficient descriptor array, `DXGI_ERROR_MORE_DATA` as specified in [Enumeration results](#enumeration-results). For other failures, the method returns an [`HRESULT`](devices-and-capabilities.md#api-result-codes) error code.
+The method returns `S_OK` or, if the output array is too small, `DXGI_ERROR_MORE_DATA` as specified in [Enumeration results](#enumeration-results). For other failures, the method returns an [`HRESULT`](devices-and-capabilities.md#api-result-codes) error code.
 
 <a id="createmetacommand"></a>
 
@@ -630,7 +630,7 @@ typedef HRESULT ( APIENTRY* PFND3D12DDI_ENUMERATE_META_COMMAND_PARAMETERS_0052 )
 
 `pParameterCount` [in, out] supplies the capacity of `pParameterDescs` [out, optional] and receives the parameter count for `CommandId` and `Stage`. The array order defines parameter ordinals. Names remain valid for the device lifetime.
 
-The driver parameter descriptor omits `StructureOffset`. The runtime derives API offsets and total block size from the ordered parameter types under [parameter layout](#parameter-value-blocks).
+The driver parameter description omits `StructureOffset`. The runtime derives API offsets and total block size from the ordered parameter types under [parameter layout](#parameter-value-blocks).
 
 <a id="driver-meta-storage"></a>
 

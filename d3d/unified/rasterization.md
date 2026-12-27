@@ -968,8 +968,6 @@ consistency even if it may only apply to some.
 
 ### Copy DepthStencil (Partial Subresource)
 
-Partial depth/stencil copies require [programmable sample position support](resource-operations.md#copytextureregion).
-
 Partial subresource copies of the *depth* portion of
 DepthStencil require sample positions to be set, matching content in the
 source, similar to full resource copies. If any content in affected

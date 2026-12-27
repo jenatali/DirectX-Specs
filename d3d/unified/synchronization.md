@@ -210,7 +210,7 @@ This is an aggregate scope for all Draw pipeline stages. A `SyncBefore` value of
 
 ##### D3D12_BARRIER_SYNC_COPY
 
-<ins><!-- d3d12-review-inline:begin:synchronization:S-purpose-D3D12_BARRIER_SYNC_COPY:0:modified:source-dcb03151a444bc33-0-0 -->This scope synchronizes<!-- d3d12-review-inline:end:synchronization:S-purpose-D3D12_BARRIER_SYNC_COPY:0:modified:source-dcb03151a444bc33-0-0 --></ins> Copy commands. <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:232 -->This scope also covers [asynchronous copies](resource-operations.md#async-recording), [ClearTextureSubresources](resource-operations.md#cleartexturesubresources) and [FillBuffers](resource-operations.md#fillbuffers).<!-- d3d12-review-inline:end:synchronization:destination:0:modified:232 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:S-purpose-D3D12_BARRIER_SYNC_COPY:0:modified:source-dcb03151a444bc33-0-0 -->This scope synchronizes<!-- d3d12-review-inline:end:synchronization:S-purpose-D3D12_BARRIER_SYNC_COPY:0:modified:source-dcb03151a444bc33-0-0 --></ins> Copy commands. <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:232 -->This scope also covers [asynchronous copies](#resource-operation-barriers), [ClearTextureSubresources](resource-operations.md#cleartexturesubresources) and [FillBuffers](resource-operations.md#fillbuffers).<!-- d3d12-review-inline:end:synchronization:destination:0:modified:232 --></ins>
 
 ##### D3D12_BARRIER_SYNC_RESOLVE
 
@@ -642,7 +642,7 @@ Both `LayoutBefore` and `LayoutAfter` must be compatible with the type of queue 
 
 <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:659 -->After a sequence of barriers, the subresource has the `LayoutAfter` of the last layout transition. A [memory-access-only barrier](#d3d12_barrier_layout_undefined) leaves the layout unchanged.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:659 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:synchronization:architecture:1:authored:fence-layouts -->See [texture transitions with fence barriers](#fence-barrier-layouts) for restrictions on consecutive signals or waits and the required wait layout.<!-- d3d12-review-inline:end:synchronization:architecture:1:authored:fence-layouts --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:architecture:1:authored:fence-layouts -->Within one `ExecuteCommandLists` scope, two layout transitions by `SignalBarrier` on the same subresource require an intervening `WaitBarrier`, and vice versa. The [corresponding wait](#fence-barrier-layouts) must use the signal’s `LayoutAfter` or `D3D12_BARRIER_LAYOUT_UNDEFINED` for `LayoutBefore`.<!-- d3d12-review-inline:end:synchronization:architecture:1:authored:fence-layouts --></ins>
 
 <a id="transition-sample-positions"></a>
 
@@ -703,7 +703,7 @@ Note that accessing simultaneous-access textures is generally much slower than s
 
 <a id="self-copy"></a>
 
-<ins><!-- d3d12-review-inline:begin:synchronization:behavior-ownership:3:modified:copy -->For the common layout required when copying within a texture subresource, see [self-copy and overlap](resource-operations.md#copy-self-and-alias).<!-- d3d12-review-inline:end:synchronization:behavior-ownership:3:modified:copy --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:behavior-ownership:3:modified:copy -->To [copy within one texture subresource](resource-operations.md#copy-self-and-alias), use a common layout and nonoverlapping regions.<!-- d3d12-review-inline:end:synchronization:behavior-ownership:3:modified:copy --></ins>
 
 <a id="barrier-groups"></a>
 
@@ -928,7 +928,7 @@ splitBarrierEnd.LayoutAfter = D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_SHADER_RESOURCE;
 
 Split barriers across `ExecuteCommandLists` boundaries are allowed.  In this case all `AccessBefore` and `AccessAfter` values are effectively ignored since the `ExecuteCommandLists` boundaries take care of any cache flushing.  Essentially, cross-`ExecuteCommandLists` split barriers are layout-only barriers.  Therefore, splitting a buffer barrier or a simultaneous-access texture barrier across `ExecuteCommandLists` boundaries serves no purpose.  An unmatched BEGIN or END split barrier on a buffer or simultaneous-access texture in a given `ExecuteCommandLists` scope is effectively unused and the Debug Layer produces a warning.
 
-<ins><!-- d3d12-review-inline:begin:synchronization:architecture:3:authored:global-split -->For global barriers, see [local split dependencies using a fence](#split-dependencies).<!-- d3d12-review-inline:end:synchronization:architecture:3:authored:global-split --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:architecture:3:authored:global-split -->To [split a global barrier](#split-dependencies), use `SignalBarrier` and `WaitBarrier` with a command list scoped fence. `D3D12_BARRIER_SYNC_SPLIT` requires a resource to track completion.<!-- d3d12-review-inline:end:synchronization:architecture:3:authored:global-split --></ins>
 
 <a id="enhanced-aliasing"></a>
 
@@ -1727,7 +1727,7 @@ Resource caches on the GPU are required to be coherent at the start of `ExecuteC
 
 It is expected that all caches are coherent across all COMPUTE and DIRECT queues on the same device. However, CPU/GPU dependencies or cross-queue dependencies involving other queue types such as COPY and VIDEO queues may require full cache flush or invalidation.
 
-<ins><!-- d3d12-review-inline:begin:fence-barriers:editorial-20261217:0:modified:global-directions -->For these external dependencies, the application must set `D3D12_BARRIER_ACCESS_GLOBAL` in `AccessAfter` for a `SignalBarrier` or in `AccessBefore` for a `WaitBarrier` to guarantee data coherency. See the [CPU/GPU exception for `NO_ACCESS`](#no-access-exception).<!-- d3d12-review-inline:end:fence-barriers:editorial-20261217:0:modified:global-directions --></ins>
+<ins><!-- d3d12-review-inline:begin:fence-barriers:editorial-20261217:0:modified:global-directions -->For these external dependencies, the application must set `D3D12_BARRIER_ACCESS_GLOBAL` in `AccessAfter` for a `SignalBarrier` or in `AccessBefore` for a `WaitBarrier` to guarantee data coherency. For [CPU/GPU synchronization](#no-access-exception), `D3D12_BARRIER_ACCESS_NO_ACCESS` is permitted when there are no writes to flush or no caches to invalidate.<!-- d3d12-review-inline:end:fence-barriers:editorial-20261217:0:modified:global-directions --></ins>
 
 Unnecessary cache flushes and cache invalidation can be costly. Cross-queue dependencies specifically between COMPUTE and DIRECT queues on the same device should avoid using the `D3D12_BARRIER_ACCESS_GLOBAL` bit to avoid unneeded overhead.
 
@@ -1913,7 +1913,7 @@ The COMMON state can be used for all usages on a Copy queue using the implicit s
 
 #### D3D12_RESOURCE_STATE_UNORDERED_ACCESS
 
-<ins><!-- d3d12-review-inline:begin:synchronization:L-purpose-D3D12_RESOURCE_STATE_UNORDERED_ACCESS:0:modified:migration-d37faf696c88d6e2-0 -->The resource is used for unordered access. A subresource must be in this state when it is accessed by the GPU via an unordered access view. A subresource must also be in this state when it is cleared with [ID3D12GraphicsCommandList::ClearUnorderedAccessViewUint](resource-operations.md#clearunorderedaccessviewuint) or [ID3D12GraphicsCommandList::ClearUnorderedAccessViewFloat](resource-operations.md#clearunorderedaccessviewfloat). The [matrix conversion](resource-operations.md#recording-and-access) destination buffer must be in this state. This is a read/write state.<!-- d3d12-review-inline:end:synchronization:L-purpose-D3D12_RESOURCE_STATE_UNORDERED_ACCESS:0:modified:migration-d37faf696c88d6e2-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:L-purpose-D3D12_RESOURCE_STATE_UNORDERED_ACCESS:0:modified:migration-d37faf696c88d6e2-0 -->The resource is used for unordered access. A subresource must be in this state when it is accessed by the GPU via an unordered access view. A subresource must also be in this state when it is cleared with [ID3D12GraphicsCommandList::ClearUnorderedAccessViewUint](resource-operations.md#clearunorderedaccessviewuint) or [ID3D12GraphicsCommandList::ClearUnorderedAccessViewFloat](resource-operations.md#clearunorderedaccessviewfloat). The [matrix conversion](#resource-operation-barriers) destination buffer must be in this state. This is a read/write state.<!-- d3d12-review-inline:end:synchronization:L-purpose-D3D12_RESOURCE_STATE_UNORDERED_ACCESS:0:modified:migration-d37faf696c88d6e2-0 --></ins>
 
 #### D3D12_RESOURCE_STATE_DEPTH_WRITE
 
@@ -1925,7 +1925,7 @@ The COMMON state can be used for all usages on a Copy queue using the implicit s
 
 #### D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE
 
-<ins><!-- d3d12-review-inline:begin:synchronization:L-purpose-D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE:0:modified:migration-936432b80786acd7-0 -->The resource is used with a shader other than the pixel shader or as the source buffer for [matrix conversion](resource-operations.md#recording-and-access). A subresource must be in this state before being read by any stage (except for the pixel shader stage) via a shader resource view. You can still use the resource in a pixel shader with this flag as long as it also has the flag `D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE` set. This is a read-only state.<!-- d3d12-review-inline:end:synchronization:L-purpose-D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE:0:modified:migration-936432b80786acd7-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:L-purpose-D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE:0:modified:migration-936432b80786acd7-0 -->The resource is used with a shader other than the pixel shader or as the source buffer for [matrix conversion](#resource-operation-barriers). A subresource must be in this state before being read by any stage (except for the pixel shader stage) via a shader resource view. You can still use the resource in a pixel shader with this flag as long as it also has the flag `D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE` set. This is a read-only state.<!-- d3d12-review-inline:end:synchronization:L-purpose-D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE:0:modified:migration-936432b80786acd7-0 --></ins>
 
 #### D3D12_RESOURCE_STATE_PIXEL_SHADER_RESOURCE
 
@@ -2096,7 +2096,7 @@ There are three types of resource barriers:
 
     Note that you can use the `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES` flag to specify that all subresources within a resource are being transitioned.
 
-    <ins><!-- d3d12-review-inline:begin:synchronization:d32s8:0:authored:legacy -->For transitions by subresource index, see the [plane coverage required for interleaved D32S8 UAV access](formats.md#d32s8-uavs).<!-- d3d12-review-inline:end:synchronization:d32s8:0:authored:legacy --></ins>
+    <ins><!-- d3d12-review-inline:begin:synchronization:d32s8:0:authored:legacy -->Transitions into or out of [interleaved D32S8 UAV access](formats.md#d32s8-uavs) must cover both planes of each affected mip level and array slice.<!-- d3d12-review-inline:end:synchronization:d32s8:0:authored:legacy --></ins>
 
 - **Aliasing barrier**. An aliasing barrier indicates a transition between usages of two different resources which have overlapping mappings into the same heap. This applies to both reserved and placed resources. A [`D3D12_RESOURCE_ALIASING_BARRIER`](#legacy-barrier-types) structure is used to specify both the *before* resource and the *after* resource.
 
@@ -2342,6 +2342,52 @@ The number of submitted barrier descriptions.
 Pointer to an array of barrier descriptions.
 
 ## Operation-specific contracts
+
+<a id="resource-operation-barriers"></a>
+
+### Resource operation barriers
+
+With [enhanced barriers](#enhanced-barriers), use the [synchronization scope](#barrier-sync) and [access](#barrier-access) for the operation. The last column gives the corresponding [legacy resource state](#legacy-resource-states). A dash identifies an [asynchronous command](resource-operations.md#async-recording).
+
+<ins><!-- d3d12-review-inline:begin:synchronization:operation-layouts:0:authored:compatibility -->For each texture subresource, choose a [layout](#barrier-layout) that supports the [required access](#layout-access-compatibility) on the [executing queue](#queue-compatibility). The table lists the layouts named for each access. Other compatible layouts can also be used. [Simultaneous-access textures](#simultaneous-access) have an immutable layout. Buffers have no layout.<!-- d3d12-review-inline:end:synchronization:operation-layouts:0:authored:compatibility --></ins>
+
+<!-- d3d12-review-alert:begin:resource-operations:access-table:1:authored:migration-c51fb10121d06b48-0 -->
+
+> [!WARNING]
+> **Authored synthesis - human review pending.**
+>
+> | Method | Enhanced barrier synchronization scope | Enhanced barrier access | Enhanced barrier layout | Legacy resource state |
+> |---|---|---|---|---|
+> | [`CopyBufferRegion`](resource-operations.md#copybufferregion) | `COPY` | `COPY_SOURCE` / `COPY_DEST` | Not applicable (buffers) | `COPY_SOURCE` / `COPY_DEST` |
+> | [`AtomicCopyBufferUINT`](resource-operations.md#id3d12graphicscommandlist1-atomiccopybufferuint), [`AtomicCopyBufferUINT64`](resource-operations.md#id3d12graphicscommandlist1-atomiccopybufferuint64) | `COPY` | `COPY_SOURCE` / `COPY_DEST` | Not applicable (buffers) | `COPY_SOURCE` / `COPY_DEST` |
+> | [`CopyTextureRegion`](resource-operations.md#copytextureregion), [`CopyResource`](resource-operations.md#copyresource), [`CopyTiles`](resource-operations.md#copytiles) | `COPY` | `COPY_SOURCE` / `COPY_DEST` | `COPY_SOURCE` / `COPY_DEST` | `COPY_SOURCE` / `COPY_DEST` |
+> | [`CopyBufferRegions`](resource-operations.md#copybufferregions) | `COPY` | `COPY_SOURCE` / `COPY_DEST` | Not applicable (buffers) | — |
+> | [`CopyTextureRegions`](resource-operations.md#copytextureregions), [`CopyResources`](resource-operations.md#copyresources), [`CopyTilesAsync`](resource-operations.md#copytilesasync) | `COPY` | `COPY_SOURCE` / `COPY_DEST` | `COPY_SOURCE` / `COPY_DEST` | — |
+> | [`ClearTextureSubresources`](resource-operations.md#cleartexturesubresources) | `COPY` | `COPY_DEST` | `COPY_DEST` | — |
+> | [`WriteBufferImmediate`](resource-operations.md#id3d12graphicscommandlist2-writebufferimmediate) | `COPY` | `COPY_DEST` | Not applicable (buffers) | `COPY_DEST` |
+> | [`FillBuffers`](resource-operations.md#fillbuffers), [`ResolveQueryDataAsync`](counters-queries-and-predication.md#resolvequerydataasync) | `COPY` | `COPY_DEST` | Not applicable (buffers) | — |
+> | [`ClearRenderTargetView`](resource-operations.md#clearrendertargetview) | `RENDER_TARGET` | `RENDER_TARGET` | `RENDER_TARGET` | `RENDER_TARGET` |
+> | [`ClearBoundRenderTargetViews`](resource-operations.md#clearboundrendertargetviews) | `RENDER_TARGET` | `RENDER_TARGET` | `RENDER_TARGET` | — |
+> | [`ClearDepthStencilView`](resource-operations.md#cleardepthstencilview), selected aspects | `DEPTH_STENCIL` | `DEPTH_STENCIL_WRITE` | `DEPTH_STENCIL_WRITE` | `DEPTH_WRITE` |
+> | [`ClearBoundDepthStencilView`](resource-operations.md#clearbounddepthstencilview), selected aspects | `DEPTH_STENCIL` | `DEPTH_STENCIL_WRITE` | `DEPTH_STENCIL_WRITE` | — |
+> | [`ClearUnorderedAccessViewFloat`](resource-operations.md#clearunorderedaccessviewfloat), [`ClearUnorderedAccessViewUint`](resource-operations.md#clearunorderedaccessviewuint) | `CLEAR_UNORDERED_ACCESS_VIEW` | `UNORDERED_ACCESS` | `UNORDERED_ACCESS` | `UNORDERED_ACCESS` |
+> | [`ResolveSubresource`](resource-operations.md#resolvesubresource), [`ResolveSubresourceRegion`](resource-operations.md#resolvesubresourceregion) | `RESOLVE` | `RESOLVE_SOURCE` / `RESOLVE_DEST` | `RESOLVE_SOURCE` / `RESOLVE_DEST` | `RESOLVE_SOURCE` / `RESOLVE_DEST` |
+> | [`ResolveSubresourceRegionAsync`](resource-operations.md#resolvesubresourceregionasync) | `RESOLVE` | `RESOLVE_SOURCE` / `RESOLVE_DEST` | `RESOLVE_SOURCE` / `RESOLVE_DEST` | — |
+> | [`ConvertLinearAlgebraMatrix`](resource-operations.md#convertlinearalgebramatrix) | [`CONVERT_LINEAR_ALGEBRA_MATRIX`](#matrix-conversion-sync) | `SHADER_RESOURCE` / `UNORDERED_ACCESS` | Not applicable (buffers) | `NON_PIXEL_SHADER_RESOURCE` / `UNORDERED_ACCESS` |
+
+<!-- d3d12-review-alert:end:resource-operations:access-table:1:authored:migration-c51fb10121d06b48-0 -->
+
+<ins><!-- d3d12-review-inline:begin:resource-operations:access-table:2:authored:migration-3018dc997c21ec28-0 -->Paired entries list the source first and the destination second. The last four columns omit the prefixes `D3D12_BARRIER_SYNC_`, `D3D12_BARRIER_ACCESS_`, `D3D12_BARRIER_LAYOUT_` and `D3D12_RESOURCE_STATE_`, respectively. For `CopyTiles` and `CopyTilesAsync`, the copy direction determines which resource is the source and which is the destination.<!-- d3d12-review-inline:end:resource-operations:access-table:2:authored:migration-3018dc997c21ec28-0 --></ins>
+
+<ins><!-- d3d12-review-inline:begin:resource-operations:copy-access:0:authored:layouts -->On direct and compute queues, `COPY_SOURCE` and `COPY_DEST` access also permit the corresponding queue-specific copy layouts and [common layouts](#barrier-free-access). `COPY_SOURCE` additionally permits `GENERIC_READ` and its queue-specific variants. On a copy queue, textures must use `COMMON`.<!-- d3d12-review-inline:end:resource-operations:copy-access:0:authored:layouts --></ins>
+
+<ins><!-- d3d12-review-inline:begin:resource-operations:copy-access:1:authored:states -->With legacy barriers, eligible resources in `COMMON` can be [implicitly promoted](#legacy-promotion-and-decay) to `COPY_SOURCE` or `COPY_DEST`. The [`GENERIC_READ` state](#d3d12-resource-states) includes `COPY_SOURCE`.<!-- d3d12-review-inline:end:resource-operations:copy-access:1:authored:states --></ins>
+
+<ins><!-- d3d12-review-inline:begin:resource-operations:sync-links:0:authored:migration-28409a11efd95aca-0 -->UAV clears use `D3D12_BARRIER_SYNC_CLEAR_UNORDERED_ACCESS_VIEW`, not `D3D12_BARRIER_SYNC_COMPUTE_SHADING`. D3D12 does not guarantee [implicit ordering](resource-operations.md#uav-clear-values) between UAV clears or between UAV clears and other UAV accesses, including dispatches. See [barrier-free access](#barrier-free-access) and [barrier model interoperation](#model-interoperation) for when a barrier is required.<!-- d3d12-review-inline:end:resource-operations:sync-links:0:authored:migration-28409a11efd95aca-0 --></ins>
+
+<ins><!-- d3d12-review-inline:begin:resource-operations:preservation-621:8:authored:fragment -->For [in-place decompression](resource-operations.md#regional-resolve-support), the source and destination specify the same subresource and region. Both `ResolveSubresourceRegion` and `ResolveSubresourceRegionAsync` require only `RESOLVE_SOURCE` access in this case.<!-- d3d12-review-inline:end:resource-operations:preservation-621:8:authored:fragment --></ins>
+
+See [DiscardResource access requirements](resource-operations.md#discard-access-requirements) for the rules by command list type and resource flags.
 
 ### Work graphs
 
@@ -2768,7 +2814,7 @@ typedef struct D3D12DDIARG_BARRIER_0094 {
 } D3D12DDIARG_BARRIER_0094;
 ```
 
-<ins><!-- d3d12-review-inline:begin:synchronization:D-payload-fields:0:authored:migration-5b2366d66dbb460a-0 -->Driver buffer barriers have no API `Offset` or `Size` fields. The internal ranged descriptor instead has a scalar `Subresource` index.<!-- d3d12-review-inline:end:synchronization:D-payload-fields:0:authored:migration-5b2366d66dbb460a-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:D-payload-fields:0:authored:migration-5b2366d66dbb460a-0 -->Driver buffer barriers have no API `Offset` or `Size` fields. The internal ranged barrier instead has a scalar `Subresource` index.<!-- d3d12-review-inline:end:synchronization:D-payload-fields:0:authored:migration-5b2366d66dbb460a-0 --></ins>
 
 #### PFND3D12DDI_BARRIER_0094
 

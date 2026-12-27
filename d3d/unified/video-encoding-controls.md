@@ -1660,7 +1660,7 @@ Released declaration: [`D3D12_VIDEO_ENCODER_SEQUENCE_CONTROL_DESC`](video-encodi
 
 `Flags`
 
-Indicates the sequence control descriptor flags for the current operation.
+Indicates the sequence control flags for the current operation.
 
 `IntraRefreshConfig`
 
@@ -1690,7 +1690,7 @@ Rate control configuration.
 
 2. <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:33:modified:revision -->The driver reports support for dynamic rate control changes through `D3D12_VIDEO_ENCODER_SUPPORT_FLAG_RATE_CONTROL_RECONFIGURATION_AVAILABLE`.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:33:modified:revision --></ins>
 
-3. <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:34:modified:revision -->Frames with different `TemporalLayerIndex` values can have different bitrates or QP constants, but must use the same rate control mode. The first `EncodeFrame` for each layer supplies its initial configuration without `D3D12_VIDEO_ENCODER_SEQUENCE_CONTROL_FLAG_RATE_CONTROL_CHANGE`. For later changes, the host must set this flag if dynamic reconfiguration is supported or recreate the encoder otherwise. See the [exception for toggling frame analysis alone](#source-s08-019).<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:34:modified:revision --></ins>
+3. <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:34:modified:revision -->Frames with different `TemporalLayerIndex` values can have different bitrates or QP constants, but must use the same rate control mode. The first `EncodeFrame` for each layer supplies its initial configuration without `D3D12_VIDEO_ENCODER_SEQUENCE_CONTROL_FLAG_RATE_CONTROL_CHANGE`. For later changes, the host must set this flag if dynamic reconfiguration is supported or recreate the encoder otherwise. If the only change is [enabling or disabling frame analysis](#source-s08-019), do not set the change flag or recreate the encoder.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:34:modified:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-controls:architecture:5:authored:rate -->See [AV1 rate control reconfiguration](#source-s02-055).<!-- d3d12-review-inline:end:video-encoding-controls:architecture:5:authored:rate --></ins>
 
@@ -1704,7 +1704,7 @@ Describes the resolution to use when encoding this frame.
 
 3. A change in resolution in the middle of the encoding session might require in some codecs a GOP to be reset with a potential force IDR/Key frame request, also resetting the DPB buffer/frame management algorithms.
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:architecture:6:authored:resolution -->See [AV1 key-frame and reference resolution requirements](video-encoding-codecs.md#source-s02-054).<!-- d3d12-review-inline:end:video-encoding-controls:architecture:6:authored:resolution --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-controls:architecture:6:authored:resolution -->[AV1 resolution changes](video-encoding-codecs.md#source-s02-054) require a key frame. Each reference for a switch frame must have at least the resolution of that frame.<!-- d3d12-review-inline:end:video-encoding-controls:architecture:6:authored:resolution --></ins>
 
 `SelectedLayoutMode`
 
@@ -1778,7 +1778,7 @@ Released declaration: [`D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC`](video-encodin
 
 `Flags`
 
-Indicates the picture control descriptor flags.
+Indicates the picture control flags.
 
 `PictureControlCodecData`
 
@@ -1800,7 +1800,7 @@ Contains the reconstructed pictures from the past encoding operations outputs.
 
 4. The output of the encode operation for a given frame must also return the reconstructed picture if marked as used as reference for future usage in next frames, the client passes the reconstructed pictures in future EncodeFrame commands.
 
-5. <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-124:13 -->**Legacy H.264/HEVC temporal layer restriction (pending confirmation):** For these legacy picture controls, if coding temporal layers, a picture can only use as references pictures on lower *TemporalLayerIndex* than its own. The temporal layer indices are specified in the picture control structure and in the reference picture descriptors.<!-- d3d12-review-inline:end:video-encoding-controls:S01-124:13 --></ins>
+5. <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-124:13 -->**Legacy H.264/HEVC temporal layer restriction (pending confirmation):** For these legacy picture controls, if coding temporal layers, a picture can only use as references pictures on lower *TemporalLayerIndex* than its own. The temporal layer indices are specified in the picture control structure and in the reference picture descriptions.<!-- d3d12-review-inline:end:video-encoding-controls:S01-124:13 --></ins>
 
 > **Legacy H.264/HEVC list interpretation:** The HW limitations for the number of reference pictures are expressed in terms of the maximum number of elements present in L0 (MaxL0ReferencesForP/MaxL0ReferencesForB) and L1 (MaxL1ReferencesForB) lists and limiting by MaxDPBCapacity the maximum number of unique indices in (L0 union L1) that map into pReferenceFramesReconPictureDescriptors.
 There's no limitation to the number of DPB entries being passed in pReferenceFramesReconPictureDescriptors, but instead in the number of entries on that array being references by the L0 and L1 lists. This allows the user to track the state of a DPB in pReferenceFramesReconPictureDescriptors within the restrictions defined by the codec standard limitations and only use a subset restricted by the HW limitations when calling EncodeFrame. For example: In HEVC, the user could keep track of the latest 15 encoded pictures in pReferenceFramesReconPictureDescriptors but only use a subset of them that falls within the HW restrictions, by assigning a limited number of unique indices in the L0 and L1 lists.
@@ -2349,7 +2349,7 @@ Released declaration: [`D3D12_FEATURE_DATA_VIDEO_ENCODER_RESOLVE_INPUT_PARAM_LAY
 
 ### Input layout resolution requirements
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:S07-029:0 -->For the input and output resource states, see [`ID3D12VideoEncodeCommandList4::ResolveInputParamLayout`](video-encoding.md#id3d12videoencodecommandlist4--resolveinputparamlayout).<!-- d3d12-review-inline:end:video-encoding-controls:S07-029:0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-controls:S07-029:0 -->For [`ResolveInputParamLayout`](video-encoding.md#id3d12videoencodecommandlist4--resolveinputparamlayout), use `VIDEO_ENCODE_READ` for the input textures and `VIDEO_ENCODE_WRITE` for the output buffer. Encoding reads that buffer in `VIDEO_ENCODE_READ`.<!-- d3d12-review-inline:end:video-encoding-controls:S07-029:0 --></ins>
 
 <a id="source-s07-030"></a>
 
@@ -2819,7 +2819,7 @@ Each 2D texture in <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:94:modified:revision -->Each metadata texture must match the input frame dimensions and use `DXGI_FORMAT_R8_UINT`. The driver must ignore the motion vector if the value is `255`. Any other value is the [codec-specific DPB index](#input-map-dpb-indices) of the reference frame from which the vector points. The driver may use that vector.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:94:modified:revision --></ins>
 
-> <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:95:modified:revision -->See [`D3D12_VIDEO_ENCODER_MOTION_SEARCH_SUPPORT_FLAG_GPU_TEXTURE_MULTIPLE_REFERENCES`](#source-s07-015) for the restriction on distinct DPB indices in each map.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:95:modified:revision --></ins>
+> <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:95:modified:revision -->Without [`D3D12_VIDEO_ENCODER_MOTION_SEARCH_SUPPORT_FLAG_GPU_TEXTURE_MULTIPLE_REFERENCES`](#source-s07-015), all values other than `255` in a given metadata texture must identify the same DPB entry.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:95:modified:revision --></ins>
 
 `pMotionVectorMapsMetadataSubresources`
 
@@ -2835,7 +2835,7 @@ Provides more information to the driver about picture control associated with th
 
 #### Remarks
 
-For example, if `MotionUnitPrecision` is `D3D12_VIDEO_ENCODER_FRAME_INPUT_MOTION_UNIT_PRECISION_FULL_PIXEL`, a motion vector in position `(x, y)` of a `ppMotionVectorMaps[0]` texture having a `R16G16` value of `(-3, 6)` and with associated `(x, y)` metadata in `ppMotionVectorMapsMetadata[0]` having a `R8` value of `1`, indicates this is a motion vector starting from the `(x - 3, y + 6)` pixel position of the DPB descriptors entry number `1`, pointing into the pixel position `(x, y)` of the current frame.
+For example, if `MotionUnitPrecision` is `D3D12_VIDEO_ENCODER_FRAME_INPUT_MOTION_UNIT_PRECISION_FULL_PIXEL`, a motion vector in position `(x, y)` of a `ppMotionVectorMaps[0]` texture having a `R16G16` value of `(-3, 6)` and with associated `(x, y)` metadata in `ppMotionVectorMapsMetadata[0]` having a `R8` value of `1`, indicates this is a motion vector starting from the `(x - 3, y + 6)` pixel position of the picture identified by DPB entry `1`, pointing into the pixel position `(x, y)` of the current frame.
 
 To clarify also, all positions (x, y) where ppMotionVectorMapsMetadata[0] has an `R8` value `255` indicates that there is no motion vector hint for the driver in that position.
 
@@ -2885,7 +2885,7 @@ Defines the numerical unit used in the `D3D12_VIDEO_ENCODER_MOVE_RECT` values.
 
 `Flags`
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:101:authored:revision -->See [multiple hints](#source-s07-043) for overlapping move regions.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:101:authored:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:101:authored:revision -->Set [`D3D12_VIDEO_ENCODER_MOVEREGION_INFO_FLAG_MULTIPLE_HINTS`](#source-s07-043) for overlapping move regions. This requires `D3D12_VIDEO_ENCODER_MOTION_SEARCH_SUPPORT_FLAG_MULTIPLE_HINTS`.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:101:authored:revision --></ins>
 
 <a id="source-s07-045"></a>
 
@@ -3160,7 +3160,7 @@ Subresource index for `pDownscaledFrame`.
 
 Downscaled reference frame textures to perform two pass frame analysis. Downscaling factor indicated by `D3D12_VIDEO_ENCODER_HEAP_DESC1.Pow2DownscaleFactor`.
 
-> <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:113:modified:revision -->For a lower-resolution first pass, the DPB snapshots and reference lists must mirror each other. `D3D12_VIDEO_ENCODER_FRAME_ANALYSIS.DownscaledReferences` and `D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC1.ReferenceFrames` must refer to the same frames at their respective resolutions. See [reference pictures when skipping the first pass](#source-s08-019).<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:113:modified:revision --></ins>
+> <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:113:modified:revision -->For a lower-resolution first pass, the DPB snapshots and reference lists must mirror each other. `D3D12_VIDEO_ENCODER_FRAME_ANALYSIS.DownscaledReferences` and `D3D12_VIDEO_ENCODER_PICTURE_CONTROL_DESC1.ReferenceFrames` must refer to the same frames at their respective resolutions. If a reference picture [skips the first pass](#source-s08-019), the application must downscale its full-resolution reconstruction to keep the two DPBs in sync.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:113:modified:revision --></ins>
 
 <a id="source-s08-025"></a>
 
@@ -3314,7 +3314,7 @@ Structure encapsulating the compressed bitstream output for the encoding operati
 
 1. The output bitstream is expected to contain the subregion headers, **but not the picture, sequence, video or other headers**. The responsibility to code those headers and generate the complete bitstream is delegated to the host.
 
-2. <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:35:modified:revision -->For frame buffer output, all subregions of a frame must be contiguous in top-to-bottom, left-to-right order. For [`SUBREGIONS` notification](video-encoding.md#source-s04-015), see [buffer partitioning](#source-s04-008).<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:35:modified:revision --></ins>
+2. <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:35:modified:revision -->For frame buffer output, all subregions of a frame must be contiguous in top-to-bottom, left-to-right order. For [`SUBREGIONS` notification](video-encoding.md#source-s04-015), supply either [one buffer for the driver to partition](#source-s04-008) or a different buffer for each subregion.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:35:modified:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-controls:architecture:12:authored:tile-assembly -->For AV1, see [tile group and header assembly](video-encoding-codecs.md#source-s02-053).<!-- d3d12-review-inline:end:video-encoding-controls:architecture:12:authored:tile-assembly --></ins>
 

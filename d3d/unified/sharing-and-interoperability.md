@@ -173,7 +173,7 @@ HRESULT CreateSharedHandle(
 
 [in, optional] A **NULL**-terminated **UNICODE** string that contains the name to associate with the <ins><!-- d3d12-review-inline:begin:sharing-interop:API-CreateSharedHandle-parameters:14:modified:migration-ef7551c97616bc7d-0 -->shared object<!-- d3d12-review-inline:end:sharing-interop:API-CreateSharedHandle-parameters:14:modified:migration-ef7551c97616bc7d-0 --></ins>. The name is limited to <ins><!-- d3d12-review-inline:begin:sharing-interop:API-CreateSharedHandle-parameters:14:modified:migration-6d31d88e74f8dc4c-1 -->`MAX_PATH`<!-- d3d12-review-inline:end:sharing-interop:API-CreateSharedHandle-parameters:14:modified:migration-6d31d88e74f8dc4c-1 --></ins> characters. Name comparison is case-sensitive. <ins><!-- d3d12-review-inline:begin:sharing-interop:destination:0:modified:unnamed -->A null `Name` requests an unnamed handle.<!-- d3d12-review-inline:end:sharing-interop:destination:0:modified:unnamed --></ins>
 
-<ins><!-- d3d12-review-inline:begin:sharing-interop:destination:0:modified:prefix -->See [namespace selection](#nt-handles). The remainder of the name after any prefix can contain any character except a backslash (`\`).<!-- d3d12-review-inline:end:sharing-interop:destination:0:modified:prefix --></ins>
+<ins><!-- d3d12-review-inline:begin:sharing-interop:destination:0:modified:prefix -->The case-sensitive prefixes `Global\` and `Local\` select the [global and session namespaces](#nt-handles), respectively. The rest of the name cannot contain a backslash (`\`).<!-- d3d12-review-inline:end:sharing-interop:destination:0:modified:prefix --></ins>
 
 The object can be created in a private namespace. For more information, see [Object Namespaces](https://learn.microsoft.com/en-us/windows/desktop/Sync/object-namespaces).
 
@@ -279,7 +279,7 @@ This method returns one of the [D3D12 Return Codes](devices-and-capabilities.md#
 
 For cross-adapter sharing, all of the usual cross-queue resource sharing rules still apply. Your application must issue the appropriate barriers to ensure proper synchronization and coherence between the two adapters. Your application should use cross-adapter fences to coordinate the scheduling of command lists submitted to multiple adapters.
 
-<ins><!-- d3d12-review-inline:begin:sharing-interop:SH-sync:3:authored:migration-8c9a5ab6d704177f-0 -->When the application uses a fence to synchronize work across adapters, the fence must be created for cross-adapter sharing under the [full fence creation flag requirements](execution.md#fence-observation-requirements). Before a consumer uses shared bytes, the producer's writes must be made available using the applicable barrier and queue ordering rules. After consumption, a separate return signal can make reuse safe.<!-- d3d12-review-inline:end:sharing-interop:SH-sync:3:authored:migration-8c9a5ab6d704177f-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:sharing-interop:SH-sync:3:authored:migration-8c9a5ab6d704177f-0 -->To synchronize work across adapters, create the fence with both [`D3D12_FENCE_FLAG_SHARED` and `D3D12_FENCE_FLAG_SHARED_CROSS_ADAPTER`](execution.md#fence-observation-requirements). Before a consumer uses shared bytes, the producer's writes must be made available using the applicable barrier and queue ordering rules. After consumption, a separate return signal can make reuse safe.<!-- d3d12-review-inline:end:sharing-interop:SH-sync:3:authored:migration-8c9a5ab6d704177f-0 --></ins>
 
 <a id="cross-api-compatibility"></a>
 <a id="sharing-between-d3d-api-versions"></a>
@@ -427,7 +427,7 @@ HRESULT CreateSharedResource(
 
 [`pHeapProperties`](resources.md#heap-properties)
 
-[in] <ins><!-- d3d12-review-inline:begin:sharing-interop:destination:0:modified:param-460 -->Required heap properties for the implicit heap. The [shared heap CPU access restrictions](#shared-heaps) apply.<!-- d3d12-review-inline:end:sharing-interop:destination:0:modified:param-460 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:sharing-interop:destination:0:modified:param-460 -->Required heap properties for the implicit heap. The [shared heap](#shared-heaps) must not be CPU-accessible.<!-- d3d12-review-inline:end:sharing-interop:destination:0:modified:param-460 --></ins>
 
 [`HeapFlags`](resources.md#heap-flags)
 
