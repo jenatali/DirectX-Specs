@@ -54,7 +54,7 @@ Gets a debug interface.
 
 #### Return values
 
-The runtime must load the matching SDK debug component to return a debug controller. `D3D12GetDebugInterface` can fail with `DXGI_ERROR_SDK_COMPONENT_MISSING` if that component is unavailable. See [D3D12 return codes](devices-and-capabilities.md#api-result-codes).
+The runtime loads the matching SDK debug component to obtain the debug controller. `D3D12GetDebugInterface` can fail with `DXGI_ERROR_SDK_COMPONENT_MISSING` if that component is unavailable. See [D3D12 return codes](devices-and-capabilities.md#api-result-codes).
 
 #### Examples
 
@@ -3760,7 +3760,7 @@ DRED attempts to address some of these scenarios by reporting the names and type
 Premature release of objects in-flight is one of the top causes for unexpected device removals.  DRED retains a bounded history of recently freed objects. DRED reports when any of these objects correlate to the faulting VA.
 
 #### Performance
-The D3D12 runtime must actively curate a collection of existing and recently-deleted API objects indexable by VA.  This increases the system memory overhead and introduces a small performance hit to object creation and destruction.
+The D3D12 runtime maintains an index of existing and recently deleted API objects by VA.  This increases the system memory overhead and introduces a small performance hit to object creation and destruction.
 
 #### Hardware Requirements
 Many, but not all, GPUs currently support GPU page faults.  Hardware that doesn't support page faulting can still benefit from Auto-Breadcrumbs.

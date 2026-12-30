@@ -607,7 +607,7 @@ It is not proof that a kernel scheduling priority was applied.
 
 Where the negotiated queue creation DDI carries `QueueCreationFlags` and
 UMD-based global realtime priority is supported for the queue's workload,
-the runtime must set
+the runtime sets
 `D3D12DDI_COMMAND_QUEUE_CREATION_FLAG_GLOBAL_REALTIME_PRIORITY` for a
 `D3D12_COMMAND_QUEUE_PRIORITY_GLOBAL_REALTIME` request, including for a grouped
 queue.

@@ -44,7 +44,7 @@ See [Video device acquisition](video.md#video-device-model) and [video feature a
 
 ### Decode queries
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:protocol -->For the queries in the table, `FeatureSupportDataSize` must equal `sizeof` the named payload, excluding any pointed-to arrays. The caller must initialize the input fields before the call. On success, the output fields describe that request. For the profile and format lists, the caller must allocate the result array and supply the exact count from the corresponding count query. The runtime returns `E_INVALIDARG` for a mismatch rather than truncating the list.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:protocol --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:protocol -->For the queries in the table, `FeatureSupportDataSize` must equal `sizeof` the named payload, excluding any pointed-to arrays. The caller must initialize the input fields before the call. On success, the output fields describe that request. For the profile and format lists, the caller must allocate the result array and supply the exact count from the corresponding count query. The runtime returns `E_INVALIDARG` for a mismatch rather than truncating the list.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:protocol --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-decode:N-cfs-protocol:1:authored:migration-7991d37ade124624-0 -->Queries use a zero-based `NodeIndex`. Creation descriptions use `NodeMask`: zero for a single node or one bit identifying the selected node on a multi-node device.<!-- d3d12-review-inline:end:video-decode:N-cfs-protocol:1:authored:migration-7991d37ade124624-0 --></ins>
 
@@ -421,13 +421,13 @@ No configuration flags.
 
 The height of the output decoded surfaces must be a multiple of 32.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:height -->**Qualification:** The inspected runtime validation compares the native reference height against the stream height rounded up to a multiple of 32. Its treatment of non-multiple allocations and the height requirement for converted output remain unresolved.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:height --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:height -->**Qualification:** The inspected runtime validation compares the native reference height against the stream height rounded up to a multiple of 32. Its treatment of non-multiple allocations and the height requirement for converted output remain unresolved.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:height --></ins>
 
 ##### `D3D12_VIDEO_DECODE_CONFIGURATION_FLAG_POST_PROCESSING_SUPPORTED`
 
 The driver supports post processing. If this flag is set, the host decoder can set up post-processing by <ins><!-- d3d12-review-inline:begin:video-decode:recheck-20261218:0:modified:enable -->setting `Enable` in<!-- d3d12-review-inline:end:video-decode:recheck-20261218:0:modified:enable --></ins> [D3D12_VIDEO_DECODE_CONVERSION_ARGUMENTS](#d3d12-video-decode-conversion-arguments).
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:postprocess -->The [conversion support query](#d3d12-feature-data-video-decode-conversion-support) determines whether a particular conversion is supported. The inspected runtime validation rejects post-processing switches in codec picture parameters.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:postprocess --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:postprocess -->The [conversion support query](#d3d12-feature-data-video-decode-conversion-support) determines whether a particular conversion is supported. The inspected runtime validation rejects post-processing switches in codec picture parameters.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:postprocess --></ins>
 
 ##### `D3D12_VIDEO_DECODE_CONFIGURATION_FLAG_REFERENCE_ONLY_ALLOCATIONS_REQUIRED`
 
@@ -582,7 +582,7 @@ Creates a video decoder instance that contains the resolution-independent driver
 
 `pDesc`
 
-<ins><!-- d3d12-review-inline:begin:video-decode:five621:0:modified:pDesc -->[in] The [decoder description](#d3d12-video-decoder-desc).<!-- d3d12-review-inline:end:video-decode:five621:0:modified:pDesc --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:five621:0:authored:pDesc -->[in] The [decoder description](#d3d12-video-decoder-desc).<!-- d3d12-review-inline:end:video-decode:five621:0:authored:pDesc --></ins>
 
 `pProtectedResourceSession`
 
@@ -790,7 +790,7 @@ HRESULT CreateVideoDecoderHeap(
 
 Allocates a video decoder heap that contains the resolution-dependent driver resources and state.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:heap-support -->The heap configuration must be [supported for decoding](#d3d12-feature-data-video-decode-support). Heap allocation does not allocate the application's reference or output pictures.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:heap-support --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:heap-support -->The heap configuration must be [supported for decoding](#d3d12-feature-data-video-decode-support). Heap allocation does not allocate the application's reference or output pictures.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:heap-support --></ins>
 
 #### Parameters
 
@@ -834,7 +834,7 @@ Allocates a video decoder heap that contains the resolution-dependent driver res
 
 `pVideoDecoderHeapDesc`
 
-<ins><!-- d3d12-review-inline:begin:video-decode:five621:6:modified:pVideoDecoderHeapDesc -->[in] The [decoder heap description](#d3d12-video-decoder-heap-desc).<!-- d3d12-review-inline:end:video-decode:five621:6:modified:pVideoDecoderHeapDesc --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:five621:6:authored:pVideoDecoderHeapDesc -->[in] The [decoder heap description](#d3d12-video-decoder-heap-desc).<!-- d3d12-review-inline:end:video-decode:five621:6:authored:pVideoDecoderHeapDesc --></ins>
 
 `pProtectedResourceSession`
 
@@ -1006,7 +1006,7 @@ HRESULT Reset(
 
 Resets a command list back to its initial state as if a new command list was just created.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:reset-effects -->Successful `Reset` puts the list into the recording state and disables predication. `Reset` does not wait for GPU completion. Before [resetting the allocator](execution.md#allocator-reset), wait for all GPU uses of its recorded storage to finish.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:reset-effects --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:reset-effects -->Successful `Reset` puts the list into the recording state and disables predication. `Reset` does not wait for GPU completion. Before [resetting the allocator](execution.md#allocator-reset), wait for all GPU uses of its recorded storage to finish.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:reset-effects --></ins>
 
 #### Parameters
 
@@ -1014,7 +1014,7 @@ Resets a command list back to its initial state as if a new command list was jus
 
 A pointer to the [ID3D12CommandAllocator](execution.md#command-storage) object that the device creates command lists from.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:allocator -->`pAllocator` must have the video decode type and must be available for recording with this list.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:allocator --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:allocator -->`pAllocator` must have the video decode type and must be available for recording with this list.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:allocator --></ins>
 
 #### Return values
 
@@ -1086,7 +1086,7 @@ Codec bitstream grammar and codec-specific DXVA payload layouts are [external de
 
 ### Codec input boundary
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:codec -->The DXVA specification for the codec and profile determines which frame arguments apply and the layout, version and meaning of each buffer. See the [DXVA declarations](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/dxva/), the [H.264/AVC DXVA specification](https://www.microsoft.com/en-us/download/details.aspx?id=11323) and the [HEVC DXVA specification](https://www.microsoft.com/en-us/download/details.aspx?id=39947).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:codec --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:codec -->The DXVA specification for the codec and profile determines which frame arguments apply and the layout, version and meaning of each buffer. See the [DXVA declarations](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/dxva/), the [H.264/AVC DXVA specification](https://www.microsoft.com/en-us/download/details.aspx?id=11323) and the [HEVC DXVA specification](https://www.microsoft.com/en-us/download/details.aspx?id=39947).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:codec --></ins>
 
 <a id="d3d12-video-decode-argument-type"></a>
 
@@ -1124,7 +1124,7 @@ The argument is an inverse quantization matrix buffer.
 
 ##### `D3D12_VIDEO_DECODE_ARGUMENT_TYPE_HUFFMAN_TABLE`
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:huffman -->For MJPEG decoding, the argument is a [`DXVA_HuffmanTable_MJPEG`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/dxva/ns-dxva-dxva_huffmantable_mjpeg) buffer.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:huffman --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:huffman -->For MJPEG decoding, the argument is a [`DXVA_HuffmanTable_MJPEG`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/dxva/ns-dxva-dxva_huffmantable_mjpeg) buffer.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:huffman --></ins>
 
 #### Remarks
 
@@ -1224,7 +1224,7 @@ A list of reference textures. When specifying texture arrays, each entry will po
 
 An array of subresource indices for the reference textures specified in *ppTexture2Ds*. NULL indicates that subresource 0 should be assumed for each resource.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:subresources -->**Qualification:** For non-null references, the inspected runtime validation path dereferences `pSubresources` despite the documented null default. Whether it is safe to omit the array in this case is unresolved. See [Frame arguments and resources](#decode-frame-resources) for the picture and plane requirements.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:subresources --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:subresources -->**Qualification:** For non-null references, the inspected runtime validation path dereferences `pSubresources` despite the documented null default. Whether it is safe to omit the array in this case is unresolved. See [Frame arguments and resources](#decode-frame-resources) for the picture and plane requirements.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:subresources --></ins>
 
 With texture arrays within a single resource, the subresource indices point to the array index of the first resource plane. With an array of textures in individual resources, the subresource index is typically zero.
 
@@ -1234,7 +1234,7 @@ The video device driver uses the "PicEntry" indices defined in the DXVA spec for
 
 An array of [ID3D12VideoDecoderHeap](#decode-objects) objects. This field is used with formats that support non-key frame resolution changes, allowing the caller to pass in the previous resolution's heap, relative to the reference it's being used for, in addition to the current resolution heap.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:heaps -->If `ppHeaps` is null, the input’s current decoder heap is the default for the references. Use of previous-resolution heaps depends on the [resolution change flag](#d3d12-video-decode-configuration-flags) and the codec contract.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:heaps --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:heaps -->If `ppHeaps` is null, the input’s current decoder heap is the default for the references. Use of previous-resolution heaps depends on the [resolution change flag](#d3d12-video-decode-configuration-flags) and the codec contract.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:heaps --></ins>
 
 #### Remarks
 
@@ -1443,13 +1443,13 @@ A value from the [DXGI_COLOR_SPACE_TYPE](https://learn.microsoft.com/en-us/windo
 
 Scaling is specified by the difference between the native decode texture size and the output texture size.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:legacy -->**Qualification:** The inspected runtime translates [`DecodeFrame`](#decode-frame) using the native heap dimensions for the version-1 conversion arguments. Whether different texture sizes alone enable legacy downscaling is unresolved. [`DecodeFrame1`](#decode-frame1) supplies explicit [`OutputWidth` and `OutputHeight`](#d3d12-video-decode-conversion-arguments1).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:legacy --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:legacy -->**Qualification:** The inspected runtime translates [`DecodeFrame`](#decode-frame) using the native heap dimensions for the version-1 conversion arguments. Whether different texture sizes alone enable legacy downscaling is unresolved. [`DecodeFrame1`](#decode-frame1) supplies explicit [`OutputWidth` and `OutputHeight`](#d3d12-video-decode-conversion-arguments1).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:legacy --></ins>
 
 Use [D3D12_FEATURE_VIDEO_DECODE_CONVERSION_SUPPORT](#d3d12-feature-data-video-decode-conversion-support) to determine if a conversion combination is supported.
 
 The source and destination resolution and format are communicated by the resource properties of decode textures and the output buffer specified in <ins><!-- d3d12-review-inline:begin:video-decode:P-video_decode_conversion_arguments-remarks:3 -->[ID3D12VideoDecodeCommandList::DecodeFrame](#decode-frame)<!-- d3d12-review-inline:end:video-decode:P-video_decode_conversion_arguments-remarks:3 --></ins>.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:conversion -->Conversion support depends on the configuration, formats, color spaces and reported scaling range and flags. When conversion is enabled, supply a [native reference destination](#decode-frame-resources) in the current decoder heap’s format.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:conversion --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:conversion -->Conversion support depends on the configuration, formats, color spaces and reported scaling range and flags. When conversion is enabled, supply a [native reference destination](#decode-frame-resources) in the current decoder heap’s format.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:conversion --></ins>
 
 <a id="d3d12-video-decode-conversion-arguments1"></a>
 
@@ -1747,9 +1747,9 @@ The offset location in *pBuffer* to write the component histogram. Must be 256-b
 
 <ins><!-- d3d12-review-inline:begin:video-decode:P-video_decode_output_histogram-members:4 -->An [ID3D12Resource](resources.md#resource-storage)<!-- d3d12-review-inline:end:video-decode:P-video_decode_output_histogram-members:4 --></ins> representing the target buffer for hardware to write the components histogram. Set to a nullptr when the component histogram is disabled.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:range -->For an enabled component, the buffer must hold [`BinCount`](#d3d12-feature-data-video-decode-histogram) 32-bit counters starting at `Offset`. `Offset + 4 * BinCount` must fit in the buffer without integer overflow.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:range --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:range -->For an enabled component, the buffer must hold [`BinCount`](#d3d12-feature-data-video-decode-histogram) 32-bit counters starting at `Offset`. `Offset + 4 * BinCount` must fit in the buffer without integer overflow.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:range --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:allocation -->The application allocates histogram buffers under the [resource and heap requirements](resources.md#resource-contracts).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:allocation --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:allocation -->The application allocates histogram buffers under the [resource and heap requirements](resources.md#resource-contracts).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:allocation --></ins>
 
 #### Remarks
 
@@ -1793,7 +1793,7 @@ An optional <ins><!-- d3d12-review-inline:begin:video-decode:focused-review:1821
 
 An array of [D3D12_VIDEO_DECODE_OUTPUT_HISTOGRAM](#d3d12-video-decode-output-histogram) <ins><!-- d3d12-review-inline:begin:video-decode:P-video_decode_output_stream_arguments1-members:8 -->structures specifying destinations for histogram data.<!-- d3d12-review-inline:end:video-decode:P-video_decode_output_stream_arguments1-members:8 --></ins> The maximum size of the array is 4.
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:indices -->[`D3D12_VIDEO_DECODE_HISTOGRAM_COMPONENT`](#d3d12-video-decode-histogram-component) gives the array index for each component.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:indices --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:indices -->[`D3D12_VIDEO_DECODE_HISTOGRAM_COMPONENT`](#d3d12-video-decode-histogram-component) gives the array index for each component.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:indices --></ins>
 
 <a id="decode-frame-apis"></a>
 
@@ -2383,7 +2383,7 @@ typedef struct D3D12DDI_VIDEO_DECODE_DECRYPTION_ARGUMENTS_0030
 } D3D12DDI_VIDEO_DECODE_DECRYPTION_ARGUMENTS_0030;
 ```
 
-<ins><!-- d3d12-review-inline:begin:video-decode:architecture:5:modified:decryption -->For an unencrypted bitstream, the handle, pointers, sizes and counts in `D3D12DDI_VIDEO_DECODE_DECRYPTION_ARGUMENTS_0030` are zero.<!-- d3d12-review-inline:end:video-decode:architecture:5:modified:decryption --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:architecture:5:authored:decryption -->For an unencrypted bitstream, the handle, pointers, sizes and counts in `D3D12DDI_VIDEO_DECODE_DECRYPTION_ARGUMENTS_0030` are zero.<!-- d3d12-review-inline:end:video-decode:architecture:5:authored:decryption --></ins>
 
 ```cpp
 typedef struct D3D12DDI_VIDEO_DECODE_INPUT_STREAM_ARGUMENTS_0032

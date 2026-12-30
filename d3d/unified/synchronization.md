@@ -16,7 +16,7 @@ Graphics processors are designed to execute as much work in parallel as possible
 
 The enhanced Barrier APIs give developers the ability to control each of these operations separately.
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:19 -->Synchronization orders dependent GPU work. Access transitions establish visibility for the specified resource uses. Texture layout describes the representation needed for those uses.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:19 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:19 -->Synchronization orders dependent GPU work. Access transitions establish visibility for the specified resource uses. Texture layout describes the representation needed for those uses.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:19 --></ins>
 
 <a id="submission-scope"></a>
 
@@ -210,7 +210,7 @@ This is an aggregate scope for all Draw pipeline stages. A `SyncBefore` value of
 
 ##### D3D12_BARRIER_SYNC_COPY
 
-<ins><!-- d3d12-review-inline:begin:synchronization:S-purpose-D3D12_BARRIER_SYNC_COPY:0:modified:source-dcb03151a444bc33-0-0 -->This scope synchronizes<!-- d3d12-review-inline:end:synchronization:S-purpose-D3D12_BARRIER_SYNC_COPY:0:modified:source-dcb03151a444bc33-0-0 --></ins> Copy commands. <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:232 -->This scope also covers [asynchronous copies](#resource-operation-barriers), [ClearTextureSubresources](resource-operations.md#cleartexturesubresources) and [FillBuffers](resource-operations.md#fillbuffers).<!-- d3d12-review-inline:end:synchronization:destination:0:modified:232 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:S-purpose-D3D12_BARRIER_SYNC_COPY:0:modified:source-dcb03151a444bc33-0-0 -->This scope synchronizes<!-- d3d12-review-inline:end:synchronization:S-purpose-D3D12_BARRIER_SYNC_COPY:0:modified:source-dcb03151a444bc33-0-0 --></ins> Copy commands. <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:232 -->This scope also covers [asynchronous copies](#resource-operation-barriers), [ClearTextureSubresources](resource-operations.md#cleartexturesubresources) and [FillBuffers](resource-operations.md#fillbuffers).<!-- d3d12-review-inline:end:synchronization:destination:0:authored:232 --></ins>
 
 ##### D3D12_BARRIER_SYNC_RESOLVE
 
@@ -899,7 +899,7 @@ To provide well-defined barrier ordering, sequential, adjacent barriers on the s
 
 A split barrier <ins><!-- d3d12-review-inline:begin:synchronization:S-split:0:modified:source-899df03782f46f59-0-0 -->separates the beginning and completion of a resource transition<!-- d3d12-review-inline:end:synchronization:S-split:0:modified:source-899df03782f46f59-0-0 --></ins> between two points in a command stream, even across `ExecuteCommandLists` boundaries.  Drivers may complete the required layout transitions and cache flushes any time between the start and end of a split barrier.
 
-Enhanced Barrier APIs allow SPLIT synchronization.  Split barriers are represented by a pair of barriers where the initial barrier uses a `D3D12_BARRIER_SYNC_SPLIT` `SyncAfter` value, and the final barrier uses a `D3D12_BARRIER_SYNC_SPLIT` `SyncBefore` value. <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:marker -->The application must not combine `D3D12_BARRIER_SYNC_SPLIT` with other synchronization bits.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:marker --></ins>
+Enhanced Barrier APIs allow SPLIT synchronization.  Split barriers are represented by a pair of barriers where the initial barrier uses a `D3D12_BARRIER_SYNC_SPLIT` `SyncAfter` value, and the final barrier uses a `D3D12_BARRIER_SYNC_SPLIT` `SyncBefore` value. <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:marker -->The application must not combine `D3D12_BARRIER_SYNC_SPLIT` with other synchronization bits.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:marker --></ins>
 
 <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:917 -->Split barrier pairs must use identical `LayoutBefore`, `LayoutAfter`, `AccessBefore`, and `AccessAfter` values for both the initial and final barriers.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:917 --></ins>
 
@@ -1207,7 +1207,7 @@ Readback Heap resources support the following accesses:
 - <ins><!-- d3d12-review-inline:begin:synchronization:S-queue-sync-table:11:authored:migration-6308f45ad3a2e8f8-0 -->`D3D12_BARRIER_SYNC_COPY` for supported `WriteBufferImmediate`<!-- d3d12-review-inline:end:synchronization:S-queue-sync-table:11:authored:migration-6308f45ad3a2e8f8-0 --></ins>
 - <ins><!-- d3d12-review-inline:begin:synchronization:S-queue-sync-table:11:authored:migration-a3ff3e8c3590edca-1 -->`D3D12_BARRIER_SYNC_PREDICATION` for the corresponding `SetPredication` operation<!-- d3d12-review-inline:end:synchronization:S-queue-sync-table:11:authored:migration-a3ff3e8c3590edca-1 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:1233 -->For video command lists, `D3D12_FEATURE_DATA_D3D12_OPTIONS3::WriteBufferImmediateSupportFlags` reports support for [`WriteBufferImmediate`](resource-operations.md#writebufferimmediate-contract).<!-- d3d12-review-inline:end:synchronization:destination:0:modified:1233 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:1233 -->For video command lists, `D3D12_FEATURE_DATA_D3D12_OPTIONS3::WriteBufferImmediateSupportFlags` reports support for [`WriteBufferImmediate`](resource-operations.md#writebufferimmediate-contract).<!-- d3d12-review-inline:end:synchronization:destination:0:authored:1233 --></ins>
 
 #### Copy queues
 
@@ -1541,7 +1541,7 @@ The following tables describe the Access types compatible with a given layout:
 |----------------------------------|
 | Any valid sync bits              |
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:1565 -->An [aggregate scope](#aggregate-scopes) that contains a listed scope also satisfies the requirement. An aggregate does not grant access types unsupported by the queue or resource.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:1565 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:1565 -->An [aggregate scope](#aggregate-scopes) that contains a listed scope also satisfies the requirement. An aggregate does not grant access types unsupported by the queue or resource.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:1565 --></ins>
 
 <a id="enhanced-commands"></a>
 
@@ -1828,7 +1828,7 @@ The resource state usage bits that are used to describe a resource state are div
 
 At most, only one read/write bit can be set <ins><!-- d3d12-review-inline:begin:synchronization:SYNC-access-masks:1:modified:source-f8457268ea7708f6-0-0 -->in a subresource's state<!-- d3d12-review-inline:end:synchronization:SYNC-access-masks:1:modified:source-f8457268ea7708f6-0-0 --></ins>. If a write bit is set, then no read-only bit may be set <ins><!-- d3d12-review-inline:begin:synchronization:SYNC-access-masks:1:modified:source-f8457268ea7708f6-1-0 -->in that state<!-- d3d12-review-inline:end:synchronization:SYNC-access-masks:1:modified:source-f8457268ea7708f6-1-0 --></ins>. If no write bit is set, then any number of read bits may be set.
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:reserved -->Reserved internal resource state bits are not application state flags.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:reserved --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:reserved -->Reserved internal resource state bits are not application state flags.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:reserved --></ins>
 
 <a id="legacy-states"></a>
 
@@ -2181,7 +2181,7 @@ When [**ResourceBarrier**](#legacy-resource-barrier) is called with an array of 
 
 <ins><!-- d3d12-review-inline:begin:synchronization:L-validity:0:authored:migration-c1b34a878b576dc7-0 -->`Type` selects the union member. A transition requires a non-null resource and either a valid subresource index or `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES`. The before and after states must differ and must be valid for the resource and queue. Specify exactly one of `NONE`, `BEGIN_ONLY` or `END_ONLY` for a transition. UAV and aliasing barriers require `NONE`.<!-- d3d12-review-inline:end:synchronization:L-validity:0:authored:migration-c1b34a878b576dc7-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:2154 -->A named UAV resource must support unordered access. UAV barriers require a queue that supports the relevant accesses. Video command lists do not accept the UAV barrier type. Named committed resources are not aliasing barrier targets. When both named placed resources have known backing heaps, their placements must share and overlap that heap.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:2154 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:2154 -->A named UAV resource must support unordered access. UAV barriers require a queue that supports the relevant accesses. Video command lists do not accept the UAV barrier type. Named committed resources are not aliasing barrier targets. When both named placed resources have known backing heaps, their placements must share and overlap that heap.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:2154 --></ins>
 
 <ins><!-- d3d12-review-inline:begin:synchronization:L-queue-states:0:authored:migration-4aa57af8252c0e88-0 -->Direct and compute queues support the resource states for their respective operations. Use `COMMON` as described above when transferring resources to or from a copy queue. Video decode, process and encode states apply only to their corresponding video queues.<!-- d3d12-review-inline:end:synchronization:L-queue-states:0:authored:migration-4aa57af8252c0e88-0 --></ins>
 
@@ -2399,7 +2399,7 @@ Command list processing does not proceed further until all records in the `Dispa
 
 ### Video operations
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:306 -->[Motion estimation and vector resolution](video-motion-estimation.md#motion-model) use opaque motion vector heaps, which are not `ID3D12Resource` barrier targets. Estimator reuse across queues additionally obeys its [object-specific exclusion](video-motion-estimation.md#motion-model).<!-- d3d12-review-inline:end:synchronization:destination:0:modified:306 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:306 -->[Motion estimation and vector resolution](video-motion-estimation.md#motion-model) use opaque motion vector heaps, which are not `ID3D12Resource` barrier targets. Estimator reuse across queues additionally obeys its [object-specific exclusion](video-motion-estimation.md#motion-model).<!-- d3d12-review-inline:end:synchronization:destination:0:authored:306 --></ins>
 
 <ins><!-- d3d12-review-inline:begin:synchronization:D161-extension-access-forward:0:authored:migration-973445a70f5693ff-0 -->Video extension [resource parameters](video-extension-commands.md#extension-resources) specify reads and writes for the reported decode, process or encode operation. Apply the access, layout and queue requirements for that operation. The command defines any additional dependencies and restrictions on aliasing, simultaneous access and CPU use.<!-- d3d12-review-inline:end:synchronization:D161-extension-access-forward:0:authored:migration-973445a70f5693ff-0 --></ins>
 
@@ -2414,7 +2414,7 @@ Command list processing does not proceed further until all records in the `Dispa
 
 ### Render pass dependencies
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:2280 -->Access declarations made when [recording a render pass](output-merger.md#render-pass-recording) do not replace barrier or layout requirements.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:2280 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:2280 -->Access declarations made when [recording a render pass](output-merger.md#render-pass-recording) do not replace barrier or layout requirements.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:2280 --></ins>
 
 <ins><!-- d3d12-review-inline:begin:synchronization:L-renderpass-rules:0:modified:source-c2eb18cf254391c5-0-0 -->An<!-- d3d12-review-inline:end:synchronization:L-renderpass-rules:0:modified:source-c2eb18cf254391c5-0-0 --></ins> application may not <ins><!-- d3d12-review-inline:begin:synchronization:L-renderpass-rules:0:modified:source-c2eb18cf254391c5-0-1 -->use a barrier to<!-- d3d12-review-inline:end:synchronization:L-renderpass-rules:0:modified:source-c2eb18cf254391c5-0-1 --></ins> consume writes
 that occurred within the same render pass. This disallows certain
@@ -2521,7 +2521,7 @@ Buffers and texture subresources assigned any legacy state (either via state pro
 
 <ins><!-- d3d12-review-inline:begin:synchronization:I-fixed-state-common:0:authored:migration-20426dd171cf810b-0 -->Resources without a layout still obey heap and queue restrictions. Treating their layout as `COMMON` does not allow a transition into or out of the fixed legacy acceleration structure state.<!-- d3d12-review-inline:end:synchronization:I-fixed-state-common:0:authored:migration-20426dd171cf810b-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:294 -->Enhanced barriers distinguish acceleration structure [reads](#d3d12_barrier_access_raytracing_acceleration_structure_read) and [writes](#d3d12_barrier_access_raytracing_acceleration_structure_write). For legacy barriers, see the [fixed acceleration structure state](#d3d12_resource_state_raytracing_acceleration_structure) and [UAV barrier equivalence](#equivalent-legacy-uav-barriers).<!-- d3d12-review-inline:end:synchronization:destination:0:modified:294 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:294 -->Enhanced barriers distinguish acceleration structure [reads](#d3d12_barrier_access_raytracing_acceleration_structure_read) and [writes](#d3d12_barrier_access_raytracing_acceleration_structure_write). For legacy barriers, see the [fixed acceleration structure state](#d3d12_resource_state_raytracing_acceleration_structure) and [UAV barrier equivalence](#equivalent-legacy-uav-barriers).<!-- d3d12-review-inline:end:synchronization:destination:0:authored:294 --></ins>
 
 ### Initial legacy state and enhanced layout
 
@@ -2619,7 +2619,7 @@ Layout enums starting with `D3D12_BARRIER_LAYOUT_LEGACY_` are internal-only and 
 | <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:cell-2516-1 -->`D3D12_RESOURCE_STATE_VIDEO_ENCODE_READ`<!-- d3d12-review-inline:end:synchronization:destination:0:authored:cell-2516-1 --></ins> | <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:cell-2516-2 -->`D3D12_BARRIER_LAYOUT_VIDEO_ENCODE_READ`<!-- d3d12-review-inline:end:synchronization:destination:0:authored:cell-2516-2 --></ins> |
 | <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:cell-2517-1 -->`D3D12_RESOURCE_STATE_VIDEO_ENCODE_WRITE`<!-- d3d12-review-inline:end:synchronization:destination:0:authored:cell-2517-1 --></ins> | <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:cell-2517-2 -->`D3D12_BARRIER_LAYOUT_VIDEO_ENCODE_WRITE`<!-- d3d12-review-inline:end:synchronization:destination:0:authored:cell-2517-2 --></ins> |
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:or -->In the access and synchronization tables, `+` denotes bitwise OR.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:or --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:or -->In the access and synchronization tables, `+` denotes bitwise OR.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:or --></ins>
 
 | State bit                                                | Access bits                                                                 |
 |----------------------------------------------------------|-----------------------------------------------------------------------------|
@@ -2650,7 +2650,7 @@ Layout enums starting with `D3D12_BARRIER_LAYOUT_LEGACY_` are internal-only and 
 
 <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:2546 -->For non-simultaneous-access textures in `D3D12_BARRIER_LAYOUT_COMMON`, see [layout/access compatibility](#layout-access-compatibility). Simultaneous-access textures and buffers other than [acceleration structure buffers](acceleration-structures.md#storage-and-lifetime) support any access type except `D3D12_BARRIER_ACCESS_DEPTH_STENCIL_WRITE`, `D3D12_BARRIER_ACCESS_DEPTH_STENCIL_READ`, `D3D12_BARRIER_ACCESS_RAYTRACING_ACCELERATION_STRUCTURE_READ` and `D3D12_BARRIER_ACCESS_RAYTRACING_ACCELERATION_STRUCTURE_WRITE`, subject to resource, heap, queue and hazard restrictions.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:2546 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:2548 -->The following table gives the synchronization scopes equivalent to each legacy state. In this table, state names have prefix `D3D12_RESOURCE_STATE_` and scope names have prefix `D3D12_BARRIER_SYNC_`.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:2548 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:2548 -->The following table gives the synchronization scopes equivalent to each legacy state. In this table, state names have prefix `D3D12_RESOURCE_STATE_` and scope names have prefix `D3D12_BARRIER_SYNC_`.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:2548 --></ins>
 
 | Legacy state | <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:cell-2550-2 -->Resource kind<!-- d3d12-review-inline:end:synchronization:destination:0:authored:cell-2550-2 --></ins> | Equivalent synchronization |
 |---|---|---|
@@ -2689,7 +2689,7 @@ Layout enums starting with `D3D12_BARRIER_LAYOUT_LEGACY_` are internal-only and 
 
 The <ins><!-- d3d12-review-inline:begin:synchronization:I-legacy-layouts:5:modified:source-40a1614219e6bf1a-0-0 -->`D3D12DDI_BARRIER_LAYOUT_LEGACY_DIRECT_QUEUE_GENERIC_READ_COMPUTE_QUEUE_ACCESSIBLE`<!-- d3d12-review-inline:end:synchronization:I-legacy-layouts:5:modified:source-40a1614219e6bf1a-0-0 --></ins> is used when translating from a resource state that includes the <ins><!-- d3d12-review-inline:begin:synchronization:I-legacy-layouts:5:modified:source-40a1614219e6bf1a-0-1 -->`D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE`<!-- d3d12-review-inline:end:synchronization:I-legacy-layouts:5:modified:source-40a1614219e6bf1a-0-1 --></ins> bit along with any other read bits.
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:2601 -->The legacy-prefixed DDI name aliases the public `D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_GENERIC_READ_COMPUTE_QUEUE_ACCESSIBLE` value.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:2601 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:2601 -->The legacy-prefixed DDI name aliases the public `D3D12_BARRIER_LAYOUT_DIRECT_QUEUE_GENERIC_READ_COMPUTE_QUEUE_ACCESSIBLE` value.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:2601 --></ins>
 
 <a id="enhanced-driver"></a>
 
@@ -2928,7 +2928,7 @@ typedef struct D3D12DDIARG_RESOURCE_BARRIER_0022
 } D3D12DDIARG_RESOURCE_BARRIER_0022;
 ```
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:2823 -->The legacy ranged encoding and flags differ from the application’s two-resource aliasing structure. The deprecated aliasing enumerator has no corresponding union member. See [atomic copy driver contract](resource-operations.md#atomic-copy-driver).<!-- d3d12-review-inline:end:synchronization:destination:0:modified:2823 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:2823 -->The legacy ranged encoding and flags differ from the application’s two-resource aliasing structure. The deprecated aliasing enumerator has no corresponding union member. See [atomic copy driver contract](resource-operations.md#atomic-copy-driver).<!-- d3d12-review-inline:end:synchronization:destination:0:authored:2823 --></ins>
 
 #### PFND3D12DDI_RESOURCEBARRIER_0022
 

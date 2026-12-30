@@ -2,7 +2,7 @@
 
 # Video encoding capabilities and controls
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:0:modified:revision -->An application chooses an encoding configuration before creating an [encoder and encoder heap](video-encoding.md#encoding-objects). Support depends on the [combination](#source-s01-068) of codec, profile, input format, resolution and encoding options. For example, support for a codec alone does not establish which rate control modes are available at a given resolution.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:0:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:0:authored:revision -->An application chooses an encoding configuration before creating an [encoder and encoder heap](video-encoding.md#encoding-objects). Support depends on the [combination](#source-s01-068) of codec, profile, input format, resolution and encoding options. For example, support for a codec alone does not establish which rate control modes are available at a given resolution.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:0:authored:revision --></ins>
 
 <a id="encoding-query-selectors"></a>
 
@@ -10,7 +10,7 @@
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:1:authored:revision -->Use [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support) with the selector and its fixed payload.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:1:authored:revision --></ins>
 
-<!-- d3d12-review-alert:begin:video-encoding-controls:retailvideo621:67:modified:cpu-catalog -->
+<!-- d3d12-review-alert:begin:video-encoding-controls:retailvideo621:67:authored:cpu-catalog -->
 
 > [!WARNING]
 > **Authored synthesis - human review pending.**
@@ -42,7 +42,7 @@
 > | [`D3D12_FEATURE_VIDEO_ENCODER_RATE_CONTROL_FRAME_ANALYSIS`](#source-s08-018) | 57 | [`D3D12_FEATURE_DATA_VIDEO_ENCODER_RATE_CONTROL_FRAME_ANALYSIS`](video-encoding-types.md#d3d12-feature-data-video-encoder-rate-control-frame-analysis) |
 > | `D3D12_FEATURE_VIDEO_ENCODER_CPU_RESOLVE` | 60 | [`D3D12_FEATURE_DATA_VIDEO_ENCODER_CPU_RESOLVE`](video-encoding-types.md#d3d12-feature-data-video-encoder-cpu-resolve) |
 
-<!-- d3d12-review-alert:end:video-encoding-controls:retailvideo621:67:modified:cpu-catalog -->
+<!-- d3d12-review-alert:end:video-encoding-controls:retailvideo621:67:authored:cpu-catalog -->
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-controls:query-selectors:1:authored:migration-00f11be12927670e-0 -->Set `FeatureSupportDataSize` to `sizeof` the selected query structure. Its count and `DataSize` fields specify the sizes of the arrays and codec data it points to.<!-- d3d12-review-inline:end:video-encoding-controls:query-selectors:1:authored:migration-00f11be12927670e-0 --></ins>
 
@@ -3495,7 +3495,7 @@ MaxEncoderOutputMetadataResolvedBufferSize =
 
 ## Optional statistics
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:44:modified:revision -->`EncodeFrame1` can collect per-block maps and frame or subregion PSNR in addition to mandatory metadata. The application resolves these statistics with [`ResolveEncoderOutputMetadata1`](video-encoding.md#id3d12videoencodecommandlist4--resolveencoderoutputmetadata1) or, when supported, [on the CPU](#cpu-statistics-destinations). The opaque encoder output and portable records have different storage requirements.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:44:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:44:authored:revision -->`EncodeFrame1` can collect per-block maps and frame or subregion PSNR in addition to mandatory metadata. The application resolves these statistics with [`ResolveEncoderOutputMetadata1`](video-encoding.md#id3d12videoencodecommandlist4--resolveencoderoutputmetadata1) or, when supported, [on the CPU](#cpu-statistics-destinations). The opaque encoder output and portable records have different storage requirements.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:44:authored:revision --></ins>
 
 <a id="source-s06-006"></a>
 
@@ -3515,7 +3515,7 @@ Released declaration: [`D3D12_VIDEO_ENCODER_OPTIONAL_METADATA_ENABLE_FLAGS`](vid
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:45:modified:revision -->For each enabled flag, the driver writes the selected statistic with the other metadata. If a flag is clear, the metadata omits that statistic and the driver can avoid the cost of calculating it even when supported.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:45:modified:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:51:modified:revision -->For both frame and subregion PSNR, this specification does not define an aggregation, rounding, saturation or precision algorithm.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:51:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:51:authored:revision -->For both frame and subregion PSNR, this specification does not define an aggregation, rounding, saturation or precision algorithm.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:51:authored:revision --></ins>
 
 #### Constants
 
@@ -3928,7 +3928,7 @@ Released declaration: [`D3D12_VIDEO_ENCODER_ENCODEFRAME_OUTPUT_ARGUMENTS1`](vide
 
 <a id="bitstream-notification-mode-selection"></a>
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:70:modified:revision -->See [bitstream notification mode selection](video-encoding.md#source-s04-015) for the output buffers and metadata written in each mode.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:70:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:70:authored:revision -->See [bitstream notification mode selection](video-encoding.md#source-s04-015) for the output buffers and metadata written in each mode.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:70:authored:revision --></ins>
 
 <a id="source-s04-014"></a>
 

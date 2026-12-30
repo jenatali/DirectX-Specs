@@ -796,7 +796,7 @@ typedef struct D3D12DDI_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES_DATA_0072
 } D3D12DDI_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES_DATA_0072;
 ```
 
-<ins><!-- d3d12-review-inline:begin:video:destination-20261218:25:modified:revision -->For decode, the runtime translates `Configuration` to `D3D12DDI_VIDEO_DECODE_CONFIGURATION_0020`. Its `BitstreamEncryption` member is a GUID rather than the API enum.<!-- d3d12-review-inline:end:video:destination-20261218:25:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video:destination-20261218:25:authored:revision -->For decode, the runtime translates `Configuration` to `D3D12DDI_VIDEO_DECODE_CONFIGURATION_0020`. Its `BitstreamEncryption` member is a GUID rather than the API enum.<!-- d3d12-review-inline:end:video:destination-20261218:25:authored:revision --></ins>
 
 #### Object creation and recording
 

@@ -16,7 +16,7 @@
 
 <ins><!-- d3d12-review-inline:begin:video-process:N-route:3:authored:migration-83b9de45b66c0c81-0 -->The processor derives from `ID3D12Pageable`. For commands that will execute, the application must keep the processor and its resources [alive](execution.md#lifetime) from recording until their GPU uses [finish](execution.md#completion-lifetime). See the [video resource contract](video.md#video-resource-contract) for residency and the [nested CPU pointer qualification](#process-nested-arrays) for the lifetime of nested arrays and the use of null pointers.<!-- d3d12-review-inline:end:video-process:N-route:3:authored:migration-83b9de45b66c0c81-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:23:modified:frames -->Processing reads current and reference pictures and writes output pictures.
+<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:23:authored:frames -->Processing reads current and reference pictures and writes output pictures.
 The corresponding legacy states are `D3D12_RESOURCE_STATE_VIDEO_PROCESS_READ`
 and `D3D12_RESOURCE_STATE_VIDEO_PROCESS_WRITE`. See
 [Enhanced process barriers](synchronization.md#process-enhanced-barrier) for access and layouts
@@ -24,7 +24,7 @@ and [Legacy process barriers](synchronization.md#process-resource-barrier) for t
 The application supplies resource transitions and cross-queue synchronization
 for [processing calls](#process-frames). See
 [Queue waits](execution.md#queue-waits) for ordering with decode, graphics,
-compute or another queue.<!-- d3d12-review-inline:end:video-processing:retailvideo621:23:modified:frames --></ins>
+compute or another queue.<!-- d3d12-review-inline:end:video-processing:retailvideo621:23:authored:frames --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-process:N-route:5:authored:migration-5a95f5fe1ba0f959-0 -->See [SetPredication](counters-queries-and-predication.md#videoprocess-setpredication) and [video processing predication policies](counters-queries-and-predication.md#predication-operation-matrix) for predication, and [Process queries](counters-queries-and-predication.md#videoprocess-beginquery) and [ResolveQueryData](counters-queries-and-predication.md#videoprocess-resolvequerydata) for queries.<!-- d3d12-review-inline:end:video-process:N-route:5:authored:migration-5a95f5fe1ba0f959-0 --></ins>
 
@@ -36,9 +36,9 @@ compute or another queue.<!-- d3d12-review-inline:end:video-processing:retailvid
 
 <ins><!-- d3d12-review-inline:begin:video-process:N-query-protocol:0:authored:migration-4192c9f0f19ff45b-0 -->For each [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support) call, set `FeatureSupportDataSize` to the size of the selected structure and initialize its input fields. `NodeIndex` is a zero-based index. Processor size queries and processor creation use `NodeMask`. After the query succeeds, check the output fields for support.<!-- d3d12-review-inline:end:video-process:N-query-protocol:0:authored:migration-4192c9f0f19ff45b-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:26:modified:queries -->These cases use fixed-size payloads. Each processor size query takes an input array of exactly `NumInputStreamDescs` descriptions and reports allocation sizes.<!-- d3d12-review-inline:end:video-processing:retailvideo621:26:modified:queries --></ins>
+<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:26:authored:queries -->These cases use fixed-size payloads. Each processor size query takes an input array of exactly `NumInputStreamDescs` descriptions and reports allocation sizes.<!-- d3d12-review-inline:end:video-processing:retailvideo621:26:authored:queries --></ins>
 
-<!-- d3d12-review-alert:begin:video-processing:retailvideo621:27:modified:queries -->
+<!-- d3d12-review-alert:begin:video-processing:retailvideo621:27:authored:queries -->
 
 > [!WARNING]
 > **Mixed source and authored adaptation - human review pending.**
@@ -53,7 +53,7 @@ compute or another queue.<!-- d3d12-review-inline:end:video-processing:retailvid
 > | `D3D12_FEATURE_VIDEO_PROCESS_SUPPORT1` | 53 | [`D3D12_FEATURE_DATA_VIDEO_PROCESS_SUPPORT1`](#d3d12-feature-data-video-process-support1) |
 > | `D3D12_FEATURE_VIDEO_PROCESSOR_SIZE2` | 54 | [`D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE2`](#d3d12-feature-data-video-processor-size2) |
 
-<!-- d3d12-review-alert:end:video-processing:retailvideo621:27:modified:queries -->
+<!-- d3d12-review-alert:end:video-processing:retailvideo621:27:authored:queries -->
 
 <ins><!-- d3d12-review-inline:begin:video-process:N-query-tuple:0:authored:migration-e0afe79f6d4d8cdd-0 -->For `PROCESS_SUPPORT` and `PROCESS_SUPPORT1`, the `SUPPORTED` bit in `SupportFlags` establishes support for the queried conversion tuple.
 `ScaleSupport.OutputSizeRange` and its flags constrain output sizes. Supported filter bits and `FilterRangeSupport` constrain enabled filters and their levels.
@@ -1196,7 +1196,7 @@ Creates a video processor instance with support for protected resources.
 
 `NodeMask`
 
-<ins><!-- d3d12-review-inline:begin:video-processing:five621:0:modified:NodeMask -->Selects the node as in [`CreateVideoProcessor`](#create-video-processor).<!-- d3d12-review-inline:end:video-processing:five621:0:modified:NodeMask --></ins>
+<ins><!-- d3d12-review-inline:begin:video-processing:five621:0:authored:NodeMask -->Selects the node as in [`CreateVideoProcessor`](#create-video-processor).<!-- d3d12-review-inline:end:video-processing:five621:0:authored:NodeMask --></ins>
 
 `pOutputStreamDesc`
 
@@ -1432,11 +1432,11 @@ HRESULT GetProtectedResourceSession(
 
 ## Recording lifecycle
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:13:modified:frames -->`ID3D12VideoProcessCommandList` records video process work. `Reset` selects a compatible process allocator
+<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:13:authored:frames -->`ID3D12VideoProcessCommandList` records video process work. `Reset` selects a compatible process allocator
 and opens a new recording. `ClearState` changes state within the recording, without reclaiming
 allocator storage or submitting work.
 Both reset predication to disabled (null buffer, zero offset,
-`D3D12_PREDICATION_OP_EQUAL_ZERO`).<!-- d3d12-review-inline:end:video-processing:retailvideo621:13:modified:frames --></ins>
+`D3D12_PREDICATION_OP_EQUAL_ZERO`).<!-- d3d12-review-inline:end:video-processing:retailvideo621:13:authored:frames --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-process:N-recording:1:authored:migration-84fbe69c38d7f57b-0 -->See [Recording boundaries](command-list-state.md#recording-boundaries), [allocator storage](execution.md#command-storage), and [threading rules](execution.md#threading).
 During [Close](#process-close), the runtime can perform queued
@@ -1560,13 +1560,13 @@ After calling **SetProtectedResourceSession** with a valid session, protected re
 `pOutputArguments` describes the output views and target rectangle.
 Input, reference and output picture formats must match the corresponding processor descriptions.<!-- d3d12-review-inline:end:video-process:N-call-contract:0:authored:migration-18b1e28eed2fbec5-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:14:modified:frames -->`ProcessFrames` uses each creation description's `FieldType`.
+<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:14:authored:frames -->`ProcessFrames` uses each creation description's `FieldType`.
 `ProcessFrames1` and `ProcessFrames2` use the `FieldType` in each
 [`D3D12_VIDEO_PROCESS_INPUT_STREAM_ARGUMENTS1`](#d3d12-video-process-input-stream-arguments1) or
 [`D3D12_VIDEO_PROCESS_INPUT_STREAM_ARGUMENTS2`](#d3d12-video-process-input-stream-arguments2) entry for that call, respectively. This permits mixed
 progressive/interlaced content without recreating the processor merely to
 change field type. It does not remove capability requirements for the actual
-field type and processing tuple.<!-- d3d12-review-inline:end:video-processing:retailvideo621:14:modified:frames --></ins>
+field type and processing tuple.<!-- d3d12-review-inline:end:video-processing:retailvideo621:14:authored:frames --></ins>
 
 <!-- d3d12-review-context:begin:video-processing:requirements-20261218:0:modified:picture-requirements -->
 Input, reference and output pictures must be non-reserved 2D textures with one mip level. Subresource indices must be in range and select plane 0 for planar pictures. The runtime checks the stream count, picture dimensions and formats, subresources, video architecture and heap restrictions. When [`IOCoherent`](video.md#d3d12-feature-data-video-architecture) is false, the runtime’s video heap check for pictures and LUT resources accepts `DEFAULT`, `UPLOAD` and `GPU_UPLOAD` heaps, and `CUSTOM` heaps whose CPU page property is not `WRITE_BACK`.
@@ -1901,7 +1901,7 @@ A [D3D12_VIDEO_PROCESS_INPUT_STREAM_RATE](#d3d12-video-process-input-stream-rate
 
 `FilterLevels[32]`
 
-The level to apply for each enabled filter. <ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:39:modified:revision -->Index the array by [D3D12_VIDEO_PROCESS_FILTER](#d3d12-video-process-filter).<!-- d3d12-review-inline:end:video-processing:destination-20261218:39:modified:revision --></ins> Specify 0<ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:40:modified:revision -->, not the reported `Default` value,<!-- d3d12-review-inline:end:video-processing:destination-20261218:40:modified:revision --></ins> if a filter is not enabled or the filter index is reserved.
+The level to apply for each enabled filter. <ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:39:modified:revision -->Index the array by [D3D12_VIDEO_PROCESS_FILTER](#d3d12-video-process-filter).<!-- d3d12-review-inline:end:video-processing:destination-20261218:39:modified:revision --></ins> Specify 0<ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:40:authored:revision -->, not the reported `Default` value,<!-- d3d12-review-inline:end:video-processing:destination-20261218:40:authored:revision --></ins> if a filter is not enabled or the filter index is reserved.
 
 `AlphaBlending`
 
@@ -3011,8 +3011,8 @@ typedef VOID ( APIENTRY* PFND3D12DDI_VIDEO_PROCESS_FRAME_0106) (
     );
 ```
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:24:modified:frames -->`PFND3D12DDI_VIDEO_PROCESS_FRAME_0106` implements
-[ProcessFrames](#process-frames), [ProcessFrames1](#process-frames1) and [ProcessFrames2](#process-frames2).<!-- d3d12-review-inline:end:video-processing:retailvideo621:24:modified:frames --></ins>
+<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:24:authored:frames -->`PFND3D12DDI_VIDEO_PROCESS_FRAME_0106` implements
+[ProcessFrames](#process-frames), [ProcessFrames1](#process-frames1) and [ProcessFrames2](#process-frames2).<!-- d3d12-review-inline:end:video-processing:retailvideo621:24:authored:frames --></ins>
 
 ##### Parameters
 

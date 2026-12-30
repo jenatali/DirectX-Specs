@@ -1334,10 +1334,9 @@ Creation and an implicit reset that initialize the same recording may use the sa
 
 The runtime may change a recorder's pool target only while that recorder is
 idle. An idle recorder may retain a stale, non-owning target identity. It does
-not keep the target pool alive. Before recording resumes, the runtime must
-establish a valid target association.
+not keep the target pool alive. Before recording resumes, the runtime establishes a valid target association.
 
-The runtime must not reset or destroy a pool while a CPU recording uses it or while any GPU use of its storage remains outstanding. The application must synchronize GPU completion before reclaiming the storage. Neither operation waits for completion. Reset makes the storage available for reuse. Both operations invalidate the old recordings even if the command list objects still exist. An invalidated recording must not be submitted or selected for execution.
+The runtime does not reset or destroy a pool while a CPU recording uses it or while any GPU use of its storage remains outstanding. The application must synchronize GPU completion before reclaiming the storage. Neither operation waits for completion. Reset makes the storage available for reuse. Both operations invalidate the old recordings even if the command list objects still exist. An invalidated recording must not be submitted or selected for execution.
 
 Before destroying a recorder, its associated command list must be closed or
 destroyed. Destroying a command list may abandon an open recording without a
@@ -1356,7 +1355,7 @@ require an implicit Close that accesses those resources.
 
 A recording error prevents execution of the recording and further resets of that list object. Application `Close` ends recording and releases the allocator and recorder even if the runtime skips the Close DDI. If the device remains usable, a different compatible list may then use them while the failed list object still exists.
 
-Reporting the error does not release the recorder. Even for an [initialization error](#lifecycle-driver-errors), the runtime must wait for application `Close` or list destruction before assigning the recorder to another recording. The driver may clean up failed recording state earlier if it preserves other recordings and required object lifetimes. Retaining a reference to a recorder is distinct from using it to record commands.
+Reporting the error does not release the recorder. Even for an [initialization error](#lifecycle-driver-errors), the runtime waits for the application to call `Close` or for the list to be destroyed before assigning the recorder to another recording. The driver may clean up failed recording state earlier if it preserves other recordings and required object lifetimes. Retaining a reference to a recorder is distinct from using it to record commands.
 
 After logical closure, the driver must tolerate reuse, idle retargeting or [destruction of the recorder](#target-and-reclamation) without a Close DDI. Later cleanup of the failed list must not release, reset or invalidate a successor recording or its allocations. It must not dereference a destroyed recorder, pool or referenced resource, or require an implicit `Close`.
 
@@ -2545,7 +2544,7 @@ If background tasks have been disabled by the application, the runtime will invo
 
 During device destruction the runtime cleans up the worker threads. It may execute or cancel queued work. If a queued work item is canceled (i.e. pfnCallback is skipped), its pfnCancel method will be called instead if one was supplied.  Execution and cancellation are mutually exclusive for each successfully queued work item.
 
-The runtime must let the driver finish work already in progress. It must not terminate the worker thread with `TerminateThread` and must wait for all in-flight work to finish before calling `pfnDestroyDevice`.
+The runtime waits for the driver to finish all work in progress before calling `pfnDestroyDevice`. It does not terminate the worker thread with `TerminateThread`.
 
 #### PFND3D12DDI_UMD_CALLBACK_METHOD
 

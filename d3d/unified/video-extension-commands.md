@@ -31,19 +31,19 @@ not the single-node creation `NodeMask`.<!-- d3d12-review-inline:end:video-exten
 
 <!-- d3d12-review-alert:end:video-extension-commands:destination-20261218:0:authored:revision -->
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:1:modified:revision -->Query the command count for a node before filling the command info array.
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:1:authored:revision -->Query the command count for a node before filling the command info array.
 For each command GUID and [parameter stage](#d3d12-video-extension-command-parameter-stage), query the parameter count and packing before filling the parameter info array.
 Caller arrays and blobs must accommodate their declared counts or byte sizes.
 A successful support query HRESULT is not itself a command-defined support result.
-The size query describes residency allocations, not the size of the private driver object.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:1:modified:revision --></ins>
+The size query describes residency allocations, not the size of the private driver object.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:1:authored:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-extension:N-query:3:authored:migration-b4154af9a045e1bf-0 -->The driver must allocate the command and parameter `Name` strings and keep them valid for the lifetime of the device. The application allocates the API result arrays. The runtime allocates the arrays passed to the driver.<!-- d3d12-review-inline:end:video-extension:N-query:3:authored:migration-b4154af9a045e1bf-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:2:modified:revision -->In the inspected runtime, the count, enumeration, support and size queries return `E_INVALIDARG` for an out-of-range `NodeIndex`. Invalid driver packing or
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:2:authored:revision -->In the inspected runtime, the count, enumeration, support and size queries return `E_INVALIDARG` for an out-of-range `NodeIndex`. Invalid driver packing or
 metadata, or a driver failure for an asserted supported parameter set, can
 produce `DXGI_ERROR_DRIVER_INTERNAL_ERROR`. On a negotiated video DDI older
 than `_0076_0`, the inspected parameter count query for the CPU device
-execution stages returns zero count and packing.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:2:modified:revision --></ins>
+execution stages returns zero count and packing.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:2:authored:revision --></ins>
 
 <a id="extension-types"></a>
 
@@ -140,11 +140,11 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_EXTENSION_COMMANDS {
 
 ### Command list support
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:5:modified:revision -->GPU recording uses a video family compatible with the command's reported
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:5:authored:revision -->GPU recording uses a video family compatible with the command's reported
 `CommandListSupportFlags`. Use that family's command list, allocator and
 queue on a compatible device/node. At most one family flag may be set in
 `CommandListSupportFlags`. The creation description selects one node. Use the command enumeration for that node.
-See [List/queue types](execution.md#command-list-types), [creation](execution.md#creation), and [submission validation](execution.md#validation).<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:5:modified:revision --></ins>
+See [List/queue types](execution.md#command-list-types), [creation](execution.md#creation), and [submission validation](execution.md#validation).<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:5:authored:revision --></ins>
 
 | API support flag | Expression | Value |
 |---|---|---|
@@ -372,17 +372,17 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_EXTENSION_COMMAND_PARAMETERS {
 
 ### Parameter packing
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:3:modified:revision -->Each stage has its own ordered parameter list and packing. The runtime translates `RESOURCE` parameters from `ID3D12Resource*` to `D3D12DDI_HRESOURCE`.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:3:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:3:authored:revision -->Each stage has its own ordered parameter list and packing. The runtime translates `RESOURCE` parameters from `ID3D12Resource*` to `D3D12DDI_HRESOURCE`.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:3:authored:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-extension:N-packing:1:authored:migration-bf2786b46148f377-0 -->The inspected runtime accepts `ParameterPacking` values of 1, 2, 4 or 8. It aligns each member to the smaller of its natural alignment and `ParameterPacking`. Each member occupies its scalar size, or the size of a pointer for `RESOURCE`.
 
 Starting with `end[-1] = 0`, the runtime computes `offset[i] = align_up(end[i-1], min(alignment[i], packing))` and `end[i] = offset[i] + size[i]`. It copies the supplied bytes, zeroes padding between members and at the end of the structure, and translates resource members.<!-- d3d12-review-inline:end:video-extension:N-packing:1:authored:migration-bf2786b46148f377-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:4:modified:revision -->Simple data parameters use `FLAG_NONE`. Resource flags describe read and
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:4:authored:revision -->Simple data parameters use `FLAG_NONE`. Resource flags describe read and
 write usage. The inspected runtime metadata validation requires a nonzero read
 or write flag for a resource parameter and rejects resource types in
 `CAPS_INPUT`, `CAPS_OUTPUT` and `DEVICE_EXECUTE_OUTPUT`. It also rejects
-non-resource parameters with nonzero flags.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:4:modified:revision --></ins>
+non-resource parameters with nonzero flags.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:4:authored:revision --></ins>
 
 <a id="d3d12-feature-data-video-extension-command-support"></a>
 
@@ -485,7 +485,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_EXTENSION_COMMAND_SIZE {
 
 ## Objects and CPU execution
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:12:modified:revision -->`ID3D12VideoExtensionCommand` derives from `ID3D12Pageable`. The lifetime of parameter storage is distinct from that of the resources named in it.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:12:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:12:authored:revision -->`ID3D12VideoExtensionCommand` derives from `ID3D12Pageable`. The lifetime of parameter storage is distinct from that of the resources named in it.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:12:authored:revision --></ins>
 
 <a id="d3d12-video-extension-command-desc"></a>
 
@@ -555,7 +555,7 @@ The size of the *pCreationParameters* parameter structure, in bytes.
 
 `pProtectedResourceSession`
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:14:modified:revision -->[in, optional] A non-null [`ID3D12ProtectedResourceSession`](resources.md#protected-resource-sessions) associates the command with that session. Pass null for unprotected operation.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:14:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:14:authored:revision -->[in, optional] A non-null [`ID3D12ProtectedResourceSession`](resources.md#protected-resource-sessions) associates the command with that session. Pass null for unprotected operation.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:14:authored:revision --></ins>
 
 `riid`
 
@@ -563,13 +563,13 @@ The globally unique identifier (GUID) for the [ID3D12VideoExtensionCommand](#ext
 
 `ppVideoExtensionCommand`
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:15:modified:revision -->[out] On successful creation, the method writes a caller-owned reference to the interface identified by `riid`. The caller releases it under the [object lifetime rules](execution.md#lifetime).<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:15:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:15:authored:revision -->[out] On successful creation, the method writes a caller-owned reference to the interface identified by `riid`. The caller releases it under the [object lifetime rules](execution.md#lifetime).<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:15:authored:revision --></ins>
 
 #### Return values
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:16:modified:revision -->In the inspected runtime, an invalid node selection or a command GUID not enumerated on that node causes `E_INVALIDARG`. Creation parameter translation rejects swap chain resources with `E_INVALIDARG`. The method propagates validation and driver failures.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:16:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:16:authored:revision -->In the inspected runtime, an invalid node selection or a command GUID not enumerated on that node causes `E_INVALIDARG`. Creation parameter translation rejects swap chain resources with `E_INVALIDARG`. The method propagates validation and driver failures.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:16:authored:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:17:modified:revision -->With a null result pointer, the inspected runtime takes a validation-only path. On successful description validation, the method returns `S_FALSE` and creates no object. This path does not guarantee complete validation of the creation parameters.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:17:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:17:authored:revision -->With a null result pointer, the inspected runtime takes a validation-only path. On successful description validation, the method returns `S_FALSE` and creates no object. This path does not guarantee complete validation of the creation parameters.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:17:authored:revision --></ins>
 
 <a id="videoextensioncommand-getdesc"></a>
 
@@ -585,7 +585,7 @@ D3D12_VIDEO_EXTENSION_COMMAND_DESC GetDesc();
 
 The [D3D12_VIDEO_EXTENSION_COMMAND_DESC](#d3d12-video-extension-command-desc) provided when the interface was created.
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:23:modified:revision -->The method returns a value copy of this immutable description.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:23:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:23:authored:revision -->The method returns a value copy of this immutable description.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:23:authored:revision --></ins>
 
 <a id="videoextensioncommand-getprotectedresourcesession"></a>
 
@@ -612,7 +612,7 @@ The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` i
 
 `ppProtectedSession`
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:24:modified:revision -->[out, optional] If the caller supplies output storage, the method writes a caller-owned reference to the requested session interface on success. The caller releases it under the [object lifetime rules](execution.md#lifetime).<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:24:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:24:authored:revision -->[out, optional] If the caller supplies output storage, the method writes a caller-owned reference to the requested session interface on success. The caller releases it under the [object lifetime rules](execution.md#lifetime).<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:24:authored:revision --></ins>
 
 #### Return values
 
@@ -638,7 +638,7 @@ HRESULT ExecuteExtensionCommand(
 
 Executes a video extension command.
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:21:modified:revision -->The inspected runtime copies and translates the input, calls the driver, then copies the output on success.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:21:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:21:authored:revision -->The inspected runtime copies and translates the input, calls the driver, then copies the output on success.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:21:authored:revision --></ins>
 
 Video extension commands executed through this method must complete before this method returns. For efficiency, extension implementations should schedule work in command lists instead of using this method, whenever possible. Each video command list type provides an `ExecuteExtensionCommand` for scheduled work. These include:
 
@@ -670,27 +670,27 @@ A pointer to the execution output parameters structure, which is defined by the 
 
 #### Return values
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:22:modified:revision -->In the inspected runtime, the method returns `E_INVALIDARG` if the negotiated video DDI is older than `_0076_0` or if allocation fails. It propagates driver and conversion failures.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:22:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:22:authored:revision -->In the inspected runtime, the method returns `E_INVALIDARG` if the negotiated video DDI is older than `_0076_0` or if allocation fails. It propagates driver and conversion failures.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:22:authored:revision --></ins>
 
 <a id="extension-recording"></a>
 
 ## GPU initialization and execution
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:26:modified:revision -->The extension’s contract must establish when initialization is required, which state can be reused, the ordering of re-initialization and any restrictions on concurrent use.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:26:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:26:authored:revision -->The extension’s contract must establish when initialization is required, which state can be reused, the ordering of re-initialization and any restrictions on concurrent use.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:26:authored:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-extension:N-record:1:authored:migration-dc1ccfddfb8f574a-0 -->All six GPU methods, including initialization, follow the [extension-defined predication policy](counters-queries-and-predication.md#predication-operation-matrix). They specify no common dirty state mask or automatic `ClearState` operation.
 
 For commands that will execute, the application must retain its own references to the command and its resources from recording through completion of their GPU use. See [Recording storage](execution.md#command-storage), [object/resource lifetime](execution.md#lifetime), [completion and lifetime](execution.md#completion-lifetime), [submission and ordering](execution.md#submission), [CPU threading](execution.md#threading) and [submission threading](execution.md#submission-threading).<!-- d3d12-review-inline:end:video-extension:N-record:1:authored:migration-dc1ccfddfb8f574a-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:27:modified:revision -->The inspected runtime copies nonempty parameter blobs into command list temporary storage and translates resource pointers before calling the recording DDI.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:27:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:27:authored:revision -->The inspected runtime copies nonempty parameter blobs into command list temporary storage and translates resource pointers before calling the recording DDI.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:27:authored:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:28:modified:revision -->The inspected runtime puts the command list in error with `E_INVALIDARG` for an unsupported family. Translation storage exhaustion uses `E_OUTOFMEMORY`. The inspected debug layer translates resource pointers to the next layer.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:28:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:28:authored:revision -->The inspected runtime puts the command list in error with `E_INVALIDARG` for an unsupported family. Translation storage exhaustion uses `E_OUTOFMEMORY`. The inspected debug layer translates resource pointers to the next layer.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:28:authored:revision --></ins>
 
 <a id="extension-resources"></a>
 
 ### Resource parameters and execution context
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:9:modified:revision -->For GPU use, the application must use resource barriers to transition resource parameters to the video read or write state for the command family:<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:9:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:9:authored:revision -->For GPU use, the application must use resource barriers to transition resource parameters to the video read or write state for the command family:<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:9:authored:revision --></ins>
 
 | Command family | Resource read state | Resource write state |
 |---|---|---|
@@ -698,7 +698,7 @@ For commands that will execute, the application must retain its own references t
 | `D3D12_COMMAND_LIST_SUPPORT_FLAG_VIDEO_PROCESS` | `D3D12_RESOURCE_STATE_VIDEO_PROCESS_READ` | `D3D12_RESOURCE_STATE_VIDEO_PROCESS_WRITE` |
 | `D3D12_COMMAND_LIST_SUPPORT_FLAG_VIDEO_ENCODE` | `D3D12_RESOURCE_STATE_VIDEO_ENCODE_READ` | `D3D12_RESOURCE_STATE_VIDEO_ENCODE_WRITE` |
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:10:modified:revision -->See [Video resources](video.md#video-resource-contract),
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:10:authored:revision -->See [Video resources](video.md#video-resource-contract),
 [enhanced decode](synchronization.md#decode-enhanced-barrier),
 [enhanced process](synchronization.md#process-enhanced-barrier),
 [enhanced encode](synchronization.md#encode-enhanced-barrier) barriers,
@@ -707,7 +707,7 @@ For commands that will execute, the application must retain its own references t
 [barrier model interoperation](synchronization.md#model-interoperation)
 for resource synchronization. Resource dimensions, formats,
 subresources, read/write aliasing and any simultaneous read/write use must
-be established by the particular command contract.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:10:modified:revision --></ins>
+be established by the particular command contract.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:10:authored:revision --></ins>
 
 <a id="videodecodecommandlist2-initializeextensioncommand"></a>
 
@@ -982,7 +982,7 @@ and `_0053_VIDEO_ENCODE = 0x40` in `D3D12DDI_COMMAND_QUEUE_FLAGS`.<!-- d3d12-rev
 
 ### Driver capability requests
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:49:modified:revision -->For the six extension queries, [`D3D12DDIARG_VIDEO_GETCAPS_0020`](video.md#video-getcaps-arguments) identifies the payload in `pData`. `DataSize` is the size of that payload, not a nested array or blob size.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:49:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:49:authored:revision -->For the six extension queries, [`D3D12DDIARG_VIDEO_GETCAPS_0020`](video.md#video-getcaps-arguments) identifies the payload in `pData`. `DataSize` is the size of that payload, not a nested array or blob size.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:49:authored:revision --></ins>
 
 <!-- d3d12-review-alert:begin:video-extension:N-ddi-capabilities:1:authored:migration-f35b86df53b0a961-0 -->
 

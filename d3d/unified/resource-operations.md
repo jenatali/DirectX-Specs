@@ -126,7 +126,7 @@ On devices whose maximum supported feature level is [GENERIC](devices-and-capabi
 
 ### Self-copy, overlap and alias initialization
 
-With enhanced barriers, [`CopyBufferRegion`](#copybufferregion) can copy within one buffer. Buffers have no texture layout. [`CopyTextureRegion`](#copytextureregion) can copy within one texture subresource if it is in a [common layout](synchronization.md#barrier-free-access). Copies between intersecting source and destination memory regions produce undefined results. The debug layer must validate against this.
+With enhanced barriers, [`CopyBufferRegion`](#copybufferregion) can copy within one buffer. Buffers have no texture layout. [`CopyTextureRegion`](#copytextureregion) can copy within one texture subresource if it is in a [common layout](synchronization.md#barrier-free-access). Copies between intersecting source and destination memory regions produce undefined results. The debug layer checks for overlap.
 
 The [legacy state model](synchronization.md#legacy-states) cannot combine `COPY_SOURCE` and `COPY_DEST` on the same subresource, including by implicit promotion. `CopyResource` separately requires different resources.
 
@@ -2567,7 +2567,7 @@ The application must synchronize the destination using `COPY` / `COPY_DEST` whet
 
 For MSAA textures, the fallback requires an unprotected direct command list, an unprotected texture and support for rendering with the specified format, sample count and quality.
 
-Without programmable sample positions, the fallback cannot [copy into part of a depth/stencil or MSAA subresource](#copytextureregion). To clear part of such a subresource, it must clear in place. The command list must be direct and both the list and texture must be unprotected. The texture must support the corresponding RTV or DSV, must not be 1D or allow simultaneous access, and must have a single plane if it is a color texture. The runtime must know the layout (`COMMON`, `COPY_DEST` or their direct queue variants). For single-sample textures the view clear must produce the exact requested bits.
+Without programmable sample positions, the fallback cannot [copy into part of a depth/stencil or MSAA subresource](#copytextureregion). The fallback clears part of such a subresource in place. The command list must be direct and both the list and texture must be unprotected. The texture must support the corresponding RTV or DSV, must not be 1D or allow simultaneous access, and must have a single plane if it is a color texture. An in-place clear requires a layout known to the runtime (`COMMON`, `COPY_DEST` or their direct queue variants). For single-sample textures the view clear must produce the exact requested bits.
 
 If these requirements are not met, or if a required pattern copy cannot represent the format or region, [`Close`](execution.md#close) returns `E_FAIL`.
 

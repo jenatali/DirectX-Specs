@@ -22,7 +22,7 @@ Released declaration: [`D3D12_VIDEO_ENCODER_PICTURE_CONTROL_CODEC_DATA`](video-e
 1. <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S01-121:1 -->There is no support for slice level picture reference lists reordering.<!-- d3d12-review-inline:end:video-encoding-codecs:S01-121:1 --></ins>
 2. There is no support for weighted inter-prediction.
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:1:modified:revision -->For [fixed slice counts](video-encoding-controls.md#source-s01-126), whether the requested count may equal `MaxSubregionsNumber` remains unconfirmed.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:1:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:1:authored:revision -->For [fixed slice counts](video-encoding-controls.md#source-s01-126), whether the requested count may equal `MaxSubregionsNumber` remains unconfirmed.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:1:authored:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:15:authored:revision -->The [lower-layer reference restriction](video-encoding-controls.md#source-s01-124) for legacy H.264 and HEVC picture controls remains unconfirmed.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:15:authored:revision --></ins>
 
@@ -600,7 +600,7 @@ The QP map dimensions can be calculated using the current resolution and D3D12_F
 
 ## <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:architecture:4:modified:hevc -->HEVC profiles, configuration and picture controls<!-- d3d12-review-inline:end:video-encoding-codecs:architecture:4:modified:hevc --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:21:modified:revision -->Higher HEVC profiles are available only when the codec, profile, format and combined configuration are reported as supported.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:21:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:21:authored:revision -->Higher HEVC profiles are available only when the codec, profile, format and combined configuration are reported as supported.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:21:authored:revision --></ins>
 
 <a id="source-s03-004"></a>
 
@@ -1314,7 +1314,7 @@ MaxDPBCapacity should be the maximum number of unique pictures that can be used 
 
 ### HEVC Sequence Parameter Set expected values
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:0:modified:revision -->In header formulas, `minCuSize`, `maxCuSize`, `minTuSize` and `maxTuSize` denote the pixel dimensions represented by the selected CU/TU enums, not their ordinal values.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:0:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:0:authored:revision -->In header formulas, `minCuSize`, `maxCuSize`, `minTuSize` and `maxTuSize` denote the pixel dimensions represented by the selected CU/TU enums, not their ordinal values.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:0:authored:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:6:authored:revision -->Values for chroma bit depth and intra-transform hierarchy depth are unconfirmed.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:6:authored:revision --></ins>
 

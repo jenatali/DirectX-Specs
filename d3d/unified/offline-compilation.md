@@ -3087,7 +3087,7 @@ The index specifies adapter family.  See [D3D12DDI_COMPILER_ADAPTER_FAMILY](#ddi
 
 ###### Remarks
 
-When the family version is absent, the plugin returns `DXGI_ERROR_NOT_FOUND`. The runtime must not consume failed compiler version output as a result. A failure does not guarantee a zero version.
+When the family version is absent, the plugin returns `DXGI_ERROR_NOT_FOUND`. If the call fails, the runtime ignores the compiler version output. A failure does not guarantee a zero version.
 
 <a id="ddi-profile-version"></a>
 

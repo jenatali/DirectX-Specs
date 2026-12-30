@@ -416,7 +416,7 @@ On success, the driver fills the family, ABI, compiler and profile fields. See [
 
 `hDrvDevice`
 
-<ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:40:modified:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:40:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:40:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:40:authored:revision --></ins>
 
 `pArgs`
 

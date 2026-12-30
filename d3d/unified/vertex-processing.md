@@ -18,7 +18,7 @@ Instanced geometry rendering is enabled by allowing the sequential traversal, in
 
 <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:25:modified:edit -->The IA can supply [generated identifiers](#generated-identifiers) without fetching vertex attributes. `DrawInstanced` can use no input buffers. `DrawIndexedInstanced` needs only the index buffer in this case. Shaders can use the identifiers to fetch data from buffers or textures.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:25:modified:edit --></ins>
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:27:modified:edit -->The selected [graphics PSO](pipeline-state.md#graphics-description) contains the input layout and topology class. The command list supplies the vertex/index buffer views and [detailed primitive topology](#topology-enumeration).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:27:modified:edit --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:27:authored:edit -->The selected [graphics PSO](pipeline-state.md#graphics-description) contains the input layout and topology class. The command list supplies the vertex/index buffer views and [detailed primitive topology](#topology-enumeration).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:27:authored:edit --></ins>
 
 <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:31:modified:edit -->[Draw commands](#direct-draws) use the current IA state.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:31:modified:edit --></ins>
 
@@ -32,7 +32,7 @@ Instanced geometry rendering is enabled by allowing the sequential traversal, in
 
 <ins><!-- d3d12-review-inline:begin:geometry:H-layout:0 -->Input layout elements declare 1D Buffer structure layout. Structure fields are defined with format and offset, plus a shader input semantic. Multiple elements (from one or more structures) can not feed a single register.<!-- d3d12-review-inline:end:geometry:H-layout:0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:4:modified:revision -->Vertex/index views are supplied directly, not through descriptor heap handles.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:4:modified:revision --></ins> <ins><!-- d3d12-review-inline:begin:vertex-processing:architecture:0:authored:views -->See [IASetVertexBuffers](#iasetvertexbuffers) and [IASetIndexBuffer](#iasetindexbuffer).<!-- d3d12-review-inline:end:vertex-processing:architecture:0:authored:views --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:4:authored:revision -->Vertex/index views are supplied directly, not through descriptor heap handles.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:4:authored:revision --></ins> <ins><!-- d3d12-review-inline:begin:vertex-processing:architecture:0:authored:views -->See [IASetVertexBuffers](#iasetvertexbuffers) and [IASetIndexBuffer](#iasetindexbuffer).<!-- d3d12-review-inline:end:vertex-processing:architecture:0:authored:views --></ins>
 
 <a id="d3d12_vertex_buffer_view"></a>
 
@@ -49,7 +49,7 @@ typedef struct D3D12_VERTEX_BUFFER_VIEW
 
 `BufferLocation`
 
-Specifies a `D3D12_GPU_VIRTUAL_ADDRESS` that identifies the address of the buffer. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:5:modified:revision -->A zero `BufferLocation` with nonzero `SizeInBytes` is invalid.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:5:modified:revision --></ins>
+Specifies a `D3D12_GPU_VIRTUAL_ADDRESS` that identifies the address of the buffer. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:5:authored:revision -->A zero `BufferLocation` with nonzero `SizeInBytes` is invalid.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:5:authored:revision --></ins>
 
 `SizeInBytes`
 
@@ -57,7 +57,7 @@ Specifies the size in bytes of the buffer.
 
 `StrideInBytes`
 
-Specifies the size in bytes of each vertex entry. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:6:modified:revision -->A vertex stride of zero is permitted. The maximum is `D3D12_REQ_MULTI_ELEMENT_STRUCTURE_SIZE_IN_BYTES` (2048).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:6:modified:revision --></ins>
+Specifies the size in bytes of each vertex entry. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:6:authored:revision -->A vertex stride of zero is permitted. The maximum is `D3D12_REQ_MULTI_ELEMENT_STRUCTURE_SIZE_IN_BYTES` (2048).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:6:authored:revision --></ins>
 
 <a id="d3d12_index_buffer_view"></a>
 
@@ -74,7 +74,7 @@ typedef struct D3D12_INDEX_BUFFER_VIEW
 
 `BufferLocation`
 
-The GPU virtual address of the index buffer. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:7:modified:revision -->The view's `BufferLocation` must be aligned to its index element size. A zero `BufferLocation` with nonzero `SizeInBytes` is invalid.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:7:modified:revision --></ins>
+The GPU virtual address of the index buffer. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:7:authored:revision -->The view's `BufferLocation` must be aligned to its index element size. A zero `BufferLocation` with nonzero `SizeInBytes` is invalid.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:7:authored:revision --></ins>
 
 `SizeInBytes`
 
@@ -82,7 +82,7 @@ The size in bytes of the index buffer.
 
 `Format`
 
-A [DXGI_FORMAT](formats.md#dxgi-format)-typed value for the index-buffer format. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:8:modified:revision -->The ordinary index formats are `DXGI_FORMAT_R16_UINT` and `DXGI_FORMAT_R32_UINT`.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:8:modified:revision --></ins>
+A [DXGI_FORMAT](formats.md#dxgi-format)-typed value for the index-buffer format. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:8:authored:revision -->The ordinary index formats are `DXGI_FORMAT_R16_UINT` and `DXGI_FORMAT_R32_UINT`.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:8:authored:revision --></ins>
 
 <a id="topology-enumeration"></a>
 
@@ -257,11 +257,11 @@ None
 
 ## Address generation and instancing
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:407:modified:edit -->The IA computes a byte offset relative to the bound view for each fetch. It uses [32-bit unsigned arithmetic](#arithmetic) for offsets. The fetch adds the view’s 64-bit `BufferLocation` and applies its [`SizeInBytes` bounds](#bounds). The view’s starting address incorporates any initial resource-relative buffer offset. See [Conversion and unbound inputs](#conversion).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:407:modified:edit --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:407:authored:edit -->The IA computes a byte offset relative to the bound view for each fetch. It uses [32-bit unsigned arithmetic](#arithmetic) for offsets. The fetch adds the view’s 64-bit `BufferLocation` and applies its [`SizeInBytes` bounds](#bounds). The view’s starting address incorporates any initial resource-relative buffer offset. See [Conversion and unbound inputs](#conversion).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:407:authored:edit --></ins>
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:16:modified:revision -->In the pseudocode, `Slot[s].StrideInBytes` is the bound vertex view’s stride, and its layout is the PSO input layout resolved against the vertex shader signature. `sizeof(IndexBuffer.Format)` means the index element width in bytes, not the C++ enum’s size.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:16:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:16:authored:revision -->In the pseudocode, `Slot[s].StrideInBytes` is the bound vertex view’s stride, and its layout is the PSO input layout resolved against the vertex shader signature. `sizeof(IndexBuffer.Format)` means the index element width in bytes, not the C++ enum’s size.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:16:authored:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:409:modified:edit -->The [input layout constraints](pipeline-state.md#input-layout-constraints) require all elements in a slot to agree on classification and step rate. [`D3D12_APPEND_ALIGNED_ELEMENT`](pipeline-state.md#d3d12-input-element-desc) places the first element in a slot at offset zero and aligns each subsequent element after the preceding one in that slot. A per-instance step rate of zero reuses the same data for every instance.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:409:modified:edit --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:409:authored:edit -->The [input layout constraints](pipeline-state.md#input-layout-constraints) require all elements in a slot to agree on classification and step rate. [`D3D12_APPEND_ALIGNED_ELEMENT`](pipeline-state.md#d3d12-input-element-desc) places the first element in a slot at offset zero and aligns each subsequent element after the preceding one in that slot. A per-instance step rate of zero reuses the same data for every instance.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:409:authored:edit --></ins>
 
 <a id="nonindexed-addresses"></a>
 
@@ -563,11 +563,11 @@ An interesting property of all the topologies with adjacency (except line strips
 
 ### Triangle fans
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:635:modified:edit -->A triangle fan is similar to a triangle strip, except that all the triangles share one vertex. For a sequence of vertices `v[0]` through `v[n - 1]`, triangle `i` has vertex order `(v[i + 1], v[i + 2], v[0])`, for `0 <= i < n - 2`. The order does not alternate between successive triangles. A sequence of `n >= 3` vertices produces `n - 2` triangles. Fewer than three vertices produce none.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:635:modified:edit --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:635:authored:edit -->A triangle fan is similar to a triangle strip, except that all the triangles share one vertex. For a sequence of vertices `v[0]` through `v[n - 1]`, triangle `i` has vertex order `(v[i + 1], v[i + 2], v[0])`, for `0 <= i < n - 2`. The order does not alternate between successive triangles. A sequence of `n >= 3` vertices produces `n - 2` triangles. Fewer than three vertices produce none.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:635:authored:edit --></ins>
 
 <ins><!-- d3d12-review-inline:begin:geometry:triangle-fan-support:0:authored:integration -->Triangle fans require [`D3D12_FEATURE_DATA_D3D12_OPTIONS15::TriangleFanSupported`](devices-and-capabilities.md#d3d12_feature_data_d3d12_options15) to be `TRUE`. Select `D3D_PRIMITIVE_TOPOLOGY_TRIANGLEFAN` with a graphics PSO whose [`PrimitiveTopologyType`](pipeline-state.md#d3d12-primitive-topology-type) is `D3D12_PRIMITIVE_TOPOLOGY_TYPE_TRIANGLE`.<!-- d3d12-review-inline:end:geometry:triangle-fan-support:0:authored:integration --></ins>
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:637:modified:edit -->Each draw instance begins a new fan. Indexed triangle fans can restart at an [enabled cut index](#strip-cuts). See [Leading vertex](#leading-vertex).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:637:modified:edit --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:637:authored:edit -->Each draw instance begins a new fan. Indexed triangle fans can restart at an [enabled cut index](#strip-cuts). See [Leading vertex](#leading-vertex).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:637:authored:edit --></ins>
 
 <a id="patch-topologies"></a>
 
@@ -988,7 +988,7 @@ towards the 128 scalar limit on vertex size between any two shader
 stages. Not all implementations have this limit but it is enforced for
 uniformity.
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:45:modified:revision -->For mesh shaders, see [ViewID-dependent output and groupshared limits](amplification-and-mesh-shaders.md#sv_viewid) and [aligned output space accounting](amplification-and-mesh-shaders.md#mesh-shader-output-size-limits).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:45:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:45:authored:revision -->For mesh shaders, see [ViewID-dependent output and groupshared limits](amplification-and-mesh-shaders.md#sv_viewid) and [aligned output space accounting](amplification-and-mesh-shaders.md#mesh-shader-output-size-limits).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:45:authored:revision --></ins>
 
 There is nothing the application has to indicate in its shader output
 declaration about which attributes are view dependent. The HLSL compiler
@@ -1114,7 +1114,7 @@ that loops draws to implement view instancing will run all UAV memory
 accesses per-view. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:50:modified:revision -->But at Tier 3 in the vertex shader pipeline, implementations must assume the<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:50:modified:revision --></ins>
 results of UAV reads before the rasterizer are not SV_ViewID dependent.
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:1311:modified:edit -->For [mesh shader dependency analysis](amplification-and-mesh-shaders.md#sv_viewid), a global memory read at an address that depends on `SV_ViewID` is itself dependent on `SV_ViewID`.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:1311:modified:edit --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:1311:authored:edit -->For [mesh shader dependency analysis](amplification-and-mesh-shaders.md#sv_viewid), a global memory read at an address that depends on `SV_ViewID` is itself dependent on `SV_ViewID`.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:1311:authored:edit --></ins>
 
 <a id="geometry-view-ordering"></a>
 
@@ -1238,7 +1238,7 @@ None
 
 #### Draw constraints
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:188:modified:edit -->At draw time, the selected topology must be [compatible](pipeline-state.md#compatibility) with the PSO's `PrimitiveTopologyType` and active shader stages. `D3D_PRIMITIVE_TOPOLOGY_UNDEFINED` is not a drawable topology.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:188:modified:edit --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:188:authored:edit -->At draw time, the selected topology must be [compatible](pipeline-state.md#compatibility) with the PSO's `PrimitiveTopologyType` and active shader stages. `D3D_PRIMITIVE_TOPOLOGY_UNDEFINED` is not a drawable topology.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:188:authored:edit --></ins>
 
 <a id="iasetvertexbuffers"></a>
 
@@ -1262,15 +1262,15 @@ Sets <ins><!-- d3d12-review-inline:begin:geometry:B-IASetVertexBuffers:0:modifie
 
 `StartSlot`
 
-[in] Index into the device's zero-based array to begin setting vertex buffers. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:212:modified:edit -->`StartSlot` must be less than 32.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:212:modified:edit --></ins>
+[in] Index into the device's zero-based array to begin setting vertex buffers. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:212:authored:edit -->`StartSlot` must be less than 32.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:212:authored:edit --></ins>
 
 `NumViews`
 
-[in] The number of views in the `pViews` array. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:216:modified:edit -->`NumViews` must not exceed `32 - StartSlot`. A valid zero count changes no slots.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:216:modified:edit --></ins>
+[in] The number of views in the `pViews` array. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:216:authored:edit -->`NumViews` must not exceed `32 - StartSlot`. A valid zero count changes no slots.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:216:authored:edit --></ins>
 
 `pViews`
 
-[in, optional] Specifies the vertex buffer views in an array of [D3D12_VERTEX_BUFFER_VIEW](#d3d12_vertex_buffer_view) structures. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:220:modified:edit -->A null `pViews` clears `NumViews` slots starting at `StartSlot`. Slots outside the specified range are unchanged.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:220:modified:edit --></ins>
+[in, optional] Specifies the vertex buffer views in an array of [D3D12_VERTEX_BUFFER_VIEW](#d3d12_vertex_buffer_view) structures. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:220:authored:edit -->A null `pViews` clears `NumViews` slots starting at `StartSlot`. Slots outside the specified range are unchanged.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:220:authored:edit --></ins>
 
 #### Return values
 
@@ -1298,7 +1298,7 @@ Only one index buffer can be bound to the graphics pipeline at any one time.
 
 `pView`
 
-[in, optional] The view specifies the index buffer's address, size, and [DXGI_FORMAT](formats.md#dxgi-format), as a pointer to a [D3D12_INDEX_BUFFER_VIEW](#d3d12_index_buffer_view) structure. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:252:modified:edit -->A null `pView` unbinds the index buffer.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:252:modified:edit --></ins>
+[in, optional] The view specifies the index buffer's address, size, and [DXGI_FORMAT](formats.md#dxgi-format), as a pointer to a [D3D12_INDEX_BUFFER_VIEW](#d3d12_index_buffer_view) structure. <ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:252:authored:edit -->A null `pView` unbinds the index buffer.<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:252:authored:edit --></ins>
 
 #### Return values
 
@@ -1336,7 +1336,7 @@ None
 
 Driver support for unrestricted vertex element alignment (potentially unaligned input element layouts) is reported via `UnrestrictedVertexElementAlignmentSupported` in `D3D12DDI_OPTIONS_DATA_0091` when `GetCaps` is called with `D3D12DDICAPS_TYPE_OPTIONS_0091`. This query is available starting with DDI version 0091.
 
-<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:1416:modified:edit -->See [Vertex shader creation](pipeline-state.md#driver-shader-objects) and [Device slots](pipeline-state.md#driver-object-slots).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:1416:modified:edit --></ins>
+<ins><!-- d3d12-review-inline:begin:vertex-processing:destination-20261218:1416:authored:edit -->See [Vertex shader creation](pipeline-state.md#driver-shader-objects) and [Device slots](pipeline-state.md#driver-object-slots).<!-- d3d12-review-inline:end:vertex-processing:destination-20261218:1416:authored:edit --></ins>
 
 <ins><!-- d3d12-review-inline:begin:geometry:GRI08:0:modified:actor -->The runtime resolves input semantics to shader registers in the [element layout driver representation](pipeline-state.md#driver-element-layout).<!-- d3d12-review-inline:end:geometry:GRI08:0:modified:actor --></ins>
 

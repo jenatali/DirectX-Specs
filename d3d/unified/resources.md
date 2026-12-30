@@ -5304,7 +5304,7 @@ typedef struct D3D12DDI_HEAP_AND_RESOURCE_SIZES
 
 `Heap` and `Resource` give the sizes in bytes of the private CPU storage the driver needs for each object.
 
-The runtime allocates this storage and the driver initializes it. The runtime must use the same descriptions and protection context for the size query and the corresponding creation or open call.
+The runtime allocates this storage and the driver initializes it. The runtime uses the same descriptions and protection context for the size query and the corresponding creation or open call.
 
 ##### PFND3D12DDI_CALCPRIVATEHEAPANDRESOURCESIZES_0111
 
@@ -5374,7 +5374,7 @@ The driver must capture the effective GPU virtual address of the underlying `Reu
 
 ##### Capture/replay fixed-address creation
 
-The runtime and driver must negotiate DDI version 0111 or later for [fixed-address creation](#recreate-at-placement). `CreateAtVirtualAddress` was introduced in 0109. A value of zero selects ordinary creation. For a heap or buffer, the runtime can specify a nonzero address in a GPU virtual address range it has already reserved.
+[Fixed-address creation](#recreate-at-placement) requires a negotiated DDI version of 0111 or later. `CreateAtVirtualAddress` was introduced in 0109. A value of zero selects ordinary creation. For a heap or buffer, the runtime can specify a nonzero address in a GPU virtual address range it has already reserved.
 
 If the driver cannot create the object at the requested address, it must return a failing `HRESULT`. It must not substitute another address, fault or trigger a TDR.
 
@@ -5985,7 +5985,7 @@ The runtime passes driver object handles and types to `OfferResources` and `Recl
 
 The system may discard the contents of offered allocations. On reclaim, the callback can report discarded allocations and the driver reports discarded objects in `pDiscarded`. Discarded contents must be restored before use.
 
-If `ReclaimResources` returns `E_PENDING`, the runtime must wait for the paging fences selected by `WaitMask` before submitting work that uses the objects. Each fence value belongs to its own paging queue. The [residency ordering and lifetime rules](#residency-driver-interfaces) apply whether or not the system discarded the contents.
+If `ReclaimResources` returns `E_PENDING`, the runtime waits for the paging fences selected by `WaitMask` before submitting work that uses the objects. Each fence value belongs to its own paging queue. The [residency ordering and lifetime rules](#residency-driver-interfaces) apply whether or not the system discarded the contents.
 
 ```cpp
 typedef struct _D3D12DDICB_OFFERALLOCATIONS

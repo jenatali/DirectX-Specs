@@ -1799,7 +1799,7 @@ typedef struct D3D12_FEATURE_DATA_D3D12_OPTIONS {
 
 [out] Specifies whether **double** types are allowed for shader operations. If **TRUE**, double types are allowed; otherwise **FALSE**. The supported operations and numeric requirements are defined under [64-bit (double-precision) floating point](numeric-and-data-rules.md#numeric-3-1-4).
 
-To use any HLSL shader that is compiled with a **double** type, the runtime must set **DoublePrecisionFloatShaderOps** to **TRUE**.
+An application may use an HLSL shader compiled with a **double** type only if `DoublePrecisionFloatShaderOps` is **TRUE**.
 
 `OutputMergerLogicOp`
 

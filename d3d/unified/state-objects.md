@@ -25,7 +25,7 @@ exports. This enables, for example, multiple local root signatures to be
 present in a state object simultaneously, each associated with different
 shader exports. See [Subobject association behavior](#subobject-association-behavior), [D3D12_SUBOBJECT_TO_EXPORTS_ASSOCIATION](#d3d12_subobject_to_exports_association), and [D3D12_DXIL_SUBOBJECT_TO_EXPORTS_ASSOCIATION](#d3d12_dxil_subobject_to_exports_association).
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:75:modified:edit-2 -->`ID3D12StateObject` derives from `ID3D12Pageable`. A state object also exposes `ID3D12StateObjectProperties`, which derives from `IUnknown`, and `ID3D12StateObjectProperties1`, which provides [GetProgramIdentifier](#getprogramidentifier). `ID3D12StateObjectProperties2` extends `ID3D12StateObjectProperties1` with [global root signature retrieval](#global-root-signature-retrieval) for programs and shader exports.<!-- d3d12-review-inline:end:state-objects:destination:75:modified:edit-2 --></ins>
+<ins><!-- d3d12-review-inline:begin:state-objects:destination:75:authored:edit-2 -->`ID3D12StateObject` derives from `ID3D12Pageable`. A state object also exposes `ID3D12StateObjectProperties`, which derives from `IUnknown`, and `ID3D12StateObjectProperties1`, which provides [GetProgramIdentifier](#getprogramidentifier). `ID3D12StateObjectProperties2` extends `ID3D12StateObjectProperties1` with [global root signature retrieval](#global-root-signature-retrieval) for programs and shader exports.<!-- d3d12-review-inline:end:state-objects:destination:75:authored:edit-2 --></ins>
 
 <ins><!-- d3d12-review-inline:begin:state-objects:N-identity:1:authored:migration-e955b65ae21d50f3-0 -->The application must keep the state object alive until recorded and in-flight work finishes using it. See [execution lifetime](execution.md#lifetime). The runtime manages state object storage. The application manages [residency](resources.md#residency) of the resources referenced by GPU addresses.<!-- d3d12-review-inline:end:state-objects:N-identity:1:authored:migration-e955b65ae21d50f3-0 --></ins>
 
@@ -86,7 +86,7 @@ The term "program" is used rather than "pipeline" to step away from the connotat
 
 Generic programs are available to any device that supports SM6.8. <ins><!-- d3d12-review-inline:begin:state-objects:partial-programs:0:authored:availability -->Support for [partial graphics programs](#partial-graphics-programs) is reported separately by [`D3D12_FEATURE_DATA_PARTIAL_GRAPHICS_PROGRAMS`](#d3d12_feature_data_partial_graphics_programs).<!-- d3d12-review-inline:end:state-objects:partial-programs:0:authored:availability --></ins>
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:11:modified:edit-0 -->Work graph support is reported by `D3D12_FEATURE_DATA_D3D12_OPTIONS21::WorkGraphsTier`. Node shaders use [shader target](work-graphs.md#shader-target) `lib_6_8` or `lib_6_9`.<!-- d3d12-review-inline:end:state-objects:destination:11:modified:edit-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:state-objects:destination:11:authored:edit-0 -->Work graph support is reported by `D3D12_FEATURE_DATA_D3D12_OPTIONS21::WorkGraphsTier`. Node shaders use [shader target](work-graphs.md#shader-target) `lib_6_8` or `lib_6_9`.<!-- d3d12-review-inline:end:state-objects:destination:11:authored:edit-0 --></ins>
 
 <a id="d3d12_work_graphs_tier"></a>
 
@@ -588,7 +588,7 @@ contained collections may have).
 
 ### Default-candidate and library resolution
 
-For each associatable subobject type in a scope, <ins><!-- d3d12-review-inline:begin:state-objects:destination:574:modified:edit-20 -->an explicitly declared default (an association with an empty export list)<!-- d3d12-review-inline:end:state-objects:destination:574:modified:edit-20 --></ins> takes precedence over implicit default candidates. Otherwise, an implicit default exists only when the unassociated candidates have one unique definition. Identical duplicate definitions count as one. Multiple distinct candidate definitions supply no implicit default. Multiple distinct candidates do not by themselves cause creation to fail. A required association that is missing can cause creation to fail.
+For each associatable subobject type in a scope, <ins><!-- d3d12-review-inline:begin:state-objects:destination:574:authored:edit-20 -->an explicitly declared default (an association with an empty export list)<!-- d3d12-review-inline:end:state-objects:destination:574:authored:edit-20 --></ins> takes precedence over implicit default candidates. Otherwise, an implicit default exists only when the unassociated candidates have one unique definition. Identical duplicate definitions count as one. Multiple distinct candidate definitions supply no implicit default. Multiple distinct candidates do not by themselves cause creation to fail. A required association that is missing can cause creation to fail.
 
 <ins><!-- d3d12-review-inline:begin:state-objects:N-D081-resolution:1:authored:migration-7cddd7b245c0c8e5-0 -->First apply the state object associations and the override rules for directly included DXIL libraries. For each remaining unassociated export and type, use the explicit library associations targeting that export. Conflicting definitions cause creation to fail. If none applies, use the default from the library that defines the export. An association in a contained collection cannot be overridden.<!-- d3d12-review-inline:end:state-objects:N-D081-resolution:1:authored:migration-7cddd7b245c0c8e5-0 --></ins>
 
@@ -1570,7 +1570,7 @@ Member | Description
 
 ## Creation and incremental addition
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:1662:modified:edit-40 -->[CreateStateObject](#createstateobject) creates a state object from a description. [AddToStateObject](#addtostateobject) creates a new state object from an existing one and a description of the additions. Applications can call these device methods from multiple threads simultaneously.<!-- d3d12-review-inline:end:state-objects:destination:1662:modified:edit-40 --></ins>
+<ins><!-- d3d12-review-inline:begin:state-objects:destination:1662:authored:edit-40 -->[CreateStateObject](#createstateobject) creates a state object from a description. [AddToStateObject](#addtostateobject) creates a new state object from an existing one and a description of the additions. Applications can call these device methods from multiple threads simultaneously.<!-- d3d12-review-inline:end:state-objects:destination:1662:authored:edit-40 --></ins>
 
 <a id="matrix-exports"></a>
 
@@ -1958,7 +1958,7 @@ which is only defined for graphics and compute shaders. <ins><!-- d3d12-review-i
 
 <ins><!-- d3d12-review-inline:begin:state-objects:N-set-pipeline-state1-contexts:0:authored:migration-2ef8209ac85dca12-0 -->`SetPipelineState1` must not be recorded in an [open render pass](output-merger.md#render-pass-operation-surface).<!-- d3d12-review-inline:end:state-objects:N-set-pipeline-state1-contexts:0:authored:migration-2ef8209ac85dca12-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:2185:modified:edit-63 -->An active predicate does not skip `SetPipelineState1`. See [predication operation matrix](counters-queries-and-predication.md#predication-operation-matrix). See [command list recording errors](execution.md#close).<!-- d3d12-review-inline:end:state-objects:destination:2185:modified:edit-63 --></ins>
+<ins><!-- d3d12-review-inline:begin:state-objects:destination:2185:authored:edit-63 -->An active predicate does not skip `SetPipelineState1`. See [predication operation matrix](counters-queries-and-predication.md#predication-operation-matrix). See [command list recording errors](execution.md#close).<!-- d3d12-review-inline:end:state-objects:destination:2185:authored:edit-63 --></ins>
 
 <a id="setprogram"></a>
 
@@ -1997,7 +1997,7 @@ Work graphs can only be set within command lists of type `DIRECT` or `COMPUTE`. 
 
 <ins><!-- d3d12-review-inline:begin:state-objects:N-set-program-contexts:1:authored:pass-initialization -->[Work graph backing memory initialization](#d3d12_set_work_graph_flags) is GPU work. The application must not request it [during a render pass](output-merger.md#pass-work-graphs) or [between a suspending pass and its resuming pass](output-merger.md#suspend-and-resume).<!-- d3d12-review-inline:end:state-objects:N-set-program-contexts:1:authored:pass-initialization --></ins>
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:2224:modified:edit-64 -->`SetProgram`, including optional backing memory initialization, is [unpredicated](counters-queries-and-predication.md#predication-operation-matrix). See [command list recording errors](execution.md#close).<!-- d3d12-review-inline:end:state-objects:destination:2224:modified:edit-64 --></ins>
+<ins><!-- d3d12-review-inline:begin:state-objects:destination:2224:authored:edit-64 -->`SetProgram`, including optional backing memory initialization, is [unpredicated](counters-queries-and-predication.md#predication-operation-matrix). See [command list recording errors](execution.md#close).<!-- d3d12-review-inline:end:state-objects:destination:2224:authored:edit-64 --></ins>
 
 <a id="d3d12_set_program_desc"></a>
 

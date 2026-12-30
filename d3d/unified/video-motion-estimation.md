@@ -4,20 +4,20 @@
 
 This feature exposes a motion search operation to produce motion vectors for the purpose of extrapolating future frames.
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:0:modified:revision -->A motion estimator maintains operation context. [`EstimateMotion`](#motion-estimate) writes hardware-dependent motion vectors to a motion vector heap. [`ResolveMotionVectorHeap`](#motion-resolve) converts them to an application texture.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:0:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:0:authored:revision -->A motion estimator maintains operation context. [`EstimateMotion`](#motion-estimate) writes hardware-dependent motion vectors to a motion vector heap. [`ResolveMotionVectorHeap`](#motion-resolve) converts them to an application texture.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:0:authored:revision --></ins>
 
 <a id="motion-model"></a>
 
 ## Motion search and execution
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:1:modified:revision -->The operation performs a luma-only motion search between the current input
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:1:authored:revision -->The operation performs a luma-only motion search between the current input
 frame and a reference (past) frame. Microsoft does not specify the details
 of the search algorithm. Search block sizes are 8×8 or 16×16 pixels, as
 reported for the node and input format. Vector precision is
-quarter-pixel. The block size is not a search window radius.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:1:modified:revision --></ins>
+quarter-pixel. The block size is not a search window radius.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:1:authored:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:2:modified:revision -->Motion estimation uses a list and allocator of
-`D3D12_COMMAND_LIST_TYPE_VIDEO_ENCODE`, submitted to a `VIDEO_ENCODE` queue.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:2:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:2:authored:revision -->Motion estimation uses a list and allocator of
+`D3D12_COMMAND_LIST_TYPE_VIDEO_ENCODE`, submitted to a `VIDEO_ENCODE` queue.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:2:authored:revision --></ins>
 
 Operations against <ins><!-- d3d12-review-inline:begin:video-motion-estimation:focused-review:22:modified:part0 -->the same motion estimator<!-- d3d12-review-inline:end:video-motion-estimation:focused-review:22:modified:part0 --></ins> may be recorded to command lists in a different order than execution. No two API queue instances may be executing command lists containing <ins><!-- d3d12-review-inline:begin:video-motion-estimation:focused-review:22:modified:part1 -->the same motion estimator<!-- d3d12-review-inline:end:video-motion-estimation:focused-review:22:modified:part1 --></ins> at the same time and expect valid results. The application is responsible for synchronizing access across multiple queue instances.
 
@@ -27,7 +27,7 @@ Operations against <ins><!-- d3d12-review-inline:begin:video-motion-estimation:f
 
 <ins><!-- d3d12-review-inline:begin:video-motion:N-query:0:authored:migration-81a7f0aae8ba9426-0 -->For each motion estimation query, pass the size of the query structure as `FeatureSupportDataSize` to [`CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-motion:N-query:0:authored:migration-81a7f0aae8ba9426-0 --></ins>
 
-<!-- d3d12-review-alert:begin:video-motion-estimation:destination-20261218:6:modified:revision -->
+<!-- d3d12-review-alert:begin:video-motion-estimation:destination-20261218:6:authored:revision -->
 
 > [!WARNING]
 > **Mixed source and authored adaptation - human review pending.**
@@ -39,17 +39,17 @@ Operations against <ins><!-- d3d12-review-inline:begin:video-motion-estimation:f
 > | `MOTION_ESTIMATOR_SIZE` | 21 | [`D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_SIZE`](#d3d12-feature-data-video-motion-estimator-size) |
 > | `MOTION_ESTIMATOR_PROTECTED_RESOURCES` | 30 | [`D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES`](#d3d12-feature-data-video-motion-estimator-protected-resources) |
 
-<!-- d3d12-review-alert:end:video-motion-estimation:destination-20261218:6:modified:revision -->
+<!-- d3d12-review-alert:end:video-motion-estimation:destination-20261218:6:authored:revision -->
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:7:modified:revision -->The case names in this table have prefix `D3D12_FEATURE_VIDEO_`.
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:7:authored:revision -->The case names in this table have prefix `D3D12_FEATURE_VIDEO_`.
 `NodeIndex` is a zero-based index, not the creation `NodeMask`.
 Feature area encode support makes the queue/list family available. It is
 not itself support for every motion estimation format or block size.
 `MOTION_ESTIMATOR` establishes the supported tuple: at least one block size
-bit and precision bit must be set, and the size range must contain the inputs. A successful query alone is not support.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:7:modified:revision --></ins>
+bit and precision bit must be set, and the size range must contain the inputs. A successful query alone is not support.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:7:authored:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:8:modified:revision -->The size query reports residency allocations for both the context and opaque
-output heap using the supplied creation parameters.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:8:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:8:authored:revision -->The size query reports residency allocations for both the context and opaque
+output heap using the supplied creation parameters.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:8:authored:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:9:modified:revision -->An out-of-range node index causes `CheckFeatureSupport` to return `E_INVALIDARG`. For `MOTION_ESTIMATOR`, an unavailable encode path or unsupported input format yields a negative support result. Invalid driver capability flags, inconsistent support results or malformed size ranges can cause `DXGI_ERROR_DRIVER_INTERNAL_ERROR`. For `MOTION_ESTIMATOR_SIZE`, the runtime rejects a size report with both motion vector heap pool sizes set to zero.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:9:modified:revision --></ins>
 
@@ -164,11 +164,11 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR
 
 `BlockSizeFlags`
 
-[out] A bitwise OR combination of values from the [D3D12_VIDEO_MOTION_ESTIMATOR_SEARCH_BLOCK_SIZE_FLAGS](#d3d12-video-motion-estimator-search-block-size-flags) enumeration specifying the encoder's supported search block sizes for motion estimation. <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:33:modified:revision -->The driver sets this field to `NONE` if the format is unsupported.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:33:modified:revision --></ins>
+[out] A bitwise OR combination of values from the [D3D12_VIDEO_MOTION_ESTIMATOR_SEARCH_BLOCK_SIZE_FLAGS](#d3d12-video-motion-estimator-search-block-size-flags) enumeration specifying the encoder's supported search block sizes for motion estimation. <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:33:authored:revision -->The driver sets this field to `NONE` if the format is unsupported.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:33:authored:revision --></ins>
 
 `PrecisionFlags`
 
-[out] A bitwise OR combination of values from the [D3D12_VIDEO_MOTION_ESTIMATOR_VECTOR_PRECISION_FLAGS](#d3d12-video-motion-estimator-vector-precision-flags) enumeration specifying the encoder's supported vector precision for motion estimation. <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:34:modified:revision -->The driver sets this field to `NONE` if the format is unsupported.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:34:modified:revision --></ins>
+[out] A bitwise OR combination of values from the [D3D12_VIDEO_MOTION_ESTIMATOR_VECTOR_PRECISION_FLAGS](#d3d12-video-motion-estimator-vector-precision-flags) enumeration specifying the encoder's supported vector precision for motion estimation. <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:34:authored:revision -->The driver sets this field to `NONE` if the format is unsupported.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:34:authored:revision --></ins>
 
 `SizeRange`
 
@@ -280,9 +280,9 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES
 
 <ins><!-- d3d12-review-inline:begin:video-motion:N-object:2:authored:migration-127d10e91c026ec5-0 -->`GetDesc` returns a copy of the creation description. To change the parameters, create a new object.<!-- d3d12-review-inline:end:video-motion:N-object:2:authored:migration-127d10e91c026ec5-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:10:modified:revision -->`pProtectedResourceSession` may be null for unprotected operation.
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:10:authored:revision -->`pProtectedResourceSession` may be null for unprotected operation.
 For [protected input](video.md#protected-video-support), the estimator and vector heap must be created with a
-protected resource session and the output must be protected.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:10:modified:revision --></ins>
+protected resource session and the output must be protected.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:10:authored:revision --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-motion-estimation:requirements-20261218:0:modified:creation-results -->The runtime checks the node, size range, block size, precision and protected session support at creation. The creation methods return an `HRESULT` for validation or creation failures. The runtime also accepts a null result pointer for a description check and returns `S_FALSE` on success without creating an object. The published declarations mark the output pointers as required.<!-- d3d12-review-inline:end:video-motion-estimation:requirements-20261218:0:modified:creation-results --></ins>
 
@@ -552,7 +552,7 @@ The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` i
 
 <ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:0:authored:lifecycle -->[Encode list lifecycle](video.md#encode-list-lifecycle):<!-- d3d12-review-inline:end:video-motion-estimation:architecture:0:authored:lifecycle --></ins> <a id="id3d12videoencodecommandlistclearstate"></a><a id="encode-clear-state"></a>[`ClearState`](video.md#encode-clear-state), <a id="id3d12videoencodecommandlistclose"></a><a id="encode-close"></a>[`Close`](video.md#encode-close), <a id="id3d12videoencodecommandlistreset"></a><a id="recording-storage"></a><a id="encode-reset"></a>[`Reset`](video.md#encode-reset).
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:4:modified:objects -->`Reset` and `ClearState` do not clear motion vector heap contents or recreate a motion estimator.<!-- d3d12-review-inline:end:video-motion-estimation:architecture:4:modified:objects --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:4:authored:objects -->`Reset` and `ClearState` do not clear motion vector heap contents or recreate a motion estimator.<!-- d3d12-review-inline:end:video-motion-estimation:architecture:4:authored:objects --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-motion:N-search:3:authored:migration-54e43a80756075ad-0 -->The estimator and motion vector heap derive from `ID3D12Pageable`. For commands that will execute, the estimator, output and hint heaps, and input, reference and resolved output [resources](video.md#video-resource-contract) must [remain alive](execution.md#lifetime) from recording until [those GPU uses finish](execution.md#completion-lifetime). CPU descriptions and argument structures are [recording inputs](execution.md#command-storage).<!-- d3d12-review-inline:end:video-motion:N-search:3:authored:migration-54e43a80756075ad-0 --></ins>
 
@@ -560,10 +560,10 @@ The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` i
 
 The application must supply the transitions and cross-queue waits required by `EstimateMotion` and `ResolveMotionVectorHeap`. See [Enhanced encode barriers](synchronization.md#encode-enhanced-barrier), [Legacy encode barriers](synchronization.md#encode-resource-barrier), [access](synchronization.md#barrier-access), [synchronization scopes](synchronization.md#barrier-sync) and [barrier model interoperation](synchronization.md#model-interoperation).<!-- d3d12-review-inline:end:video-motion:N-search:4:authored:migration-eaccf3a92d4d05c5-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:4:modified:revision -->Both `EstimateMotion` and `ResolveMotionVectorHeap` are predicated.
-See [Encode predication](counters-queries-and-predication.md#videoencode-setpredication) and [predication operation matrix](counters-queries-and-predication.md#predication-operation-matrix).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:4:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:4:authored:revision -->Both `EstimateMotion` and `ResolveMotionVectorHeap` are predicated.
+See [Encode predication](counters-queries-and-predication.md#videoencode-setpredication) and [predication operation matrix](counters-queries-and-predication.md#predication-operation-matrix).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:4:authored:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:5:modified:revision -->Video encode command lists support timestamp queries, not motion estimation statistics or completion queries. Use [`EndQuery`](counters-queries-and-predication.md#videoencode-endquery) for timestamps. See [`ResolveQueryData`](counters-queries-and-predication.md#videoencode-resolvequerydata).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:5:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:5:authored:revision -->Video encode command lists support timestamp queries, not motion estimation statistics or completion queries. Use [`EndQuery`](counters-queries-and-predication.md#videoencode-endquery) for timestamps. See [`ResolveQueryData`](counters-queries-and-predication.md#videoencode-resolvequerydata).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:5:authored:revision --></ins>
 
 <a id="motion-estimate"></a>
 
@@ -751,10 +751,10 @@ An [ID3D12Resource](resources.md#resource-storage) representing the output resou
 
 <ins><!-- d3d12-review-inline:begin:video-motion-estimation:requirements-20261218:0:modified:resolve-format -->The runtime also accepts `DXGI_FORMAT_R16G16_SNORM` during argument checking. The specified output format is `DXGI_FORMAT_R16G16_SINT`.<!-- d3d12-review-inline:end:video-motion-estimation:requirements-20261218:0:modified:resolve-format --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:43:modified:revision -->The signed 16-bit representation can encode integer
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:43:authored:revision -->The signed 16-bit representation can encode integer
 components −32768 through 32767, corresponding arithmetically to −8192
 through 8191.75 pixels at that scale. This is a representation range, not a
-guaranteed search displacement.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:43:modified:revision --></ins>
+guaranteed search displacement.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:43:authored:revision --></ins>
 
 `MotionVectorCoordinate`
 
@@ -793,12 +793,12 @@ The pixel height of the texture that the motion estimation operation was perform
 
 ## Driver reference
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:46:modified:revision -->`D3D12DDI_DEVICE_FUNCS_VIDEO_0110` contains the private size, creation and destruction slots for [`CreateVideoMotionEstimator`](#motion-create-estimator) and [`CreateVideoMotionVectorHeap`](#motion-create-heap):
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:46:authored:revision -->`D3D12DDI_DEVICE_FUNCS_VIDEO_0110` contains the private size, creation and destruction slots for [`CreateVideoMotionEstimator`](#motion-create-estimator) and [`CreateVideoMotionVectorHeap`](#motion-create-heap):
 `pfnCalcPrivateVideoMotionEstimatorSize`, `pfnCreateVideoMotionEstimator`,
 `pfnDestroyVideoMotionEstimator`, `pfnCalcPrivateVideoMotionVectorHeapSize`,
-`pfnCreateVideoMotionVectorHeap`, and `pfnDestroyVideoMotionVectorHeap`.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:46:modified:revision --></ins>
+`pfnCreateVideoMotionVectorHeap`, and `pfnDestroyVideoMotionVectorHeap`.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:46:authored:revision --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:5:modified:motion-slots -->Motion work uses the video encode queue table. In `D3D12DDI_COMMAND_LIST_FUNCS_VIDEO_ENCODE_0117`, `pfnEstimateMotion` maps [`EstimateMotion`](#motion-estimate) to `PFND3D12DDI_ESTIMATE_MOTION_0053` and `pfnResolveVideoMotionVectorHeap` maps [`ResolveMotionVectorHeap`](#motion-resolve) to `PFND3D12DDI_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_0060`. See [encode list lifecycle DDIs](video.md#encode-list-driver).<!-- d3d12-review-inline:end:video-motion-estimation:architecture:5:modified:motion-slots --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:5:authored:motion-slots -->Motion work uses the video encode queue table. In `D3D12DDI_COMMAND_LIST_FUNCS_VIDEO_ENCODE_0117`, `pfnEstimateMotion` maps [`EstimateMotion`](#motion-estimate) to `PFND3D12DDI_ESTIMATE_MOTION_0053` and `pfnResolveVideoMotionVectorHeap` maps [`ResolveMotionVectorHeap`](#motion-resolve) to `PFND3D12DDI_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_0060`. See [encode list lifecycle DDIs](video.md#encode-list-driver).<!-- d3d12-review-inline:end:video-motion-estimation:architecture:5:authored:motion-slots --></ins>
 
 <a id="motion-driver-types"></a>
 
@@ -871,7 +871,7 @@ typedef struct D3D12DDI_RESOURCE_COORDINATE_0053
 * <ins><!-- d3d12-review-inline:begin:video-motion:N-driver-query-protocol:1:authored:migration-a3e31706eb380994-3 -->`D3D12DDICAPS_TYPE_VIDEO_0072_MOTION_ESTIMATOR_PROTECTED_RESOURCES` (30)<!-- d3d12-review-inline:end:video-motion:N-driver-query-protocol:1:authored:migration-a3e31706eb380994-3 --></ins>
   uses <a id="d3d12ddi_video_motion_estimator_protected_resources_data_0072"></a>[`D3D12DDI_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES_DATA_0072`](video.md#protected-video-driver-support).
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:48:modified:revision -->The negotiated video DDI version selects the payload layout.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:48:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:48:authored:revision -->The negotiated video DDI version selects the payload layout.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:48:authored:revision --></ins>
 
 <a id="video-feature-area-support"></a>
 
@@ -934,7 +934,7 @@ typedef struct D3D12DDI_VIDEO_MOTION_ESTIMATOR_SIZE_DATA_0060
 
 This cap determines the residency size for the motion estimator and the hardware dependent output buffer when called with the same creation parameters.
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:49:modified:revision -->The [API size query](#d3d12-feature-data-video-motion-estimator-size) uses `NodeIndex` and lists the heap sizes first. The DDI uses `NodeMask` and lists the estimator sizes first.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:49:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:49:authored:revision -->The [API size query](#d3d12-feature-data-video-motion-estimator-size) uses `NodeIndex` and lists the heap sizes first. The DDI uses `NodeMask` and lists the estimator sizes first.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:49:authored:revision --></ins>
 
 ##### Members
 

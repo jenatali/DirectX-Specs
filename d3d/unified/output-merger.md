@@ -494,7 +494,7 @@ Output merger tests, blending/logic operations and attachment updates preserve t
 
 `ClearDepthStencilView` must not clear an aspect marked read-only in the descriptor passed to that call. In particular, `D3D12_CLEAR_FLAG_DEPTH` is invalid when that DSV has `D3D12_DSV_FLAG_READ_ONLY_DEPTH`, and `D3D12_CLEAR_FLAG_STENCIL` is invalid when it has `D3D12_DSV_FLAG_READ_ONLY_STENCIL`.
 
-The runtime cannot enforce this restriction. The debug layer must report an error for a violating clear.
+The runtime cannot enforce this restriction. The debug layer reports an error for a violating clear.
 
 Copies/resolves address their own resources/subresources, not the currently bound RTV/DSV set. A read-only output view is not a resource-wide prohibition on a later write through another valid operation/view.
 
@@ -735,7 +735,7 @@ When the runtime translates beginning clears or ending resolves into ordinary co
 
 On a direct command list, [`EndRenderPass`](#endrenderpass) requires an open render pass. End the pass before calling [`Close`](execution.md#close). [`Reset`](execution.md#list-reset) requires a closed command list. All commands recorded in the pass must respect the [pass dependencies](#render-pass-validation).
 
-In the **Permitted** column, ✅ means the application may issue the command during a render pass and — means it must not. A ✅ in **Recording error required** means the runtime must record an error without calling the DDI. [Close](execution.md#close) returns the recorded error. A — in that column specifies no such requirement.
+In the **Permitted** column, ✅ means the application may issue the command during a render pass and — means it must not. A ✅ in **Recording error required** means the runtime records an error without calling the DDI. [Close](execution.md#close) returns the recorded error. A — in that column specifies no such requirement.
 
 | Operation | Methods | Permitted | Recording error required |
 | --- | --- | :---: | :---: |
@@ -1415,7 +1415,7 @@ The driver must not assume that the runtime has truncated any of the following t
 
 The driver must capture the handle array contents and the CPU attachment descriptors supplied through `pRenderTargetDescriptors` and `pDepthStencilDescriptor` during recording.
 
-The runtime must perform any required descriptor adaptation and attachment bookkeeping even when the command list uses runtime bypass.
+The runtime performs any required descriptor adaptation and attachment bookkeeping even when the command list uses runtime bypass.
 
 <a id="driver-depth-bounds-forms"></a>
 
