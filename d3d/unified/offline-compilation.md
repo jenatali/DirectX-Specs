@@ -3541,6 +3541,22 @@ Compile a graphics or compute pipeline state.
 
 The driver must call [PFND3D12DDI_COMPILER_CACHE_SET_OBJECT_VALUE_KEYS_CB](#pfnd3d12ddi_compiler_cache_set_object_value_keys_cb) once before returning success to set the values associated with this pipeline state object definition.
 
+#### Serialized root signatures in state object descriptions
+
+Only the offline compiler receives the [serialized root signature subobjects](#input-ownership) in state object creation and addition arguments. The runtime converts each serialized root signature into `D3D12DDIARG_CREATE_ROOT_SIGNATURE_0100` and uses the corresponding global or local [DDI subobject type](state-objects.md#d3d12ddi_state_subobject_type).
+
+```cpp
+struct D3D12DDI_GLOBAL_SERIALIZED_ROOT_SIGNATURE_0114
+{
+    D3D12DDIARG_CREATE_ROOT_SIGNATURE_0100 RootSignature;
+};
+
+struct D3D12DDI_LOCAL_SERIALIZED_ROOT_SIGNATURE_0114
+{
+    D3D12DDIARG_CREATE_ROOT_SIGNATURE_0100 RootSignature;
+};
+```
+
 <a id="pfnd3d12ddi_compiler_calc_private_state_object_size"></a>
 
 #### PFND3D12DDI_COMPILER_CALC_PRIVATE_STATE_OBJECT_SIZE

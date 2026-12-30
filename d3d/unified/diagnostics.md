@@ -404,6 +404,10 @@ When the debug layer is enabled and the driver supports reporting messages, the 
 
 If the app calls `SetEnableDriverReportedMessages` multiple times prior to `D3D12CreateDevice` returning, the most recent value wins. The setting is then fixed for the lifetime of that device. Toggle changes made after `D3D12CreateDevice` returns have no effect on already-created devices.
 
+Driver-reported messages can be forced on or off for an application without modifying that application, via the per-application registry configuration that the DirectX Control Panel (DXCPL / `d3dconfig`) writes.
+
+This overlay is applied at device creation, after the application's `SetEnableDriverReportedMessages` calls have been latched, so the registry value wins over the application's choice.
+
 #### Parameters
 
 `Enable`
@@ -501,6 +505,8 @@ void DisableFailuresFromStricterValidationInAppLocalRuntime(
 #### Behavior
 
 Sets the configuration's compatibility control for failures caused by stricter validation in an app-local runtime. It does not disable all validation. Changing the setting does not change existing devices.
+
+By default, stricter validation failures are enabled. Disabling them changes which errors cause a call to fail, not which inputs are valid.
 
 Updated D3D12 versions in the Windows OS must maintain permanent backwards compatibility because it is impossible to enumerate which applications depend on missed validation. As we discover validation holes, we patch them in redistributable versions of D3D12. If a customer updates to a new D3D12 redist and encounters new errors, and cannot make the changes to satisfy validation, this escape hatch can be used to restore legacy validation.
 
@@ -1659,11 +1665,19 @@ The function returns `E_OUTOFMEMORY` for allocation failure. Other creation fail
 
 The device's `ID3D12InfoQueue` controls messages associated with that device/producer. A standalone queue holds only messages sent to it. Applications must not assume that storage, counters, filter stacks or callback delivery are process-wide settings. The callback mechanism supports multiple registrations without replacing another component's callback.
 
+<a id="driver-reported-messages"></a>
+
 ### Driver-reported messages
 
 The device info queue receives driver messages when [driver reporting](#id3d12debug7-setenabledriverreportedmessages) is enabled and supported.
 
-Apps filter or suppress driver-sourced messages as a class by the sentinel ID (`D3D12_MESSAGE_ID_DRIVER_REPORTED_MESSAGE`) through the normal `ID3D12InfoQueue::PushStorageFilter` path.
+The driver supplies each message's category and severity. The runtime assigns all driver messages the same ID, `D3D12_MESSAGE_ID_DRIVER_REPORTED_MESSAGE`. To prevent the info queue from storing driver messages, include that ID in the deny list passed to [`ID3D12InfoQueue::PushStorageFilter`](#id3d12infoqueue-pushstoragefilter).
+
+When the runtime enables reporting on a device, the driver reports one initialization message during device creation. Its category is `D3D12_MESSAGE_CATEGORY_INITIALIZATION`, its severity is `D3D12_MESSAGE_SEVERITY_MESSAGE` and its description is `D3D12 Driver Reported Messages Enabled`.
+
+When the runtime can associate a message with recorded work, it prefixes the driver’s description with the command list identity and the kind and ordinal of the work. Otherwise it uses the description without that prefix. Embedded newlines do not split the message into separate info queue entries.
+
+For a command list recorded but never submitted, the runtime retains the recorded context until reset or destruction. Resubmitting a command list without resetting it reuses the recorded context. Resetting the command list starts a new recording. Outstanding submissions retain their previous context through message processing, but the runtime can discard the oldest associations when its storage limit is reached. The messages can still be delivered without that context.
 
 The runtime flushes driver-reported messages on an application thread from within `ExecuteCommandLists`, `Wait`, or queue destruction. The first two flush only for work the runtime has already observed to be complete. An application that submits work and then stops calling into that queue therefore may not observe its messages until another queue on the same device flushes, or until the queue is destroyed.
 
@@ -1737,7 +1751,8 @@ typedef enum D3D12_MESSAGE_CATEGORY {
   D3D12_MESSAGE_CATEGORY_STATE_GETTING,
   D3D12_MESSAGE_CATEGORY_RESOURCE_MANIPULATION,
   D3D12_MESSAGE_CATEGORY_EXECUTION,
-  D3D12_MESSAGE_CATEGORY_SHADER
+  D3D12_MESSAGE_CATEGORY_SHADER,
+  D3D12_MESSAGE_CATEGORY_STATE_OBJECT_DATABASE
 } D3D12_MESSAGE_CATEGORY;
 ```
 
@@ -2922,6 +2937,8 @@ The [info queue break settings](#id3d12infoqueue-setbreakonid) control breaks on
 
 Call [`ID3D12Device::CheckFeatureSupport`](devices-and-capabilities.md#id3d12device-checkfeaturesupport) with `D3D12_FEATURE_DEBUG_BREAK` and `sizeof(D3D12_FEATURE_DATA_DEBUG_BREAK)`. The method returns `E_INVALIDARG` for an incorrect payload size. On success it writes the device capabilities and returns `S_OK`, even if all three fields are `FALSE`.
 
+If the runtime cannot obtain debug break capabilities from the driver during device creation, a successful `CheckFeatureSupport` call reports `FALSE` for all three fields.
+
 ```cpp
 typedef struct D3D12_FEATURE_DATA_DEBUG_BREAK
 {
@@ -2993,6 +3010,8 @@ In this mode the runtime does not retain a copy of marker data.
 `D3D12_USER_DEFINED_ANNOTATION_MODE_DRIVER_RETAIL`
 
 On supporting drivers, the runtime forwards markers, event boundaries and names for supported device children. The device itself does not forward its name.
+
+The runtime forwards names for command allocators, command queues, graphics and video command lists, pipeline states, resources, descriptor heaps, heaps, fences, query heaps, command signatures, state objects and meta commands.
 
 Setting `DRIVER_RETAIL` succeeds even without driver support. In this case, the runtime still copies and tracks marker data, but marker and naming APIs make no annotation DDI calls.
 
@@ -3432,6 +3451,8 @@ Not intended to be called directly.  Use the
 [PIX event runtime](https://devblogs.microsoft.com/pix/winpixeventruntime/) to insert events into a command queue.
 
 [Synchronization-only queues](execution.md#synchronization-only-queues) do not support these annotation methods. Calling one on such a queue is invalid usage and can invalidate the device.
+
+In [driver retail mode](#d3d12_user_defined_annotation_mode), the runtime retains the copy of the marker data for the lifetime of the command queue.
 
 <a id="queue-annotation-payload"></a>
 
@@ -4651,13 +4672,19 @@ typedef struct D3D12_FEATURE_DATA_DUMP_FILE
 
 [out] `TRUE` if the operating system supports collecting process debug data for dump files.
 
+The runtime determines operating system support independently of the driver tier and options.
+
 [`DumpFileDriverTier`](#d3d12_dump_file_driver_tier)
 
 [out] The level of driver support for collecting dump data.
 
+In a 32-bit Windows process, the runtime reports `D3D12_DUMP_FILE_DRIVER_TIER_NOT_SUPPORTED`.
+
 `DumpFileDriverOptionsMask`
 
 [out] Each set bit identifies a supported [driver option](#d3d12_dump_file_driver_options).
+
+The mask is zero in a 32-bit Windows process.
 
 <a id="d3d12_dump_file_driver_tier"></a>
 
@@ -4707,7 +4734,7 @@ typedef enum D3D12_DUMP_FILE_DRIVER_OPTIONS
 
 `D3D12_DUMP_FILE_DRIVER_OPTION_NO_OVERHEAD`
 
-Collect driver data without tracking overhead. This is the default request.
+Collect driver data without tracking overhead. This is the default request. D3DConfig can override the initial request.
 
 `D3D12_DUMP_FILE_DRIVER_OPTION_MEDIUM_OVERHEAD`
 
@@ -4755,7 +4782,7 @@ The method selects the data the driver tracks during execution and collects for 
 
 #### Return values
 
-The method returns `DXGI_ERROR_UNSUPPORTED` in a 32-bit Windows process. The debug layer returns `E_INVALIDARG` for an unsupported collection option or a combination of `D3D12_DUMP_FILE_DRIVER_OPTION_NO_DATA` with another flag. The runtime returns `E_FAIL` if the driver tier is `D3D12_DUMP_FILE_DRIVER_TIER_NOT_SUPPORTED`. Otherwise it returns the driver’s result. The debug layer reports a diagnostic for `DXGI_ERROR_NOT_CURRENTLY_AVAILABLE`.
+The method returns `DXGI_ERROR_UNSUPPORTED` in a 32-bit Windows process. The debug layer returns `E_INVALIDARG` for an unsupported collection option or a combination of `D3D12_DUMP_FILE_DRIVER_OPTION_NO_DATA` with another flag. The runtime returns `E_FAIL` if the driver tier is `D3D12_DUMP_FILE_DRIVER_TIER_NOT_SUPPORTED`. On success the method returns `S_OK`. It returns `E_INVALIDARG` for an invalid argument, `E_OUTOFMEMORY` for insufficient memory and `DXGI_ERROR_NOT_CURRENTLY_AVAILABLE` if the requested configuration is unavailable. It returns `DXGI_ERROR_DEVICE_REMOVED` if the driver reports device removal or the device is already removed. The debug layer reports a diagnostic for `DXGI_ERROR_NOT_CURRENTLY_AVAILABLE`.
 
 <a id="id3d12devicedumpfile-setdumpfilecallbacks"></a>
 
@@ -4948,6 +4975,454 @@ The runtime records the device error category when processing an operating syste
 #### Return values
 
 The method returns the recorded [device error code](#d3d12_device_error_code). The initial value is `D3D12_DEVICE_ERROR_NONE`.
+
+<a id="diagnostics-driver-support"></a>
+
+## Driver support for diagnostics
+
+The runtime selects each diagnostic table independently through [extended feature negotiation](devices-and-capabilities.md#extended-features). The following tables apply when the runtime enables version 1 of the corresponding feature.
+
+| Feature | Minimum core DDI | Table selector | Layout |
+|---|---|---|---|
+| `D3D12DDI_FEATURE_0121_DUMP_FILE` | `0122` | `D3D12DDI_TABLE_TYPE_0121_DUMP_FILE` | [`D3D12DDI_DUMP_FILE_FUNCS_0121`](#dump-driver-functions) |
+| `D3D12DDI_FEATURE_0121_USER_DEFINED_ANNOTATION` | `0122` | `D3D12DDI_TABLE_TYPE_0121_USER_DEFINED_ANNOTATION` | [`D3D12DDI_USER_DEFINED_ANNOTATION_FUNCS_0121`](#annotation-driver-functions) |
+| `D3D12DDI_FEATURE_0126_DRIVER_REPORTED_MESSAGES` | `0126` | `D3D12DDI_TABLE_TYPE_0126_DRIVER_REPORTED_MESSAGES` | [`D3D12DDI_DEVICE_FUNCS_DRIVER_REPORTED_MESSAGES_0126`](#message-driver-functions) |
+
+<a id="d3d12ddi_feature_data_dump_file_0121"></a>
+
+### D3D12DDI_FEATURE_DATA_DUMP_FILE_0121
+
+In a 64-bit Windows process with the dump file feature enabled, the runtime calls [`pfnGetCaps`](devices-and-capabilities.md#pfnd3d12ddi_getcaps) with `D3D12DDI_CAPS_TYPE_DUMP_FILE`. On success it uses the reported tier and options for [`D3D12_FEATURE_DATA_DUMP_FILE`](#d3d12_feature_data_dump_file).
+
+```cpp
+typedef enum D3D12DDI_DUMP_FILE_TIER_0121
+{
+    D3D12DDI_DUMP_FILE_TIER_NOT_SUPPORTED,
+    D3D12DDI_DUMP_FILE_TIER_1,
+    D3D12DDI_DUMP_FILE_TIER_2,
+} D3D12DDI_DUMP_FILE_TIER_0121;
+
+typedef enum D3D12DDI_DUMP_FILE_OPTIONS_0121
+{
+    D3D12DDI_DUMP_FILE_OPTION_NO_OVERHEAD        = 0x1,
+    D3D12DDI_DUMP_FILE_OPTION_MEDIUM_OVERHEAD    = 0x2,
+    D3D12DDI_DUMP_FILE_OPTION_HIGH_OVERHEAD      = 0x4,
+    D3D12DDI_DUMP_FILE_OPTION_NO_DATA            = 0x8,
+    D3D12DDI_DUMP_FILE_OPTION_SHADER_REGISTERS   = 0x10,
+    D3D12DDI_DUMP_FILE_OPTION_RESOURCES          = 0x20,
+    D3D12DDI_DUMP_FILE_OPTION_EVENT_MARKERS      = 0x40,
+} D3D12DDI_DUMP_FILE_OPTIONS_0121;
+DEFINE_ENUM_FLAG_OPERATORS( D3D12DDI_DUMP_FILE_OPTIONS_0121 )
+```
+
+```cpp
+typedef struct D3D12DDI_FEATURE_DATA_DUMP_FILE_0121
+{
+    _Out_ D3D12DDI_DUMP_FILE_TIER_0121 DumpFileTier;
+    _Out_ UINT DumpFileOptionsMask;
+} D3D12DDI_FEATURE_DATA_DUMP_FILE_0121;
+```
+
+#### Members
+
+`DumpFileTier`
+
+[out] The driver reports its [dump file tier](#d3d12_dump_file_driver_tier). The IHV has discretion to enable individual options within each tier, provided they remain within the tier’s specified overhead limits.
+
+`DumpFileOptionsMask`
+
+[out] Set bits corresponding to the supported options in `D3D12DDI_DUMP_FILE_OPTIONS_0121`. The runtime preserves the bit assignments in the [driver options mask](#d3d12_dump_file_driver_options).
+
+<a id="dump-driver-functions"></a>
+
+### Dump file configuration and capture
+
+If the driver reports a supported tier, the runtime calls `pfnSetDumpFileOptions` with the initial device settings and subsequently for [ID3D12DeviceDumpFile::ConfigureDumpFile](#id3d12devicedumpfile-configuredumpfile). The driver ignores the options that it does not recognize or support.
+
+```cpp
+typedef HRESULT ( APIENTRY* PFND3D12DDI_SET_DUMP_FILE_OPTIONS_0121 )(
+    _In_ D3D12DDI_HDEVICE hDrvDevice,
+    _In_ D3D12DDI_DUMP_FILE_OPTIONS_0121 options);
+```
+
+The driver must not enable tracking that incurs performance overhead for `D3D12DDI_DUMP_FILE_OPTION_NO_OVERHEAD`.
+
+`D3D12DDI_DUMP_FILE_OPTION_NO_DATA` is an option that informs the driver to track and collect no data in the user mode and kernel mode drivers. All other options are ignored in this case.
+
+When `D3D12DDI_DUMP_FILE_OPTION_NO_DATA` is in effect, the runtime skips both `pfnGetDebugBlobInfo` and `pfnGetDebugBlob` during capture.
+
+#### Driver debug blobs
+
+The runtime passes the kernel mode blob pointer and byte count to both blob functions so the driver can use kernel mode information to populate the user mode blob. Both these blobs are opaque to Microsoft components such as dxgkrnl, D3D12 runtime and the debugger. Their layouts are specific to the IHV driver.
+
+```cpp
+#define D3D12DDI_MINI_DEBUG_BLOB_MAX_SIZE_0121 (256 * 1024 * 1024)
+
+typedef enum D3D12DDI_DEBUG_BLOB_TYPE_0121
+{
+    D3D12DDI_DEBUG_BLOB_MINI  = 1,
+    D3D12DDI_DEBUG_BLOB_FULL  = 2,
+} D3D12DDI_DEBUG_BLOB_TYPE_0121;
+
+typedef struct D3D12DDI_DEBUG_BLOB_DETAILS_0121
+{
+    D3D12DDI_DEBUG_BLOB_TYPE_0121 DebugBlobType;
+    SIZE_T DebugBlobSize;
+} D3D12DDI_DEBUG_BLOB_DETAILS_0121;
+
+typedef struct D3D12DDI_DEBUG_BLOB_INFO_0121
+{
+    ULONG NumDebugBlobDetails;
+    D3D12DDI_DEBUG_BLOB_DETAILS_0121* pDebugBlobDetails;
+} D3D12DDI_DEBUG_BLOB_INFO_0121;
+
+typedef HRESULT ( APIENTRY* PFND3D12DDI_GET_DEBUG_BLOB_INFO_0121 )(
+    _In_ D3D12DDI_HDEVICE hDrvDevice,
+    _In_reads_bytes_(KMDebugBlobSize) const void *pKMDebugBlob,
+    _In_ SIZE_T KMDebugBlobSize,
+    _Inout_ D3D12DDI_DEBUG_BLOB_INFO_0121* pArgs);
+
+typedef struct D3D12DDI_DEBUG_BLOB_0121
+{
+    D3D12DDI_DEBUG_BLOB_TYPE_0121 DebugBlobType;
+    SIZE_T DebugBlobSize;
+    PVOID pDebugBlob;
+} D3D12DDI_DEBUG_BLOB_0121;
+
+typedef HRESULT ( APIENTRY* PFND3D12DDI_GET_DEBUG_BLOB_0121 )(
+    _In_ D3D12DDI_HDEVICE hDrvDevice,
+    _In_reads_bytes_(KMDebugBlobSize) const void *pKMDebugBlob,
+    _In_ SIZE_T KMDebugBlobSize,
+    _Inout_ D3D12DDI_DEBUG_BLOB_0121* pArgs);
+
+typedef struct D3D12DDI_DUMP_FILE_FUNCS_0121
+{
+    PFND3D12DDI_SET_DUMP_FILE_OPTIONS_0121                              pfnSetDumpFileOptions;
+    PFND3D12DDI_GET_DEBUG_BLOB_INFO_0121                                pfnGetDebugBlobInfo;
+    PFND3D12DDI_GET_DEBUG_BLOB_0121                                     pfnGetDebugBlob;
+} D3D12DDI_DUMP_FILE_FUNCS_0121;
+```
+
+The runtime calls `pfnGetDebugBlobInfo` with two entries in `pDebugBlobDetails`. It sets `NumDebugBlobDetails` to 2. For `D3D12DDI_DEBUG_BLOB_FULL`, the input `DebugBlobSize` is zero (no maximum). For `D3D12DDI_DEBUG_BLOB_MINI`, it is `D3D12DDI_MINI_DEBUG_BLOB_MAX_SIZE_0121` bytes.
+
+In response to this DDI call, the driver updates `DebugBlobSize` to its upper limit size estimate for the associated blob type. If it does not support a blob type, it updates `DebugBlobSize` to 0 for that blob type. The driver treats unrecognized blob types as unsupported.
+
+The runtime prefers the full blob. If its estimate is zero or allocation fails, the runtime tries the mini blob without repeating the size query. It skips zero-size entries and limits mini blob storage to `D3D12DDI_MINI_DEBUG_BLOB_MAX_SIZE_0121` bytes. For `pfnGetDebugBlob`, the runtime supplies the selected type, the buffer in `pDebugBlob` and its byte capacity in `DebugBlobSize`.
+
+The driver updates `DebugBlobSize` with the actual size used by `pDebugBlob`. This way the driver gives estimated sizes in `pfnGetDebugBlobInfo` and the actual size in `pfnGetDebugBlob`. The actual size is always less than or equal to the `DebugBlobSize` filled by D3D12 runtime.
+
+#### Driver results
+
+All three functions can return `S_OK` or `E_INVALIDARG`. The runtime translates `D3DDDIERR_DEVICEREMOVED` to `DXGI_ERROR_DEVICE_REMOVED` and `D3DDDIERR_APPLICATIONERROR` to `DXGI_ERROR_INVALID_CALL` during driver error processing. An unexpected result causes device removal.
+
+`pfnSetDumpFileOptions` can also return `E_OUTOFMEMORY` or `D3DDDIERR_NOTAVAILABLE`. The runtime translates the latter to `DXGI_ERROR_NOT_CURRENTLY_AVAILABLE`.
+
+During dump capture the runtime continues with the size estimates or the filled buffer on `DXGI_ERROR_DEVICE_REMOVED` as well as on success. Other failures stop collection of the user mode blob.
+
+<a id="annotation-driver-functions"></a>
+
+### User-defined annotation functions
+
+The runtime reports [annotation support](#d3d12_feature_data_user_defined_annotation) when it enables the feature. It invokes the following functions only for children created in [driver retail mode](#d3d12_user_defined_annotation_mode) and only when the table is available.
+
+```cpp
+typedef VOID ( APIENTRY* PFND3D12DDI_COMMAND_QUEUE_BEGIN_EVENT_0121 )(
+    D3D12DDI_HCOMMANDQUEUE,
+    UINT Metadata,
+    _In_reads_(Size) CONST VOID* pData,
+    UINT Size,
+    UINT64 AnnotationID);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_COMMAND_QUEUE_SET_MARKER_0121 )(
+    D3D12DDI_HCOMMANDQUEUE,
+    UINT Metadata,
+    _In_reads_(Size) CONST VOID* pData,
+    UINT Size,
+    UINT64 AnnotationID);
+
+typedef VOID (APIENTRY* PFND3D12DDI_COMMAND_QUEUE_END_EVENT_0121 )(
+    D3D12DDI_HCOMMANDQUEUE,
+    UINT64 AnnotationID);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_COMMAND_LIST_BEGIN_EVENT_0121 )(
+    D3D12DDI_HCOMMANDLIST,
+    UINT Metadata,
+    _In_reads_(Size) CONST VOID* pData,
+    UINT Size,
+    UINT64 AnnotationID);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_COMMAND_LIST_SET_MARKER_0121 )(
+    D3D12DDI_HCOMMANDLIST,
+    UINT Metadata,
+    _In_reads_(Size) CONST VOID* pData,
+    UINT Size,
+    UINT64 AnnotationID);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_COMMAND_LIST_END_EVENT_0121 )(
+    D3D12DDI_HCOMMANDLIST,
+    UINT64 AnnotationID);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_SET_NAME_0121 )(
+    D3D12DDI_HANDLE_AND_TYPE,
+    _In_ LPCWSTR pName);
+
+typedef struct D3D12DDI_USER_DEFINED_ANNOTATION_FUNCS_0121
+{
+    PFND3D12DDI_COMMAND_QUEUE_BEGIN_EVENT_0121  pfnCommandQueueBeginEvent;
+    PFND3D12DDI_COMMAND_QUEUE_END_EVENT_0121    pfnCommandQueueEndEvent;
+    PFND3D12DDI_COMMAND_QUEUE_SET_MARKER_0121   pfnCommandQueueSetMarker;
+
+    PFND3D12DDI_COMMAND_LIST_BEGIN_EVENT_0121   pfnCommandListBeginEvent;
+    PFND3D12DDI_COMMAND_LIST_END_EVENT_0121     pfnCommandListEndEvent;
+    PFND3D12DDI_COMMAND_LIST_SET_MARKER_0121    pfnCommandListSetMarker;
+
+    PFND3D12DDI_SET_NAME_0121                   pfnSetName;
+} D3D12DDI_USER_DEFINED_ANNOTATION_FUNCS_0121;
+```
+
+| Function | API operation |
+|---|---|
+| `pfnCommandQueueBeginEvent` | [ID3D12CommandQueue::BeginEvent](#id3d12commandqueue-beginevent) |
+| `pfnCommandQueueEndEvent` | [ID3D12CommandQueue::EndEvent](#id3d12commandqueue-endevent) |
+| `pfnCommandQueueSetMarker` | [ID3D12CommandQueue::SetMarker](#id3d12commandqueue-setmarker) |
+| `pfnCommandListBeginEvent` | [ID3D12GraphicsCommandList::BeginEvent](#id3d12graphicscommandlist-beginevent), [ID3D12VideoDecodeCommandList::BeginEvent](#id3d12videodecodecommandlist-beginevent), [ID3D12VideoProcessCommandList::BeginEvent](#id3d12videoprocesscommandlist-beginevent), [ID3D12VideoEncodeCommandList::BeginEvent](#id3d12videoencodecommandlist-beginevent) |
+| `pfnCommandListEndEvent` | [ID3D12GraphicsCommandList::EndEvent](#id3d12graphicscommandlist-endevent), [ID3D12VideoDecodeCommandList::EndEvent](#id3d12videodecodecommandlist-endevent), [ID3D12VideoProcessCommandList::EndEvent](#id3d12videoprocesscommandlist-endevent), [ID3D12VideoEncodeCommandList::EndEvent](#id3d12videoencodecommandlist-endevent) |
+| `pfnCommandListSetMarker` | [ID3D12GraphicsCommandList::SetMarker](#id3d12graphicscommandlist-setmarker), [ID3D12VideoDecodeCommandList::SetMarker](#id3d12videodecodecommandlist-setmarker), [ID3D12VideoProcessCommandList::SetMarker](#id3d12videoprocesscommandlist-setmarker), [ID3D12VideoEncodeCommandList::SetMarker](#id3d12videoencodecommandlist-setmarker) |
+| `pfnSetName` | [ID3D12Object::SetName](#id3d12object-setname) |
+
+The runtime also maintains a mapping between each marker’s data and a unique identifier known as an AnnotationID. This AnnotationID is passed along with the marker data to the driver, which may utilize them as needed.
+
+Each event boundary has its own `AnnotationID`. The runtime passes the copied payload for `BeginEvent` and `SetMarker`.
+
+Drivers are expected to embed runtime marker AnnotationIDs in GPU crash reports to enable the runtime to associate those IDs with corresponding marker data. This correlation allows the runtime to include relevant marker information in the crash dump. Access to runtime marker data is provided to drivers to support decoding by IHV tools. Drivers may disregard this data if such decoding is not required.
+
+For a command allocator name, the runtime passes the command pool handle.
+
+It's important to note that the driver is responsible for managing the lifetime of data that's passed through `PFND3D12DDI_SET_NAME_0121`.
+
+Unlike marker AnnotationIDs, device object names are optional and may be included only if the driver manages the associated device object name data.
+
+<a id="message-driver-functions"></a>
+
+### Driver message functions
+
+The runtime enables driver reporting only when the debug layer is active and [driver reporting is requested](#id3d12debug7-setenabledriverreportedmessages) on a supporting device. If the runtime does not enable the extended feature on a device, the driver must not generate driver-reported messages on that device.
+
+```cpp
+typedef VOID ( APIENTRY* PFND3D12DDI_FLUSH_DRIVER_REPORTED_MESSAGES_0126 )(
+    D3D12DDI_HDEVICE hDevice );
+
+typedef VOID ( APIENTRY* PFND3D12DDI_SET_COMMAND_LIST_STATE_INDEX_0126 )(
+    D3D12DDI_HCOMMANDLIST hCommandList,
+    UINT32 CommandListStateIndex );
+
+typedef struct D3D12DDI_DEVICE_FUNCS_DRIVER_REPORTED_MESSAGES_0126
+{
+    PFND3D12DDI_FLUSH_DRIVER_REPORTED_MESSAGES_0126         pfnFlushDriverReportedMessages;
+    PFND3D12DDI_SET_COMMAND_LIST_STATE_INDEX_0126           pfnSetCommandListStateIndex;
+} D3D12DDI_DEVICE_FUNCS_DRIVER_REPORTED_MESSAGES_0126;
+```
+
+The driver reports messages through `pfnReportMessageCb` and can look up object names through `pfnQueryObjectIdentityCb`. Both are runtime callbacks in `D3D12DDI_CORELAYER_DEVICECALLBACKS_0126`.
+
+#### Initialization
+
+A driver that implements driver-reported messages **must** report exactly one message when the runtime enables the feature on a device during device creation — immediately after the feature has been enabled, and before `pfnEnableExtendedFeature` returns:
+
+| Field | Required value |
+|-|-|
+| `Severity` | `D3D12DDI_MESSAGE_SEVERITY_0126_MESSAGE` |
+| `Category` | `D3D12DDI_MESSAGE_CATEGORY_0126_INITIALIZATION` |
+| `CommandListStateIndex` | `0xFFFFFFFF` — no command list is in scope during device creation |
+| `VendorMessageId` | Vendor-defined |
+| `pDescription` | The exact ASCII string below |
+
+```
+D3D12 Driver Reported Messages Enabled
+```
+
+#### Command list state indices
+
+While driver reporting is active, the runtime disables [runtime bypass](execution.md#work-command-handles) so it can assign command list state indices before calling the driver.
+
+Before an instrumented operation the runtime calls `pfnSetCommandListStateIndex` with an opaque index for the command list. The runtime uses the index to associate a [driver-reported message](#driver-reported-messages) with the recorded work.
+
+The driver must cache the most recent `CommandListStateIndex` received for a given command list and include it in the `CommandListStateIndex` field of any `D3D12DDI_DRIVER_REPORTED_MESSAGE_0126` that the driver attributes to that command list operation.
+
+If the driver cannot attribute a message to a specific command list operation, it must set `CommandListStateIndex` to `0xFFFFFFFF` in the message. The runtime treats `0xFFFFFFFF` as "no correlation available" and will not attempt to resolve it to a command list state snapshot.
+
+The driver must report messages referencing an index before or during the `pfnFlushDriverReportedMessages` call for the corresponding submission.
+
+#### Flushing messages
+
+The runtime calls `pfnFlushDriverReportedMessages` at the [device-wide flush points](#driver-reported-messages).
+
+The driver must treat every flush as "report everything you currently hold" and must tolerate a flush with nothing to report. It reports by calling `pfnReportMessageCb` one or more times from within the flush, before returning from it; re-entering the runtime this way is expected and supported.
+
+On device removal, the driver delivers, on the calling thread via `pfnReportMessageCb`, any messages already captured for GPU work submitted prior to the removal event. The driver must return promptly.
+
+<a id="pfnd3d12ddi_reportmessage_cb_0126"></a>
+
+### PFND3D12DDI_REPORTMESSAGE_CB_0126
+
+`PFND3D12DDI_REPORTMESSAGE_CB_0126` is the runtime-supplied callback the driver invokes to surface a message. The driver fills a `D3D12DDI_DRIVER_REPORTED_MESSAGE_0126` and passes it by pointer.
+
+```cpp
+typedef enum D3D12DDI_MESSAGE_CATEGORY_0126
+{
+    D3D12DDI_MESSAGE_CATEGORY_0126_APPLICATION_DEFINED     = 0,
+    D3D12DDI_MESSAGE_CATEGORY_0126_MISCELLANEOUS           = 1,
+    D3D12DDI_MESSAGE_CATEGORY_0126_INITIALIZATION          = 2,
+    D3D12DDI_MESSAGE_CATEGORY_0126_CLEANUP                 = 3,
+    D3D12DDI_MESSAGE_CATEGORY_0126_COMPILATION             = 4,
+    D3D12DDI_MESSAGE_CATEGORY_0126_STATE_CREATION          = 5,
+    D3D12DDI_MESSAGE_CATEGORY_0126_STATE_SETTING           = 6,
+    D3D12DDI_MESSAGE_CATEGORY_0126_STATE_GETTING           = 7,
+    D3D12DDI_MESSAGE_CATEGORY_0126_RESOURCE_MANIPULATION   = 8,
+    D3D12DDI_MESSAGE_CATEGORY_0126_EXECUTION               = 9,
+    D3D12DDI_MESSAGE_CATEGORY_0126_SHADER                  = 10,
+    D3D12DDI_MESSAGE_CATEGORY_0126_STATE_OBJECT_DATABASE   = 11,
+} D3D12DDI_MESSAGE_CATEGORY_0126;
+
+typedef enum D3D12DDI_MESSAGE_SEVERITY_0126
+{
+    D3D12DDI_MESSAGE_SEVERITY_0126_CORRUPTION = 0,
+    D3D12DDI_MESSAGE_SEVERITY_0126_ERROR      = 1,
+    D3D12DDI_MESSAGE_SEVERITY_0126_WARNING    = 2,
+    D3D12DDI_MESSAGE_SEVERITY_0126_INFO       = 3,
+    D3D12DDI_MESSAGE_SEVERITY_0126_MESSAGE    = 4,
+} D3D12DDI_MESSAGE_SEVERITY_0126;
+
+typedef struct D3D12DDI_DRIVER_REPORTED_MESSAGE_0126
+{
+    UINT64                          VendorMessageId;
+    D3D12DDI_MESSAGE_SEVERITY_0126  Severity;
+    D3D12DDI_MESSAGE_CATEGORY_0126  Category;
+    LPCSTR                          pDescription;
+    UINT32                          CommandListStateIndex;
+} D3D12DDI_DRIVER_REPORTED_MESSAGE_0126;
+
+typedef HRESULT ( APIENTRY CALLBACK* PFND3D12DDI_REPORTMESSAGE_CB_0126 )(
+    D3D12DDI_HRTDEVICE                                hDevice,
+    _In_ CONST D3D12DDI_DRIVER_REPORTED_MESSAGE_0126* pMessage );
+```
+
+#### Parameters
+
+`hDevice`
+
+[in] The runtime device handle for the device on which reporting was enabled.
+
+`pMessage`
+
+[in] The runtime copies the contents of `pMessage` (including the `pDescription` string) before `pfnReportMessageCb` returns; the driver retains ownership of all storage referenced by `pMessage`.
+
+#### Message fields
+
+`VendorMessageId`
+
+`pMessage->VendorMessageId` is an opaque 8-byte identifier the IHV is free to populate however it likes. The runtime treats it as an opaque token: it neither defines nor interprets the value, and only requires that the same logical message use a stable `VendorMessageId` across reports. The pair `(VendorId, VendorMessageId)` is what uniquely identifies a message class across vendors; `VendorMessageId` is only guaranteed unique within a given `VendorId`.
+
+`Severity`
+
+The severity must be in the range `D3D12DDI_MESSAGE_SEVERITY_0126_CORRUPTION` through `D3D12DDI_MESSAGE_SEVERITY_0126_MESSAGE`, inclusive.
+
+`Category`
+
+The category must be in the range `D3D12DDI_MESSAGE_CATEGORY_0126_APPLICATION_DEFINED` through `D3D12DDI_MESSAGE_CATEGORY_0126_STATE_OBJECT_DATABASE`, inclusive.
+
+`pDescription`
+
+`pDescription` must be a non-NULL, NUL-terminated string. Drivers should not duplicate the command list identity, work kind or ordinal in their own description text.
+
+There is no expectation that driver-reported messages be localized. The existing debug layer messages are not localized, and driver-reported messages follow the same precedent. Drivers may emit messages in a single language (English is expected).
+
+`CommandListStateIndex`
+
+`pMessage->CommandListStateIndex` is the command list state index for the command list operation that induced the message.
+
+#### Return values
+
+The callback returns `E_INVALIDARG` for a null message or description, an out-of-range severity or category, or a device on which reporting was not enabled. It drops such messages without a queue entry or an application callback. The runtime relies on the driver to terminate the description.
+
+`VendorMessageId` and `CommandListStateIndex` are not validated: any `VendorMessageId` is legal, and an unknown or unresolvable `CommandListStateIndex` (including `0xFFFFFFFF`) is already handled by surfacing the message without correlation.
+
+The callback propagates a failure to obtain the info queue interface. Otherwise it returns the result of forwarding the message to the queue. Allocation failure can return `E_OUTOFMEMORY`. An unexpected exception returns `E_FAIL`.
+
+#### Threading and synchronization
+
+`pfnReportMessageCb` is **thread-safe and reentrant**.
+
+**No DDI context is required.** The callback may be invoked from any thread at any time, including from a driver-owned background thread with no D3D12 API or DDI call in progress.
+
+**Concurrent calls on the same `hDevice` are permitted.** The runtime serializes reports internally on the InfoQueue lock. Concurrent callers block; they do not corrupt state and no external synchronization is required of the driver.
+
+`pfnReportMessageCb` is valid only between device creation and device destruction.
+
+Do not call while holding a driver lock that a DDI entry point also takes. The callback holds the info queue lock while adding a message. This can invoke an application message callback inline under that lock.
+
+**Keep the callback short.** Because reports serialize as described above, high-frequency reporting from many threads is correct but will contend.
+
+<a id="pfnd3d12ddi_queryobjectidentity_cb_0126"></a>
+
+### PFND3D12DDI_QUERYOBJECTIDENTITY_CB_0126
+
+Drivers may enrich `pMessage` with the API-side object identifier (the canonical `0x<COM-pointer>:'<name>'` string the existing debug layer uses) by calling `pfnQueryObjectIdentityCb` for each runtime handle they want to reference before composing the string.
+
+```cpp
+typedef HRESULT ( APIENTRY CALLBACK* PFND3D12DDI_QUERYOBJECTIDENTITY_CB_0126 )(
+    D3D12DDI_HRTDEVICE                    hRTDevice,
+    D3D12DDI_HANDLE_AND_TYPE               hRTObject,
+    _Inout_ SIZE_T*                       pIdentityStringSize,
+    _Out_writes_opt_(*pIdentityStringSize) CHAR* pIdentityString );
+```
+
+#### Parameters
+
+`hRTDevice`
+
+[in] The runtime device handle for the object’s device.
+
+`hRTObject`
+
+[in] The callback takes a runtime-side handle (e.g. `D3D12DDI_HRTCOMMANDLIST`) paired with its `D3D12DDI_HANDLETYPE`, bundled into a single `D3D12DDI_HANDLE_AND_TYPE`.
+
+The runtime recognizes pipeline states, state objects, command lists, command queues, fences, meta commands and resources.
+
+`pIdentityStringSize`
+
+[in, out] On a fill call, the input is the buffer capacity. The runtime writes the required size in bytes, including the null terminator.
+
+`pIdentityString`
+
+[out, optional] The driver owns the buffer. Pass `nullptr` to query the size. Otherwise the runtime writes the null-terminated identity string if the buffer is large enough.
+
+The identity reflects the object’s [name](#id3d12object-setname) at the time of the query, which may differ from its name when the GPU work was recorded.
+
+#### Return values
+
+The callback returns `S_OK` on a successful size query or fill.
+
+If the buffer supplied in the fill call is too small, the runtime returns `DXGI_ERROR_MORE_DATA` and updates `*pIdentityStringSize` with the required size so the driver can retry.
+
+On invalid inputs — `pIdentityStringSize` is NULL, `hRTObject.Handle` is NULL, `hRTObject.Type` is not a recognized `D3D12DDI_HANDLETYPE`, or the handle does not correspond to an object of the specified type — the runtime returns `E_INVALIDARG` and writes no output.
+
+If the debug layer has not installed the identity handler, the callback returns `E_FAIL`. Allocation failure returns `E_OUTOFMEMORY`. An unexpected exception returns `E_FAIL`.
+
+<a id="d3d12ddi_feature_data_debug_break_0122"></a>
+
+### D3D12DDI_FEATURE_DATA_DEBUG_BREAK_0122
+
+Starting with core DDI `0122`, the runtime calls [`pfnGetCaps`](devices-and-capabilities.md#pfnd3d12ddi_getcaps) with `D3D12DDICAPS_TYPE_DEBUG_BREAK`. The driver reports the three outputs defined by [`D3D12_FEATURE_DATA_DEBUG_BREAK`](#d3d12_feature_data_debug_break).
+
+```cpp
+typedef struct D3D12DDI_FEATURE_DATA_DEBUG_BREAK_0122
+{
+    BOOL HaltSupported;
+    BOOL LiveDebuggingSupported;
+    BOOL CpuSupported;
+} D3D12DDI_FEATURE_DATA_DEBUG_BREAK_0122;
+```
 
 <a id="driver-marker-allocation-comment"></a>
 

@@ -4199,6 +4199,8 @@ replaced by the root signature passed in at the API.
 
 If no explicit root signature is passed to pipeline state creation, at least one selected shader must supply an embedded root signature. Embedded root signatures that are supplied must match; selected stages without an embedded signature are checked for compatibility with the discovered signature.
 
+An unbounded shader range must map to a descriptor table. [Stricter app-local validation](diagnostics.md#api-id3d12runtimevalidationcontrol-disablefailuresfromstrictervalidationinapplocalruntime) rejects an unbounded sampler range mapped to a static sampler, an unbounded SRV, UAV or CBV range mapped to a root descriptor, or an unbounded CBV range mapped to root constants. Disabling these failures skips these specific checks.
+
 Setting a pipeline state on a command list or bundle does not change the
 root signature. That is accomplished by the [root signature setters](#binding-apis). By the time
 Draw*()/Dispatch*() is invoked, the application must ensure that the

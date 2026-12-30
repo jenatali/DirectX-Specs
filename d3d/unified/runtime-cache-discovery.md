@@ -302,7 +302,7 @@ Individual statistic counters are atomically updated, but each group of statisti
 
 The offline producer stores [vendor-keyed compiled values](offline-compilation.md#output-storage). Ordinary object creation consumes those values through the runtime shader cache callbacks.
 
-For ordinary PSO or SO creation, the driver receives the full object description, and derives the same keys for looking up all values via shader cache callbacks. <ins><!-- d3d12-review-inline:begin:state-objects:D148-id3d12device5-createstateobject:0:authored:migration-e074d6923298f1fb-0 -->The runtime uses `D3D12_STATE_SUBOBJECT_TYPE_PSDB` for [session selection](#psdb-selection) and does not pass the subobject to the driver.<!-- d3d12-review-inline:end:state-objects:D148-id3d12device5-createstateobject:0:authored:migration-e074d6923298f1fb-0 --></ins>
+For ordinary PSO or SO creation, the driver receives the full object description, and derives the same keys for looking up all values via shader cache callbacks. The runtime uses `D3D12_STATE_SUBOBJECT_TYPE_PSDB` for [session selection](#psdb-selection) and does not pass the subobject to the driver.
 
 This path contributes to [CreateGraphicsPipelineState](pipeline-state.md#id3d12device-creategraphicspipelinestate), [CreateComputePipelineState](pipeline-state.md#id3d12device-createcomputepipelinestate), [CreatePipelineState](pipeline-state.md#id3d12device2-createpipelinestate), [CreateStateObject](state-objects.md#createstateobject) and [AddToStateObject](state-objects.md#addtostateobject). The driver-derived compiled value key is not the application's SODB object key or compiler value group key. One object can require several values, and a value can be shared by several objects.
 
@@ -310,9 +310,11 @@ The driver can reuse compiled code from a [cached PSO blob](shader-delivery-and-
 
 The driver calls the runtime through the `D3D12DDI_TABLE_TYPE_0021_SHADERCACHE_CALLBACKS` table for `D3D12DDI_FEATURE_0021_SHADERCACHING`.
 
-On Windows, the runtime reports [explicit PSDB support](shader-delivery-and-caching.md#explicit-psdbs)
-for shader caching feature version `D3D12DDI_FEATURE_VERSION_SHADERCACHE_0114_0`
-or later.
+<a id="shader-cache-negotiation"></a>
+
+### Shader cache negotiation
+
+On Windows, the runtime negotiates shader caching only if it can load [D3DSCache](shader-delivery-and-caching.md#cache-sessions). To select `D3D12DDI_FEATURE_VERSION_SHADERCACHE_0114_0` or later for [shader cache ABI and explicit PSDB support](shader-delivery-and-caching.md#cache-support), the runtime also requires D3DSCache version 3 group lookup (`ShaderCache_FindGroupValues`). Without group lookup, the runtime can still select `D3D12DDI_FEATURE_VERSION_SHADERCACHE_0021_0` if the driver offers it.
 
 The current interface uses `D3D12DDI_FEATURE_VERSION_SHADERCACHE_0118_0` (3), `D3D12DDI_SHADERCACHE_CALLBACKS_0118` and `D3D12DDI_SHADERCACHE_FUNCS_0118`.
 
@@ -390,7 +392,7 @@ typedef struct D3D12DDI_SHADERCACHE_FUNCS_0118
 
 | Current role | Direction | Contract |
 | --- | --- | --- |
-| `D3D12DDI_DEVICE_FUNCS_CORE_0119::pfnImplicitShaderCacheControl` | runtime-to-driver | [Responsibility](shader-delivery-and-caching.md#driver-implicit-cache-control) |
+| `D3D12DDI_DEVICE_FUNCS_CORE_0121::pfnImplicitShaderCacheControl` | runtime-to-driver | [Responsibility](shader-delivery-and-caching.md#driver-implicit-cache-control) |
 | `D3D12DDI_SHADERCACHE_CALLBACKS_0118::pfnShaderCacheGetValueCb` | driver-to-runtime | [Responsibility](runtime-cache-discovery.md#runtime-cache-get) |
 | `D3D12DDI_SHADERCACHE_CALLBACKS_0118::pfnShaderCacheStoreValueCb` | driver-to-runtime | [Responsibility](runtime-cache-discovery.md#runtime-cache-store) |
 | `D3D12DDI_SHADERCACHE_CALLBACKS_0118::pfnShaderCacheUnusedValueCb` | driver-to-runtime | [Responsibility](runtime-cache-discovery.md#runtime-cache-unused-value) |
@@ -416,7 +418,7 @@ On success, the driver fills the family, ABI, compiler and profile fields. See [
 
 `hDrvDevice`
 
-[in] <ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:40:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:40:authored:revision --></ins>
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -618,7 +620,7 @@ typedef HRESULT(APIENTRY CALLBACK *PFND3D12DDI_SHADERCACHEUNUSEDVALUE_CB)(
 
 `pfnShaderCacheUnusedValueCb` reports an unused compiled value hit for a runtime object. The driver must supply valid runtime handles and input storage for the synchronous call.
 
-<ins><!-- d3d12-review-inline:begin:asd-exchange:unused:0:authored:example -->For example, the driver can find compiled code in the cache but decide not to use it after inspecting the accompanying compiler metadata. It can report that hit as unused without evicting the code.<!-- d3d12-review-inline:end:asd-exchange:unused:0:authored:example --></ins>
+For example, the driver can find compiled code in the cache but decide not to use it after inspecting the accompanying compiler metadata. It can report that hit as unused without evicting the code.
 
 #### Parameters
 

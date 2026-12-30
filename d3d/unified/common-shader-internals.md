@@ -2449,6 +2449,8 @@ For standard color filtering (not the comparison transform), here are some gener
 
 Sampler feedback writes record the texture footprint that a sampling operation would use, rather than returning filtered color. Feedback resources [pair with the sampled texture](binding.md#create-sampler-feedback-uav).
 
+Shader writes to the feedback map use [`D3D12_BARRIER_ACCESS_UNORDERED_ACCESS`](synchronization.md#d3d12_barrier_access_unordered_access) with enhanced barriers or [`D3D12_RESOURCE_STATE_UNORDERED_ACCESS`](synchronization.md#d3d12_resource_state_unordered_access) with legacy barriers.
+
 <a id="feedback-method-contract"></a>
 
 ### Feedback method kinds and stage availability

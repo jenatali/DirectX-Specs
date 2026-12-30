@@ -374,6 +374,7 @@ typedef enum D3D12_PIPELINE_STATE_SUBOBJECT_TYPE
     D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL2 = 26,
     D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_RASTERIZER1 = 27,
     D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_RASTERIZER2 = 28,
+    D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_SERIALIZED_ROOT_SIGNATURE = 29,
     D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_PSDB = 30,
     D3D12_PIPELINE_STATE_SUBOBJECT_TYPE_MAX_VALID = 31,
 } D3D12_PIPELINE_STATE_SUBOBJECT_TYPE;
@@ -409,6 +410,7 @@ typedef enum D3D12_PIPELINE_STATE_SUBOBJECT_TYPE
 | `DEPTH_STENCIL2` | [`D3D12_DEPTH_STENCIL_DESC2`](#d3d12_depth_stencil_desc2) |
 | `RASTERIZER1` | [`D3D12_RASTERIZER_DESC1`](#d3d12_rasterizer_desc1) |
 | `RASTERIZER2` | [`D3D12_RASTERIZER_DESC2`](#d3d12_rasterizer_desc2) |
+| `SERIALIZED_ROOT_SIGNATURE` | [`D3D12_SERIALIZED_ROOT_SIGNATURE_DESC`](state-object-databases-and-identity.md#d3d12_serialized_root_signature_desc) for [database storage](state-object-databases-and-identity.md#storage-only-forms) and [offline compilation](offline-compilation.md#input-ownership) |
 | `PSDB` | [D3D12_SHADER_CACHE_SESSION_SUBOBJECT_DESC](shader-delivery-and-caching.md#psdb-subobject) |
 
 A versioned payload retains its own declared size. Fields introduced by a newer payload version use their defined defaults when the older version is selected.
@@ -1082,7 +1084,15 @@ When an amplification shader is present, its output payload and the mesh shader 
 
 `NumRenderTargets` must not exceed eight. It selects the active entries in `RTVFormats` in the graphics description or `RTFormats` in `D3D12_RT_FORMAT_ARRAY`. `DSVFormat`, the active render target formats and `SampleDesc` describe the expected attachments, not bindings of resource views. See [format and sample support](formats.md#support).
 
+Every entry at an index greater than or equal to `NumRenderTargets` must be `DXGI_FORMAT_UNKNOWN`. The runtime rejects any other value even when rasterization is disabled.
+
+When a stream is rasterized and `NumRenderTargets` is nonzero, at least one active entry must specify a format other than `DXGI_FORMAT_UNKNOWN`. An all-unknown active range fails generic graphics program creation. For a graphics PSO, this check causes creation to fail only when [stricter app-local validation](diagnostics.md#api-id3d12runtimevalidationcontrol-disablefailuresfromstrictervalidationinapplocalruntime) is enabled.
+
+When stream output selects `D3D12_SO_NO_RASTERIZED_STREAM`, `NumRenderTargets` must be zero and `DSVFormat` must be `DXGI_FORMAT_UNKNOWN`. Stricter app-local validation rejects violations of these requirements. Omitting the pixel shader alone still allows rasterization.
+
 The blend state and pixel shader output types must be compatible with the render target formats. Each render target and depth/stencil format must support the selected sample count and quality. The runtime checks shader linkage, sample configuration and attachment compatibility during PSO creation.
+
+When a stream is rasterized, depth and stencil are disabled and the pixel shader writes no depth, specifying an otherwise valid but unused depth/stencil format causes a warning rather than a creation failure.
 
 The center MSAA pattern precludes sample-frequency execution and antialiased lines.
 
@@ -1346,7 +1356,7 @@ The driver must unwind failed partial initialization. The runtime does not call 
 
 ### Core device slots
 
-| `D3D12DDI_DEVICE_FUNCS_CORE_0119` slot | Signature |
+| `D3D12DDI_DEVICE_FUNCS_CORE_0121` slot | Signature |
 |---|---|
 | `pfnCalcPrivateBlendStateSize` | [`PFND3D12DDI_CALCPRIVATEBLENDSTATESIZE_0010`](#ddi-pfnd3d12ddi-calcprivateblendstatesize-0010) |
 | `pfnCalcPrivateDepthStencilStateSize` | [`PFND3D12DDI_CALCPRIVATEDEPTHSTENCILSTATESIZE_0095`](#ddi-pfnd3d12ddi-calcprivatedepthstencilstatesize-0095) |
@@ -2026,6 +2036,10 @@ typedef enum D3D12DDI_PIPELINE_STATE_FLAGS
     D3D12DDI_PIPELINE_STATE_FLAG_NONE = 0x0,
     D3D12DDI_PIPELINE_STATE_FLAG_DYNAMIC_DEPTH_BIAS = 0x4,
     D3D12DDI_PIPELINE_STATE_FLAG_DYNAMIC_INDEX_BUFFER_STRIP_CUT = 0x8,
+    D3D12DDI_PIPELINE_STATE_FLAG_DISABLE_CACHED_BLOB = 0x10,
+    D3D12DDI_PIPELINE_STATE_FLAG_DEBUG_BREAK_ALWAYS_BREAK = 0x20,
+    D3D12DDI_PIPELINE_STATE_FLAG_DEBUG_BREAK_FORCE_NOP = 0x40,
+    D3D12DDI_PIPELINE_STATE_FLAG_RAYQUERY_ALLOW_OPACITY_MICROMAPS_ON_PRE_SM69_SHADERS_0127 = 0x80,
 } D3D12DDI_PIPELINE_STATE_FLAGS;
 ```
 

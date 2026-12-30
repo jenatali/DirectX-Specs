@@ -2238,9 +2238,9 @@ The CSC output is clamped to `[0, 1]` before being passed to the 1D LUT as input
 >
 > | Current table | Member | DDI typedef |
 > |---|---|---|
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnCalcPrivateVideoProcessorSize` | [`PFND3D12DDI_CALCPRIVATEVIDEOPROCESSORSIZE_0106`](#driver-processor-sizing) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnCreateVideoProcessor` | [`PFND3D12DDI_CREATEVIDEOPROCESSOR_0106`](#driver-processor-creation) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnDestroyVideoProcessor` | [`PFND3D12DDI_DESTROYVIDEOPROCESSOR_0021`](#pfnd3d12ddi-destroyvideoprocessor-0021) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnCalcPrivateVideoProcessorSize` | [`PFND3D12DDI_CALCPRIVATEVIDEOPROCESSORSIZE_0106`](#driver-processor-sizing) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnCreateVideoProcessor` | [`PFND3D12DDI_CREATEVIDEOPROCESSOR_0106`](#driver-processor-creation) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnDestroyVideoProcessor` | [`PFND3D12DDI_DESTROYVIDEOPROCESSOR_0021`](#pfnd3d12ddi-destroyvideoprocessor-0021) |
 > | `D3D12DDI_COMMAND_LIST_FUNCS_VIDEO_PROCESS_0117` | `pfnProcessFrame` | [`PFND3D12DDI_VIDEO_PROCESS_FRAME_0106`](#current-process-frame-ddi) |
 
 <!-- d3d12-review-alert:end:video-process:N-ddi-table:0:authored:migration-ef56a55287b7ff2b-0 -->
@@ -2251,7 +2251,7 @@ The CSC output is clamped to `[0, 1]` before being passed to the 1D LUT as input
 
 <ins><!-- d3d12-review-inline:begin:video-process:N-ddi-table:1:authored:migration-9434527b82b2ce92-0 -->The runtime queries video processing capabilities through `pfnGetCaps` in the device table.
 `D3D12DDICAPS_TYPE_VIDEO_0020_PROCESS_SUPPORT` uses [D3D12DDI_VIDEO_PROCESS_SUPPORT_DATA_0032](#d3d12ddi-video-process-support-data-0032).
-For LUT support the runtime uses `D3D12DDICAPS_TYPE_VIDEO_0106_PROCESS_SUPPORT1` with `D3D12DDI_VIDEO_PROCESS_SUPPORT1_DATA_0106`.
+For LUT support the runtime uses `D3D12DDICAPS_TYPE_VIDEO_0106_PROCESS_SUPPORT1` with [`D3D12DDI_VIDEO_PROCESS_SUPPORT1_DATA_0106`](#d3d12ddi-video-process-support1-data-0106).
 `D3D12DDICAPS_TYPE_VIDEO_0020_PROCESS_REFERENCE_INFO` uses [D3D12DDI_VIDEO_PROCESS_REFERENCE_INFO_DATA_0020](#d3d12ddi-video-process-reference-info-data-0020).
 `D3D12DDICAPS_TYPE_VIDEO_0020_PROCESS_MAX_INPUT_STREAMS` uses [D3D12DDI_VIDEO_PROCESS_MAX_INPUT_STREAMS_DATA_0020](#d3d12ddi-video-process-max-input-streams-data-0020).<!-- d3d12-review-inline:end:video-process:N-ddi-table:1:authored:migration-9434527b82b2ce92-0 --></ins>
 
@@ -2430,6 +2430,93 @@ typedef struct D3D12DDI_VIDEO_PROCESS_SUPPORT_DATA_0032
     D3D12DDI_VIDEO_PROCESS_FILTER_FLAGS_0020 FilterSupport;                                                         // output
     D3D12DDI_VIDEO_PROCESS_FILTER_RANGE_0020 FilterRangeSupport[D3D12DDI_VIDEO_PROCESS_MAX_FILTERS_0020];           // output
 } D3D12DDI_VIDEO_PROCESS_SUPPORT_DATA_0032;
+```
+
+<a id="d3d12ddi-video-process-support1-data-0106"></a>
+
+#### D3D12DDI_VIDEO_PROCESS_SUPPORT1_DATA_0106
+
+<ins><!-- d3d12-review-inline:begin:video-processing:video621:0:authored:lut -->For [`D3D12_FEATURE_DATA_VIDEO_PROCESS_SUPPORT1`](#d3d12-feature-data-video-process-support1), `SupportLUT` carries both the request and the results. The runtime supplies `Format1DLUT`, `Format3DLUT` and `ColorSpace3DLUTOutput`. The driver returns the remaining members.<!-- d3d12-review-inline:end:video-processing:video621:0:authored:lut --></ins>
+
+```cpp
+typedef struct D3D12DDI_VIDEO_PROCESS_SUPPORT1_DATA_0106
+{
+    UINT NodeIndex;                                                                                                 // input
+    D3D12DDI_VIDEO_SAMPLE_DESCRIPTION_0020 InputSample;                                                             // input
+    D3D12DDI_VIDEO_FIELD_TYPE_0020 InputFieldType;                                                                  // input
+    D3D12DDI_VIDEO_FRAME_STEREO_FORMAT_0020 InputStereoFormat;                                                      // input
+    DXGI_RATIONAL InputFrameRate;                                                                                   // input
+    D3D12DDI_VIDEO_FORMAT_DESCRIPTION_0020 OutputFormat;                                                            // input
+    D3D12DDI_VIDEO_FRAME_STEREO_FORMAT_0020 OutputStereoFormat;                                                     // input
+    DXGI_RATIONAL OutputFrameRate;                                                                                  // input
+    D3D12DDI_VIDEO_PROCESS_SUPPORT_FLAGS_0022 SupportFlags;                                                         // output
+    D3D12DDI_VIDEO_SCALE_SUPPORT_0032 ScaleSupport;                                                                 // output
+    D3D12DDI_VIDEO_PROCESS_FEATURE_SUPPORT_FLAGS_0020 FeatureSupport;                                               // output
+    D3D12DDI_VIDEO_PROCESS_DEINTERLACE_FLAGS_0020 DeinterlaceSupport;                                               // output
+    D3D12DDI_VIDEO_PROCESS_AUTO_PROCESSING_FLAGS_0022 AutoProcessingSupport;                                        // output
+    D3D12DDI_VIDEO_PROCESS_FILTER_FLAGS_0020 FilterSupport;                                                         // output
+    D3D12DDI_VIDEO_PROCESS_FILTER_RANGE_0020 FilterRangeSupport[D3D12DDI_VIDEO_PROCESS_MAX_FILTERS_0020];           // output
+    D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_0111_0 SupportLUT;                                                           // input/output
+} D3D12DDI_VIDEO_PROCESS_SUPPORT1_DATA_0106;
+```
+
+<a id="d3d12ddi-video-process-lut-support-0111-0"></a>
+
+#### D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_0111_0
+
+```cpp
+typedef struct D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_0111_0
+{
+    DXGI_FORMAT Format1DLUT; // input
+    DXGI_FORMAT Format3DLUT; // input
+    DXGI_COLOR_SPACE_TYPE ColorSpace3DLUTOutput; // input
+    D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_FLAGS_0111_0 Flags; // output
+    UINT Native1DLUTSize; // output
+    D3D12DDI_VIDEO_PROCESS_3DLUT_INTERPOLATION_MODE_SUPPORT_FLAGS_0106 Interpolation3DLUTFlags; // output
+    D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_SUPPORT_FLAGS_0106 Dimension3DLUTFlags; // output
+} D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_0111_0;
+```
+
+<a id="d3d12ddi-video-process-lut-support-flags-0111-0"></a>
+
+#### D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_FLAGS_0111_0
+
+```cpp
+typedef enum D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_FLAGS_0111_0
+{
+    D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_FLAG_0111_0_NONE = 0x0,
+    D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_FLAG_0111_0_SUPPORTED = 0x1,
+    D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_FLAG_0111_0_1DLUT_SPACING_CURVE = 0x2,
+    D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_FLAG_0113_0_1DLUT_NON_MONOTONICALLY_INCREASING_CURVE =  0x4,
+} D3D12DDI_VIDEO_PROCESS_LUT_SUPPORT_FLAGS_0111_0;
+```
+
+<a id="d3d12ddi-video-process-3dlut-interpolation-mode-support-flags-0106"></a>
+
+#### D3D12DDI_VIDEO_PROCESS_3DLUT_INTERPOLATION_MODE_SUPPORT_FLAGS_0106
+
+```cpp
+typedef enum D3D12DDI_VIDEO_PROCESS_3DLUT_INTERPOLATION_MODE_SUPPORT_FLAGS_0106
+{
+    D3D12DDI_VIDEO_PROCESS_3DLUT_INTERPOLATION_MODE_SUPPORT_FLAG_0106_NONE = 0x0,
+    D3D12DDI_VIDEO_PROCESS_3DLUT_INTERPOLATION_MODE_SUPPORT_FLAG_0106_TRILINEAR = (1 << D3D12DDI_VIDEO_PROCESS_3DLUT_INTERPOLATION_MODE_0106_TRILINEAR),
+    D3D12DDI_VIDEO_PROCESS_3DLUT_INTERPOLATION_MODE_SUPPORT_FLAG_0106_TETRAHEDRAL = (1 << D3D12DDI_VIDEO_PROCESS_3DLUT_INTERPOLATION_MODE_0106_TETRAHEDRAL),
+} D3D12DDI_VIDEO_PROCESS_3DLUT_INTERPOLATION_MODE_SUPPORT_FLAGS_0106;
+```
+
+<a id="d3d12ddi-video-process-3dlut-table-dimension-support-flags-0106"></a>
+
+#### D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_SUPPORT_FLAGS_0106
+
+```cpp
+typedef enum D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_SUPPORT_FLAGS_0106
+{
+    D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_SUPPORT_FLAG_0106_NONE = 0x0,
+    D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_SUPPORT_FLAG_0106_17x17x17 = (1 << D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_0106_17x17x17),
+    D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_SUPPORT_FLAG_0106_33x33x33 = (1 << D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_0106_33x33x33),
+    D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_SUPPORT_FLAG_0106_45x45x45 = (1 << D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_0106_45x45x45),
+    D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_SUPPORT_FLAG_0106_65x65x65 = (1 << D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_0106_65x65x65),
+} D3D12DDI_VIDEO_PROCESS_3DLUT_TABLE_DIMENSION_SUPPORT_FLAGS_0106;
 ```
 
 <a id="d3d12ddi-video-process-max-input-streams-data-0020"></a>

@@ -396,9 +396,7 @@ They are single-sampled; that is to say, they have sample count 1. They have sam
 
 Their layout is `D3D12_TEXTURE_LAYOUT_UNKNOWN`. The hardware implementation decides their layout.
 
-They are created with the flag `D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS`.
-
-They may also use `D3D12_RESOURCE_FLAG_ALLOW_SIMULTANEOUS_ACCESS`; their [legacy resource states and promotion/decay](synchronization.md#sampler-feedback-states) follow the ordinary rules.
+They are created with the flag `D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS`. They may also use `D3D12_RESOURCE_FLAG_ALLOW_SIMULTANEOUS_ACCESS`.
 
 If the implementation's interpretation of a cleared feedback map is equivalent to all-zero allocations for the resource, and the resource has not been created with the D3D12_HEAP_FLAG_CREATE_NOT_ZEROED flag, then it can be said that "committed feedback maps are created cleared".
 
@@ -2062,11 +2060,15 @@ returns `E_NOINTERFACE`.
 
 ## Creation contracts
 
-Resource creation is free-threaded. The initial resource state must be valid for the resource type, or `E_INVALIDARG` occurs.
+Resource creation is free-threaded. The initial resource state must be valid for the resource type. If initial state validation fails, the creation method returns `E_INVALIDARG`.
 
 If heap or resource creation fails and the application supplied an output location, the method writes a null interface pointer to that location.
 
 The legacy creation methods specify an initial state valid for the resource description. The [legacy state model](synchronization.md#legacy-resource-states) and [common state promotion/decay](synchronization.md#legacy-promotion-and-decay) define subsequent state behavior. The [enhanced layout creation alternatives](#initial-layout-and-format-lists) specify `InitialLayout` instead.
+
+For placed and reserved resources created with an initial state, [stricter app-local validation](diagnostics.md#api-id3d12runtimevalidationcontrol-disablefailuresfromstrictervalidationinapplocalruntime) checks the supplied state before it decays to `COMMON` for buffers and simultaneous-access textures. With these failures disabled, the runtime applies decay before this check. The [fixed acceleration structure state](acceleration-structures.md#storage-and-lifetime) does not decay.
+
+For example, creating a placed buffer on a default heap with initial state `D3D12_RESOURCE_STATE_UNORDERED_ACCESS` but without `D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS` fails with `E_INVALIDARG` under stricter validation. With these failures disabled, the same check sees `D3D12_RESOURCE_STATE_COMMON`.
 
 <a id="protected-creation"></a>
 
@@ -2977,9 +2979,9 @@ HRESULT GetCastableFormats(DXGI_FORMAT* pCastableFormats);
 
 #### Behavior
 
-Copies the resource’s [castable formats](formats.md#cast-lists) into the supplied array in list order.
+The method copies the [castable formats](formats.md#cast-lists) into the supplied array in the order stored by this resource interface. The set of formats is fixed at resource creation. The creating device stores the formats in the order the application supplied them.
 
-The cast list is fixed at creation and does not change for the lifetime of the resource.
+When another D3D12 device opens the resource with `OpenSharedHandle`, the set of castable formats is preserved, but their order may differ. Applications that compare lists across devices must compare formats rather than indices.
 
 #### Parameters
 
@@ -5158,6 +5160,151 @@ For [buffer GPU virtual address reuse](#heap-resource-va-reuse), `ReuseBufferGPU
 
 For [capture and replay](devices-and-capabilities.md#api-id3d12devicetools-setnextallocationaddress), the runtime specifies the [requested GPU virtual address](#recreate-at-resource-creation) in `CreateAtVirtualAddress`.
 
+<a id="ddi-heap-capabilities"></a>
+
+### Heap and placement capabilities
+
+The driver reports CPU access to the entire L1 pool in `L1MemoryFullyCpuAccessible` and [compute-only custom heap support](#compute-only-heap-support) in `ComputeOnlyCustomHeapSupported`. The runtime defaults each field to `FALSE` when the corresponding query is unavailable or fails. For [GPU upload heaps](#gpu-upload), the runtime also accepts UMA in place of the L1 capability. Operating system support is still required.
+
+```cpp
+typedef struct D3D12DDI_OPTIONS_0098
+{
+    BOOL L1MemoryFullyCpuAccessible;
+} D3D12DDI_OPTIONS_DATA_0098;
+
+typedef struct D3D12DDI_OPTIONS_0101
+{
+    BOOL ComputeOnlyCustomHeapSupported;
+} D3D12DDI_OPTIONS_DATA_0101;
+```
+
+For `D3D12DDI_FEATURE_PLACED_RESOURCE_SUPPORT_INFO_106`, the driver reports whether the resource type and format support the requested memory pool and CPU page property on the specified nodes. The runtime translates the node masks to driver node indices. Before core DDI `0106`, the runtime reports support without querying the driver.
+
+```cpp
+typedef struct D3D12DDI_FEATURE_DATA_PLACED_RESOURCE_SUPPORT_INFO_106
+{
+    _In_ DXGI_FORMAT Format;
+    _In_ D3D12DDI_RESOURCE_TYPE ResourceType;
+    _In_ D3D12DDI_MEMORY_POOL MemoryPool;
+    _In_ D3D12DDI_CPU_PAGE_PROPERTY CPUPageProperty;
+    _In_ UINT CreationNodeMask;
+    _In_ UINT VisibleNodeMask;
+    _Out_ BOOL Supported;
+} D3D12DDI_FEATURE_DATA_PLACED_RESOURCE_SUPPORT_INFO_106;
+```
+
+<a id="ddi-guid-layouts"></a>
+
+### GUID texture layout discovery
+
+After negotiating `D3D12DDI_FEATURE_0118_GUID_TEXTURE_LAYOUT` on core DDI `0118` or later, the runtime queries `GuidTextureLayoutTier`. For a supported tier and a non-null layout GUID, the driver uses the expanded resource description in `pCreateResource` to report [layout support](#guid-texture-support). `Support1` and `Support2` apply when `GuidSupported` is true.
+
+```cpp
+typedef enum D3D12DDI_GUID_TEXTURE_LAYOUT_TIER
+{
+    D3D12DDI_GUID_TEXTURE_LAYOUT_TIER_NOT_SUPPORTED = 0,
+    D3D12DDI_GUID_TEXTURE_LAYOUT_TIER_1 = 1,
+} D3D12DDI_GUID_TEXTURE_LAYOUT_TIER;
+
+typedef struct D3D12DDI_GUID_TEXTURE_LAYOUT_TIER_DATA_0111
+{
+    _Out_ D3D12DDI_GUID_TEXTURE_LAYOUT_TIER GuidTextureLayoutTier;
+} D3D12DDI_GUID_TEXTURE_LAYOUT_TIER_DATA_0111;
+```
+
+```cpp
+typedef enum D3D12DDI_LAYOUT_SUPPORT1
+{
+    D3D12DDI_LAYOUT_SUPPORT1_NONE = 0,
+    D3D12DDI_LAYOUT_SUPPORT1_TEXTURE1D = 0x10,
+    D3D12DDI_LAYOUT_SUPPORT1_TEXTURE2D = 0x20,
+    D3D12DDI_LAYOUT_SUPPORT1_TEXTURE3D = 0x40,
+    D3D12DDI_LAYOUT_SUPPORT1_TEXTURECUBE = 0x80,
+    D3D12DDI_LAYOUT_SUPPORT1_SHADER_LOAD = 0x100,
+    D3D12DDI_LAYOUT_SUPPORT1_SHADER_SAMPLE = 0x200,
+    D3D12DDI_LAYOUT_SUPPORT1_SHADER_SAMPLE_COMPARISON = 0x400,
+    D3D12DDI_LAYOUT_SUPPORT1_MIP = 0x1000,
+    D3D12DDI_LAYOUT_SUPPORT1_RENDER_TARGET = 0x4000,
+    D3D12DDI_LAYOUT_SUPPORT1_BLENDABLE = 0x8000,
+    D3D12DDI_LAYOUT_SUPPORT1_DEPTH_STENCIL = 0x10000,
+    D3D12DDI_LAYOUT_SUPPORT1_MULTISAMPLE = 0x40000,
+    D3D12DDI_LAYOUT_SUPPORT1_DISPLAY = 0x80000,
+    D3D12DDI_LAYOUT_SUPPORT1_CAST_WITHIN_BIT_LAYOUT = 0x100000,
+    D3D12DDI_LAYOUT_SUPPORT1_SHADER_GATHER = 0x800000,
+    D3D12DDI_LAYOUT_SUPPORT1_BACK_BUFFER_CAST = 0x1000000,
+    D3D12DDI_LAYOUT_SUPPORT1_SHADER_GATHER_COMPARISON = 0x4000000,
+    D3D12DDI_LAYOUT_SUPPORT1_DECODER_OUTPUT = 0x8000000,
+    D3D12DDI_LAYOUT_SUPPORT1_VIDEO_PROCESSOR_OUTPUT = 0x10000000,
+    D3D12DDI_LAYOUT_SUPPORT1_VIDEO_PROCESSOR_INPUT = 0x20000000,
+    D3D12DDI_LAYOUT_SUPPORT1_VIDEO_ENCODER = 0x40000000,
+} D3D12DDI_LAYOUT_SUPPORT1;
+
+typedef enum D3D12DDI_LAYOUT_SUPPORT2
+{
+    D3D12DDI_LAYOUT_SUPPORT2_NONE = 0,
+    D3D12DDI_LAYOUT_SUPPORT2_UAV_INTEGER_ATOMICS = 0x1,
+    D3D12DDI_LAYOUT_SUPPORT2_UAV_ATOMIC_COMPARE_EXCHANGE = 0x4,
+    D3D12DDI_LAYOUT_SUPPORT2_UAV_TYPED_LOAD = 0x40,
+    D3D12DDI_LAYOUT_SUPPORT2_UAV_TYPED_STORE = 0x80,
+    D3D12DDI_LAYOUT_SUPPORT2_OUTPUT_MERGER_LOGIC_OP = 0x100,
+    D3D12DDI_LAYOUT_SUPPORT2_TILED = 0x200,
+    D3D12DDI_LAYOUT_SUPPORT2_MULTIPLANE_OVERLAY = 0x4000,
+    D3D12DDI_LAYOUT_SUPPORT2_SAMPLER_FEEDBACK = 0x8000,
+    D3D12DDI_LAYOUT_SUPPORT2_DISPLAYABLE = 0x10000,
+} D3D12DDI_LAYOUT_SUPPORT2;
+
+typedef struct D3D12DDI_GUID_TEXTURE_LAYOUT_GUID_SUPPORT_DATA_0118
+{
+    _In_ D3D12DDIARG_CREATERESOURCE_0111* pCreateResource;
+    _Out_ D3D12DDI_LAYOUT_SUPPORT1 Support1;
+    _Out_ D3D12DDI_LAYOUT_SUPPORT2 Support2;
+    _Out_ BOOL GuidSupported;
+} D3D12DDI_GUID_TEXTURE_LAYOUT_GUID_SUPPORT_DATA_0118;
+```
+
+When reporting [layout support](#guid-texture-support) to the application, the runtime expands `D3D12DDI_LAYOUT_SUPPORT1_MULTISAMPLE` into multisample resolve, render target and load support. `D3D12DDI_LAYOUT_SUPPORT2_UAV_INTEGER_ATOMICS` maps to add, bitwise and signed and unsigned min/max support. `D3D12DDI_LAYOUT_SUPPORT2_UAV_ATOMIC_COMPARE_EXCHANGE` maps to both compare-store or compare-exchange support and exchange support.
+
+#### Layout enumeration and row-major information
+
+Versions 1 and 2 of `D3D12DDI_TABLE_TYPE_0118_GUID_TEXTURE_LAYOUT` use `pfnGetTextureLayouts` for both [count](#get-texture-layout-count) and [enumeration](#get-texture-layouts). The runtime passes the [filter](#texture-layout-filter) masks as `RequiredSupport1` and `RequiredSupport2`. For a null `pGuids`, the driver writes the number of matching layouts to `*pNumGuids`. Otherwise `*pNumGuids` supplies the capacity on input and receives the number written. The runtime skips the enumeration call for a request of zero GUIDs.
+
+Version 2 adds `pfnGetRowMajorTextureLayoutInfo`. The runtime computes [row-major layout information](#get-row-major-texture-layout-info) for the public `D3D12_GUID_TEXTURE_LAYOUT_ROW_MAJOR_WITH_RENDER_AND_VPBLT_CAPABILITY` layout. For a driver query, `pCreateResource` describes the texture and the driver supplies the layout records in subresource order starting at `FirstSubresource`.
+
+```cpp
+typedef struct D3D12DDI_ROW_MAJOR_TEXTURE_LAYOUT_INFO_0118
+{
+    UINT64 Offset;
+    UINT RowPitch;
+    UINT HeightInRows;
+    UINT64 SizeInBytes;
+} D3D12DDI_ROW_MAJOR_TEXTURE_LAYOUT_INFO_0118;
+```
+
+```cpp
+typedef VOID ( APIENTRY* PFND3D12DDI_GET_TEXTURE_LAYOUTS_0118)(
+    D3D12DDI_HDEVICE,
+    _In_ CONST D3D12DDIARG_CREATERESOURCE_0111*,
+    D3D12DDI_LAYOUT_SUPPORT1 RequiredSupport1,
+    D3D12DDI_LAYOUT_SUPPORT2 RequiredSupport2,
+    _Inout_ UINT* pNumGuids,
+    _Out_writes_opt_( *pNumGuids ) GUID* pGuids);
+
+typedef HRESULT ( APIENTRY* PFND3D12DDI_GET_ROW_MAJOR_TEXTURE_LAYOUT_INFO_0118 )(
+    D3D12DDI_HDEVICE hDevice,
+    _In_ CONST D3D12DDIARG_CREATERESOURCE_0111* pCreateResource,
+    _In_range_(0, D3D12_REQ_SUBRESOURCES) UINT FirstSubresource,
+    _In_range_(0, D3D12_REQ_SUBRESOURCES - FirstSubresource) UINT NumSubresources,
+    _Out_writes_opt_(NumSubresources) D3D12DDI_ROW_MAJOR_TEXTURE_LAYOUT_INFO_0118* pLayoutInfo);
+```
+
+```cpp
+typedef struct D3D12DDI_GUID_TEXTURE_LAYOUT_FUNCS_0118_1
+{
+    PFND3D12DDI_GET_TEXTURE_LAYOUTS_0118 pfnGetTextureLayouts;
+    PFND3D12DDI_GET_ROW_MAJOR_TEXTURE_LAYOUT_INFO_0118 pfnGetRowMajorTextureLayoutInfo;
+} D3D12DDI_GUID_TEXTURE_LAYOUT_FUNCS_0118_1;
+```
+
 <a id="allocation-reflection-driver"></a>
 
 ### Allocation reflection and resolved layouts
@@ -5166,6 +5313,8 @@ Creation of a resource goes through two steps. These steps are most obviously ne
 
 1. First, the sizes and alignments of the resource data, additional data header, and additional data are determined along with the parameterized swizzle patterns, using [`CheckResourceAllocationInfo`](#resource-query-ddis). When the resource description is passed into `CheckResourceAllocationInfo`, the `Layout` of the resource description may be set to `_UNDEFINED`. When the `Layout` of the resource description is `STANDARD_SWIZZLE` or `ROW_MAJOR`, the driver must return the corresponding layout.
 2. Second, the resource is created using the properties derived from this method. During resource creation, the `Layout` will never be set to `_UNDEFINED`, since the driver will have returned a resolved swizzle pattern.
+
+For a private GUID layout, the driver must return the device-dependent layout ordinal that describes the backing storage. Returning `D3D12DDI_TL_GUID` alone leaves the runtime without the swizzle pattern needed for CPU transfers.
 
 The runtime also uses this DDI to answer application [allocation information queries](#allocation-info) before resource creation.
 
@@ -5938,6 +6087,46 @@ typedef _Check_return_ HRESULT(APIENTRY CALLBACK *PFND3D12DDI_EVICT_CB)(
     );
 ```
 
+<a id="ddi-resource-pinning"></a>
+
+#### Resource pinning callbacks
+
+When the pinning feature is negotiated and the kernel services are available, the runtime supplies `D3D12DDI_TABLE_TYPE_0076_PIN_RESOURCES_CALLBACKS` (version 1, core DDI `0054` or later). The driver calls `pfnPinResourcesCb` to pin resources or `pfnUnpinResourcesCb` to unpin them.
+
+```cpp
+typedef struct D3D12DDICB_PIN_RESOURCES_0076
+{
+    UINT NumResources;
+    _Field_size_(NumResources) const D3D12DDI_HRTRESOURCE* hResources;
+} D3D12DDICB_PIN_RESOURCES_0076;
+
+typedef struct D3D12DDICB_UNPIN_RESOURCES_0076
+{
+    UINT NumResources;
+    _Field_size_(NumResources) const D3D12DDI_HRTRESOURCE* hResources;
+} D3D12DDICB_UNPIN_RESOURCES_0076;
+```
+
+```cpp
+typedef HRESULT (APIENTRY CALLBACK *PFND3D12DDI_PINRESOURCES_CB_0076)(
+    D3D12DDI_HRTDEVICE hRTDevice,
+    CONST D3D12DDICB_PIN_RESOURCES_0076* );
+
+typedef HRESULT(APIENTRY CALLBACK *PFND3D12DDI_UNPINRESOURCES_CB_0076)(
+    D3D12DDI_HRTDEVICE hRTDevice,
+    CONST D3D12DDICB_UNPIN_RESOURCES_0076* );
+```
+
+```cpp
+typedef struct D3D12DDI_PIN_RESOURCES_CALLBACKS_0076
+{
+    PFND3D12DDI_PINRESOURCES_CB_0076 pfnPinResourcesCb;
+    PFND3D12DDI_UNPINRESOURCES_CB_0076 pfnUnpinResourcesCb;
+} D3D12DDI_PIN_RESOURCES_CALLBACKS_0076;
+```
+
+For both callbacks, the driver supplies the runtime device handle and an array of `NumResources` runtime resource handles in `hResources`. The runtime translates the handles to kernel resource handles on that device and returns the kernel operation’s status as an `HRESULT`. Failure to allocate temporary storage returns `E_OUTOFMEMORY`.
+
 <a id="resident-destruction-driver"></a>
 
 ### Resident object destruction
@@ -6119,6 +6308,8 @@ typedef VOID ( APIENTRY* PFND3D12DDI_CHECKSUBRESOURCEINFO )( D3D12DDI_HDEVICE hD
 ```
 
 The driver reports the subresource offset relative to the start of the resource, the row and depth strides, and the offsets before swizzling. The runtime uses this information to map the resource and convert its layout for [CPU transfers](#cpu-subresource-transfers). These values describe the actual resource layout rather than the [copyable footprint](#copyable-footprints).
+
+For [opaque texture layout queries](#get-opaque-texture-row-major-layout-info), the runtime uses `Offset` and `RowStride` from the driver. It reports a row-major layout only when the layout is `D3D12DDI_TL_ROW_MAJOR` and all three pre-swizzle offsets are zero.
 
 <a id="hardware-memory-access"></a>
 

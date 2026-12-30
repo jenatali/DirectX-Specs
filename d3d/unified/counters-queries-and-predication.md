@@ -1621,11 +1621,53 @@ The driver receives a resolved `NodeMask` at query heap creation.
 
 `D3D12DDI_HQUERYHEAP`
 
-<ins><!-- d3d12-review-inline:begin:queries:OI6-storage:0:preserved-repair:opaque-heap-relocation -->The handle of a query heap, which represents an array of query results. The underlying data representation of a query result is IHV dependent in query heaps and opaque to applications. Query results are stored in a query heap until they are later “resolved” into the API defined format.<!-- d3d12-review-inline:end:queries:OI6-storage:0:preserved-repair:opaque-heap-relocation --></ins>
+The handle of a query heap, which represents an array of query results. The underlying data representation of a query result is IHV dependent in query heaps and opaque to applications. Query results are stored in a query heap until they are later “resolved” into the API defined format.
 
 `D3D12DDI_HCOMMANDLIST`
 
-<ins><!-- d3d12-review-inline:begin:queries:OI6-storage:1:preserved-repair:command-list-relocation -->A handle to the driver's data for the command list. The driver uses this region of memory to store internal data structures that are related to its command list.<!-- d3d12-review-inline:end:queries:OI6-storage:1:preserved-repair:command-list-relocation --></ins>
+A handle to the driver's data for the command list. The driver uses this region of memory to store internal data structures that are related to its command list.
+
+<a id="ddi-cpu-query"></a>
+
+### Query heaps and CPU resolution
+
+When `D3D12DDI_TABLE_TYPE_0119_CPU_QUERY_RESOLVE` is enabled (feature version 1, core DDI `0096` or later), the runtime uses its `pfnCalcPrivateQueryHeapSize` and `pfnCreateQueryHeap` entries for **all** [query heaps](#query-heaps). Both receive the resolved heap description and the same flags. `D3D12DDI_QUERY_HEAP_FLAG_CPU_RESOLVE_0119` identifies a heap created for CPU resolution.
+
+Without this table the runtime uses the core size and creation entries below. It implements [CPU resolution](#cpu-resolvequerydata) using the automatically resolved results. Both paths use `PFND3D12DDI_DESTROY_QUERY_HEAP` for destruction.
+
+```cpp
+typedef enum D3D12DDI_QUERY_HEAP_FLAGS_0119
+{
+    D3D12DDI_QUERY_HEAP_FLAG_NONE_0119 = 0x0,
+    D3D12DDI_QUERY_HEAP_FLAG_CPU_RESOLVE_0119 = 0x1,
+} D3D12DDI_QUERY_HEAP_FLAGS_0119;
+```
+
+```cpp
+typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALC_PRIVATE_QUERY_HEAP_SIZE_0119 )( D3D12DDI_HDEVICE, _In_ CONST D3D12DDIARG_CREATE_QUERY_HEAP_0001*, _In_ D3D12DDI_QUERY_HEAP_FLAGS_0119 );
+
+typedef HRESULT ( APIENTRY* PFND3D12DDI_CREATE_QUERY_HEAP_0119 ) ( D3D12DDI_HDEVICE, _In_ CONST D3D12DDIARG_CREATE_QUERY_HEAP_0001*, _In_ D3D12DDI_QUERY_HEAP_FLAGS_0119, D3D12DDI_HQUERYHEAP );
+
+typedef HRESULT ( APIENTRY* PFND3D12DDI_RESOLVE_QUERY_DATA_CPU_0119 )(
+    _In_ D3D12DDI_HDEVICE,
+    _In_ D3D12DDI_HQUERYHEAP,
+    _In_ D3D12DDI_QUERY_TYPE,
+    _In_ UINT StartElement,
+    _In_ UINT ElementCount,
+    _Inout_ void* pResolvedQueryData
+    );
+```
+
+```cpp
+typedef struct D3D12DDI_CPU_QUERY_RESOLVE_FUNCS_0119
+{
+    PFND3D12DDI_CALC_PRIVATE_QUERY_HEAP_SIZE_0119 pfnCalcPrivateQueryHeapSize;
+    PFND3D12DDI_CREATE_QUERY_HEAP_0119 pfnCreateQueryHeap;
+    PFND3D12DDI_RESOLVE_QUERY_DATA_CPU_0119 pfnResolveQueryData;
+} D3D12DDI_CPU_QUERY_RESOLVE_FUNCS_0119;
+```
+
+The runtime calls `pfnResolveQueryData` in this table for [`ID3D12Device15::ResolveQueryData`](#cpu-resolvequerydata). The driver writes `ElementCount` consecutive results beginning at `StartElement` to `pResolvedQueryData` before returning. Creation and CPU resolution can report `E_OUTOFMEMORY` through their `HRESULT` results.
 
 ### PFND3D12DDI_CALC_PRIVATE_QUERY_HEAP_SIZE_0001
 
@@ -1773,6 +1815,24 @@ The `CPU_RESOLVE` restriction on application GPU resolution calls does not prohi
 [in] Destination byte offset for the resolved query records.
 
 
+
+<a id="ddi-async-query"></a>
+
+### PFND3D12DDI_RESOLVE_QUERY_DATA_ASYNC
+
+The runtime uses `pfnResolveQueryDataAsync` in the [native asynchronous command table](resource-operations.md#ddi-async-commands) for [`ID3D12GraphicsCommandList12::ResolveQueryDataAsync`](#resolvequerydataasync). The driver records the GPU resolve into `hDestBuffer` at byte offset `DestOffset`.
+
+```cpp
+typedef VOID ( APIENTRY* PFND3D12DDI_RESOLVE_QUERY_DATA_ASYNC )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    D3D12DDI_HQUERYHEAP hQueryHeap,
+    D3D12DDI_QUERY_TYPE Type,
+    UINT StartIndex,
+    UINT NumQueries,
+    D3D12DDI_HRESOURCE hDestBuffer,
+    UINT64 DestOffset
+);
+```
 
 <a id="ddi-set-predication"></a>
 

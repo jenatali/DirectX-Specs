@@ -971,10 +971,10 @@ and `_0053_VIDEO_ENCODE = 0x40` in `D3D12DDI_COMMAND_QUEUE_FLAGS`.<!-- d3d12-rev
 > | `D3D12DDI_COMMAND_LIST_FUNCS_VIDEO_ENCODE_0117` | `pfnExecuteVideoExtensionCommand` | `PFND3D12DDI_EXECUTE_VIDEO_EXTENSION_COMMAND_0063` | [`ID3D12VideoEncodeCommandList1::ExecuteExtensionCommand`](#videoencodecommandlist1-executeextensioncommand) |
 > | `D3D12DDI_COMMAND_LIST_FUNCS_VIDEO_PROCESS_0117` | `pfnInitializeVideoExtensionCommand` | `PFND3D12DDI_INITIALIZE_VIDEO_EXTENSION_COMMAND_0063` | [`ID3D12VideoProcessCommandList2::InitializeExtensionCommand`](#videoprocesscommandlist2-initializeextensioncommand) |
 > | `D3D12DDI_COMMAND_LIST_FUNCS_VIDEO_PROCESS_0117` | `pfnExecuteVideoExtensionCommand` | `PFND3D12DDI_EXECUTE_VIDEO_EXTENSION_COMMAND_0063` | [`ID3D12VideoProcessCommandList2::ExecuteExtensionCommand`](#videoprocesscommandlist2-executeextensioncommand) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnCalcPrivateVideoExtensionCommandSize` | `PFND3D12DDI_CALCPRIVATEVIDEOEXTENSIONCOMMANDSIZE_0061` | Private object size for [`CreateVideoExtensionCommand`](#videodevice2-createvideoextensioncommand) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnCreateVideoExtensionCommand` | `PFND3D12DDI_CREATEVIDEOEXTENSIONCOMMAND_0063` | [`ID3D12VideoDevice2::CreateVideoExtensionCommand`](#videodevice2-createvideoextensioncommand) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnDestroyVideoExtensionCommand` | `PFND3D12DDI_DESTROYVIDEOEXTENSIONCOMMAND_0063` | Driver object destruction |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnExecuteDeviceVideoExtensionCommand` | `PFND3D12DDI_EXECUTEDEVICEVIDEOEXTENSIONCOMMAND_0076` | [`ID3D12VideoDevice2::ExecuteExtensionCommand`](#videodevice2-executeextensioncommand) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnCalcPrivateVideoExtensionCommandSize` | `PFND3D12DDI_CALCPRIVATEVIDEOEXTENSIONCOMMANDSIZE_0061` | Private object size for [`CreateVideoExtensionCommand`](#videodevice2-createvideoextensioncommand) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnCreateVideoExtensionCommand` | `PFND3D12DDI_CREATEVIDEOEXTENSIONCOMMAND_0063` | [`ID3D12VideoDevice2::CreateVideoExtensionCommand`](#videodevice2-createvideoextensioncommand) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnDestroyVideoExtensionCommand` | `PFND3D12DDI_DESTROYVIDEOEXTENSIONCOMMAND_0063` | Driver object destruction |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnExecuteDeviceVideoExtensionCommand` | `PFND3D12DDI_EXECUTEDEVICEVIDEOEXTENSIONCOMMAND_0076` | [`ID3D12VideoDevice2::ExecuteExtensionCommand`](#videodevice2-executeextensioncommand) |
 
 <!-- d3d12-review-alert:end:video-extension-commands:destination-20261218:50:authored:revision -->
 

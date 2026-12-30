@@ -284,6 +284,8 @@ Structure returning <ins><!-- d3d12-review-inline:begin:video-encoding-controls:
 
 The host allocates the memory for this array based on the resolution count query and passes it in the query struct.
 
+<ins><!-- d3d12-review-inline:begin:video-encoding-controls:video621:0:authored:ratios -->The application must pass null for `pResolutionRatios` if `ResolutionRatiosCount` is zero and a non-null pointer otherwise. The method returns `E_INVALIDARG` if the pointer fails this check.<!-- d3d12-review-inline:end:video-encoding-controls:video621:0:authored:ratios --></ins>
+
 <a id="source-s01-030"></a>
 
 ### D3D12_FEATURE_DATA_VIDEO_ENCODER_INPUT_FORMAT
@@ -3770,8 +3772,6 @@ Released declaration: [`D3D12_VIDEO_ENCODER_SUPPORT_FLAGS`](video-encoding-types
 #### Remarks
 
 <ins><!-- d3d12-review-inline:begin:video-encoding-controls:encode-fixes:10:modified:buffer-modes -->The driver reports support for fence notifications separately for an array of buffers and a single buffer. The application checks `D3D12_VIDEO_ENCODER_SUPPORT_FLAG_SUBREGION_NOTIFICATION_ARRAY_OF_BUFFERS_AVAILABLE` or `D3D12_VIDEO_ENCODER_SUPPORT_FLAG_SUBREGION_NOTIFICATION_SINGLE_BUFFER_AVAILABLE` for the selected mode. [Sequential signaling](#source-s04-004) has a separate support flag.<!-- d3d12-review-inline:end:video-encoding-controls:encode-fixes:10:modified:buffer-modes --></ins>
-
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:encode-fixes:11:modified:buffer-support -->Before reporting support for either buffer mode, the runtime requires the corresponding `D3D12DDI_VIDEO_ENCODER_SUPPORT_FLAG_0104_SUBREGION_NOTIFICATION_*_AVAILABLE` bit, R8 core DDI build 111 ([`D3D12DDI_SUPPORTED_0111`](video-encoding.md#d3d12ddi-supported-0111)) or later, and [`DXGK_VIDSCHCAPS.No64BitAtomics`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3dkmddi/ns-d3dkmddi-_dxgk_vidschcaps) set to `FALSE`. The GPU must be able to update the 64-bit fence value at [`FenceValueGPUVirtualAddress`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3dukmdt/ns-d3dukmdt-_d3dddi_synchronizationobjectinfo2) atomically.<!-- d3d12-review-inline:end:video-encoding-controls:encode-fixes:11:modified:buffer-support --></ins>
 
 <a id="source-s04-004"></a>
 

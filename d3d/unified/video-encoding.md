@@ -26,7 +26,7 @@ Rate control extension 1 and quality versus speed also apply to other codecs. Se
 
 `SUPPORT2` adds QP maps, dirty regions, motion search and lower-resolution frame analysis to the configuration. With these inputs disabled, it behaves like `SUPPORT1` except for [CPU QP compatibility reporting](video-encoding-controls.md#source-s07-027).<!-- d3d12-review-inline:end:video-encoding:capabilities:3:authored:migration-ba6ed532401da25d-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-encoding:capabilities:2:authored:migration-9535c71f84c83559-0 -->First query `OUTPUT_RESOLUTION_RATIOS_COUNT` for the codec. Pass the returned count and an array of that size to `OUTPUT_RESOLUTION` to retrieve the ratios, minimum and maximum dimensions and divisibility requirements.
+<ins><!-- d3d12-review-inline:begin:video-encoding:capabilities:2:authored:migration-9535c71f84c83559-0 -->First query `OUTPUT_RESOLUTION_RATIOS_COUNT` for the codec. Pass the returned count and, for a nonzero count, an array of that size to [`OUTPUT_RESOLUTION`](video-encoding-controls.md#source-s01-029) to retrieve the ratios, minimum and maximum dimensions and divisibility requirements.
 
 `RESOURCE_REQUIREMENTS` reports the opaque metadata size and the alignment requirements for metadata and compressed bitstream access for the chosen codec, profile, format and resolution. Version 1 also accounts for enabled optional statistics. The resolved records have a separate layout and size.<!-- d3d12-review-inline:end:video-encoding:capabilities:2:authored:migration-9535c71f84c83559-0 --></ins>
 
@@ -826,12 +826,13 @@ A host might follow the steps outlined below to use the low level D3D12 API in a
 >
 > | Current table | Member | DDI typedef |
 > |---|---|---|
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnCalcPrivateVideoEncoderSize` | [`PFND3D12DDI_CALCPRIVATEVIDEOENCODERSIZE_0082_0`](#pfnd3d12ddi-calcprivatevideoencodersize-0082-0) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnCreateVideoEncoder` | [`PFND3D12DDI_CREATEVIDEOENCODER_0082_0`](#pfnd3d12ddi-createvideoencoder-0082-0) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnDestroyVideoEncoder` | [`PFND3D12DDI_DESTROYVIDEOENCODER_0080`](#pfnd3d12ddi-destroyvideoencoder-0080) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnCalcPrivateVideoEncoderHeapSize` | [`PFND3D12DDI_CALCPRIVATEVIDEOENCODERHEAPSIZE_0110_0`](#pfnd3d12ddi-calcprivatevideoencoderheapsize-0110-0) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnCreateVideoEncoderHeap` | [`PFND3D12DDI_CREATEVIDEOENCODERHEAP_0110_0`](#pfnd3d12ddi-createvideoencoderheap-0110-0) |
-> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnDestroyVideoEncoderHeap` | [`PFND3D12DDI_DESTROYVIDEOENCODERHEAP_0080`](#pfnd3d12ddi-destroyvideoencoderheap-0080) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnCalcPrivateVideoEncoderSize` | [`PFND3D12DDI_CALCPRIVATEVIDEOENCODERSIZE_0082_0`](#pfnd3d12ddi-calcprivatevideoencodersize-0082-0) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnCreateVideoEncoder` | [`PFND3D12DDI_CREATEVIDEOENCODER_0082_0`](#pfnd3d12ddi-createvideoencoder-0082-0) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnDestroyVideoEncoder` | [`PFND3D12DDI_DESTROYVIDEOENCODER_0080`](#pfnd3d12ddi-destroyvideoencoder-0080) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnCalcPrivateVideoEncoderHeapSize` | [`PFND3D12DDI_CALCPRIVATEVIDEOENCODERHEAPSIZE_0110_0`](#pfnd3d12ddi-calcprivatevideoencoderheapsize-0110-0) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnCreateVideoEncoderHeap` | [`PFND3D12DDI_CREATEVIDEOENCODERHEAP_0110_0`](#pfnd3d12ddi-createvideoencoderheap-0110-0) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnDestroyVideoEncoderHeap` | [`PFND3D12DDI_DESTROYVIDEOENCODERHEAP_0080`](#pfnd3d12ddi-destroyvideoencoderheap-0080) |
+> | `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnVideoEncoderResolveOutputMetadataCPU` | [`PFND3D12DDI_VIDEO_ENCODER_RESOLVE_OUTPUT_METADATA_CPU_0120`](#pfnd3d12ddi-video-encoder-resolve-output-metadata-cpu-0120) |
 > | `D3D12DDI_COMMAND_LIST_FUNCS_VIDEO_ENCODE_0117` | `pfnResolveEncoderOutputMetadata` | [`PFND3D12DDI_VIDEO_ENCODE_RESOLVE_OUTPUT_METADATA_0102_0`](#pfnd3d12ddi-video-encode-resolve-output-metadata-0102-0) |
 > | `D3D12DDI_COMMAND_LIST_FUNCS_VIDEO_ENCODE_0117` | `pfnEncodeFrame` | [`PFND3D12DDI_VIDEO_ENCODE_FRAME_0103_0`](#pfnd3d12ddi-video-encode-frame-0103-0) |
 > | `D3D12DDI_COMMAND_LIST_FUNCS_VIDEO_ENCODE_0117` | `pfnResolveInputParamLayout` | [`PFND3D12DDI_VIDEO_RESOLVE_INPUT_PARAM_LAYOUT_0103_0`](#pfnd3d12ddi-video-resolve-input-param-layout-0103-0) |
@@ -878,8 +879,11 @@ A host might follow the steps outlined below to use the low level D3D12 API in a
 > | `D3D12DDICAPS_TYPE_VIDEO_0107_ENCODER_SUPPORT2` | 54 | [`D3D12DDICAPS_VIDEO_ENCODER_SUPPORT2_DATA_0107`](#d3d12ddicaps-video-encoder-support2-data-0107) |
 > | `D3D12DDICAPS_TYPE_VIDEO_0110_ENCODER_HEAP_SIZE1` | 55 | [`D3D12DDICAPS_VIDEO_ENCODER_HEAP_SIZE_DATA_0110_0`](#d3d12ddicaps-video-encoder-heap-size-data-0110-0) |
 > | `D3D12DDICAPS_TYPE_VIDEO_0110_ENCODER_RATE_CONTROL_FRAME_ANALYSIS` | 56 | [`D3D12DDICAPS_VIDEO_ENCODER_RATE_CONTROL_FRAME_ANALYSIS_DATA_0110_0`](#d3d12ddicaps-video-encoder-rate-control-frame-analysis-data-0110-0) |
+> | `D3D12DDICAPS_TYPE_VIDEO_0120_ENCODER_CPU_RESOLVE` | 59 | [`D3D12DDICAPS_VIDEO_ENCODER_CPU_RESOLVE_DATA_0120`](#d3d12ddicaps-video-encoder-cpu-resolve-data-0120) |
 
 <!-- d3d12-review-alert:end:video-encoding:ddi-query-associations:1:authored:migration-6f667f3ae191cfbd-0 -->
+
+<ins><!-- d3d12-review-inline:begin:video-encoding:video621:3:authored:heap -->`D3D12DDI_FEATURE_VERSION_VIDEO_0112_0` is the first selectable video feature version for which the runtime uses case 55 for both [`HEAP_SIZE`](video-encoding-controls.md#source-s01-039) and [`HEAP_SIZE1`](video-encoding-controls.md#source-s08-010). The runtime sets `Pow2DownscaleFactor` to zero for `HEAP_SIZE`. Earlier selectable versions that support encoder heap queries, through `D3D12DDI_FEATURE_VERSION_VIDEO_0101_0`, use case 39 without this field.<!-- d3d12-review-inline:end:video-encoding:video621:3:authored:heap --></ins>
 
 <a id="d3d12ddicaps-video-encoder-codec-data-0080"></a>
 
@@ -1091,9 +1095,11 @@ typedef struct D3D12DDICAPS_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_DATA_0083_
     D3D12DDI_VIDEO_ENCODER_CODEC_0080 Codec;                                     // input
     D3D12DDI_VIDEO_ENCODER_PROFILE_DESC_0080_2 Profile;                            // input
     BOOL IsSupported;                                                            // output
-    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_0083_0 CodecSupportLimits;  // output
+    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_0083_0 CodecSupportLimits;  // input/output for HEVC
 } D3D12DDICAPS_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_DATA_0083_0;
 ```
+
+<ins><!-- d3d12-review-inline:begin:video-encoding:video621:4:authored:hevc -->The runtime passes the application’s [codec support storage](video-encoding-controls.md#source-s01-049) through `CodecSupportLimits`. For HEVC, `DataSize` selects `pHEVCSupport` or `pHEVCSupport1`. The runtime preserves the requested configuration and clears `SupportFlags` and, for `pHEVCSupport1`, `SupportFlags1` before calling the driver.<!-- d3d12-review-inline:end:video-encoding:video621:4:authored:hevc --></ins>
 
 <a id="d3d12ddicaps-video-encoder-codec-picture-control-support-data-0080-2"></a>
 
@@ -1273,6 +1279,40 @@ typedef enum D3D12DDICAPS_VIDEO_ENCODER_RATE_CONTROL_FRAME_ANALYSIS_SUPPORT_FLAG
 } D3D12DDICAPS_VIDEO_ENCODER_RATE_CONTROL_FRAME_ANALYSIS_SUPPORT_FLAGS_0110_0;
 ```
 
+<a id="d3d12ddicaps-video-encoder-cpu-resolve-data-0120"></a>
+
+#### D3D12DDICAPS_VIDEO_ENCODER_CPU_RESOLVE_DATA_0120
+
+<ins><!-- d3d12-review-inline:begin:video-encoding:video621:1:authored:cpu-caps -->For the [CPU resolve query](video-encoding-types.md#d3d12-feature-data-video-encoder-cpu-resolve), the runtime maps the node index and converts the codec, profile, resolution and codec configuration to their driver representations.<!-- d3d12-review-inline:end:video-encoding:video621:1:authored:cpu-caps --></ins>
+
+```cpp
+typedef struct D3D12DDICAPS_VIDEO_ENCODER_CPU_RESOLVE_DATA_0120
+{
+    UINT NodeIndex;                                                             // input
+    D3D12DDI_VIDEO_ENCODER_CODEC_0080 Codec;                                    // input
+    D3D12DDI_VIDEO_ENCODER_PROFILE_DESC_0080_2 Profile;                         // input
+    DXGI_FORMAT InputFormat;                                                    // input
+    D3D12DDI_VIDEO_ENCODER_PICTURE_RESOLUTION_DESC_0080 Resolution;             // input
+    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_0082_0 CodecConfiguration;       // input
+    D3D12DDI_VIDEO_ENCODER_CPU_RESOLVE_SUPPORT_FLAGS_0120 SupportFlags;         // output
+    UINT QPMapResolvedRowPitch;                                                 // output
+    UINT SATDMapResolvedRowPitch;                                               // output
+    UINT BitAllocationMapResolvedRowPitch;                                      // output
+} D3D12DDICAPS_VIDEO_ENCODER_CPU_RESOLVE_DATA_0120;
+```
+
+<a id="d3d12ddi-video-encoder-cpu-resolve-support-flags-0120"></a>
+
+#### D3D12DDI_VIDEO_ENCODER_CPU_RESOLVE_SUPPORT_FLAGS_0120
+
+```cpp
+typedef enum D3D12DDI_VIDEO_ENCODER_CPU_RESOLVE_SUPPORT_FLAGS_0120
+{
+    D3D12DDI_VIDEO_ENCODER_CPU_RESOLVE_SUPPORT_FLAG_0120_NONE      = 0x0,
+    D3D12DDI_VIDEO_ENCODER_CPU_RESOLVE_SUPPORT_FLAG_0120_AVAILABLE = 0x1,
+} D3D12DDI_VIDEO_ENCODER_CPU_RESOLVE_SUPPORT_FLAGS_0120;
+```
+
 <a id="d3d12ddicaps-video-encoder-support-data-0083-0"></a>
 
 #### D3D12DDICAPS_VIDEO_ENCODER_SUPPORT_DATA_0083_0
@@ -1438,6 +1478,8 @@ typedef enum D3D12DDI_VIDEO_ENCODER_SUPPORT_FLAGS_0083_0
     D3D12DDI_VIDEO_ENCODER_SUPPORT_FLAG_0109_FRAME_PSNR_METADATA_AVAILABLE = 0x200000,
     D3D12DDI_VIDEO_ENCODER_SUPPORT_FLAG_0109_SUBREGIONS_PSNR_METADATA_AVAILABLE = 0x400000,
     D3D12DDI_VIDEO_ENCODER_SUPPORT_FLAG_0113_RATE_CONTROL_SPATIAL_ADAPTIVE_QP_AVAILABLE = 0x800000,
+    D3D12DDI_VIDEO_ENCODER_SUPPORT_FLAG_0114_INTRA_REFRESH_NO_SUBREGION_LAYOUT_CONSTRAINTS_AVAILABLE = 0x1000000,
+    D3D12DDI_VIDEO_ENCODER_SUPPORT_FLAG_0118_SUBREGION_NOTIFICATION_SEQUENTIAL_SIGNALING_AVAILABLE = 0x2000000,
 } D3D12DDI_VIDEO_ENCODER_SUPPORT_FLAGS_0083_0;
 ```
 
@@ -1660,6 +1702,7 @@ typedef enum D3D12DDI_VIDEO_ENCODER_HEAP_FLAGS_0080
     D3D12DDI_VIDEO_ENCODER_HEAP_FLAG_ALLOW_SUBREGION_NOTIFICATION_SINGLE_BUFFER_0104_0 = 0x2,
     D3D12DDI_VIDEO_ENCODER_HEAP_FLAG_ALLOW_DIRTY_REGIONS_0107_0 = 0x4,
     D3D12DDI_VIDEO_ENCODER_HEAP_FLAG_ALLOW_RATE_CONTROL_FRAME_ANALYSIS_0110_0 = 0x8,
+    D3D12DDI_VIDEO_ENCODER_HEAP_FLAG_ENABLE_SUBREGION_NOTIFICATION_SEQUENTIAL_SIGNALING_0118_0 = 0x10,
 } D3D12DDI_VIDEO_ENCODER_HEAP_FLAGS_0080;
 ```
 
@@ -1919,6 +1962,8 @@ typedef struct D3D12DDI_VIDEO_ENCODER_FRAME_ANALYSIS_0110_0
 
 ### Driver metadata and notification contracts
 
+<ins><!-- d3d12-review-inline:begin:video-encoding-controls:encode-fixes:11:modified:buffer-support -->For [`SUPPORT1`](video-encoding-controls.md#source-s02-046) and [`SUPPORT2`](video-encoding-controls.md#source-s08-016), the runtime checks the driver’s [subregion notification support flags](video-encoding-controls.md#source-s04-003). It clears both buffer mode flags and the sequential signaling flag unless the GPU supports 64-bit atomics, the core DDI is R8 build 111 ([`D3D12DDI_SUPPORTED_0111`](#d3d12ddi-supported-0111)) or later, and the kernel reports `DXGK_FEATURE_FENCE_SIGNAL_FROM_SWS_NODE` enabled for the adapter. This feature allows a software-scheduled node to signal a fence mid-buffer.<!-- d3d12-review-inline:end:video-encoding-controls:encode-fixes:11:modified:buffer-support --></ins>
+
 #### [Subregion notification](video-encoding-controls.md#family-subregionnotification) version constants
 
 <a id="d3d12ddi-major-version"></a>
@@ -2159,6 +2204,63 @@ typedef struct D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_OUTPUT_ARGUMENTS_0102_0
     D3D12DDI_VIDEO_ENCODER_ENCODE_OPERATION_METADATA_BUFFER_0080_2 ResolvedFramePSNRData;
     D3D12DDI_VIDEO_ENCODER_ENCODE_OPERATION_METADATA_BUFFER_0080_2 ResolvedSubregionsPSNRData;
 } D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_OUTPUT_ARGUMENTS_0102_0;
+```
+
+<a id="pfnd3d12ddi-video-encoder-resolve-output-metadata-cpu-0120"></a>
+
+#### PFND3D12DDI_VIDEO_ENCODER_RESOLVE_OUTPUT_METADATA_CPU_0120
+
+<ins><!-- d3d12-review-inline:begin:video-encoding:video621:2:authored:cpu-call -->The runtime calls this function for [`ID3D12VideoEncoder1::ResolveEncoderOutputMetadataCPU`](#resolve-encoder-output-metadata-cpu) after validation and a successful [capability query](#d3d12ddicaps-video-encoder-cpu-resolve-data-0120) reporting `D3D12DDI_VIDEO_ENCODER_CPU_RESOLVE_SUPPORT_FLAG_0120_AVAILABLE`. It can reuse the encoder’s cached result for the same effective resolution. The runtime translates the source buffer to a resource handle and passes the source offset and the application’s output pointers and byte sizes unchanged.<!-- d3d12-review-inline:end:video-encoding:video621:2:authored:cpu-call --></ins>
+
+```cpp
+typedef VOID (APIENTRY* PFND3D12DDI_VIDEO_ENCODER_RESOLVE_OUTPUT_METADATA_CPU_0120)(
+    D3D12DDI_HDEVICE hDrvDevice,
+    D3D12DDI_HVIDEOENCODER_0080 hDrvEncoder,
+    const D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_INPUT_ARGUMENTS_0120* pInputArguments,
+    const D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_ARGUMENTS_0120* pOutputArguments);
+```
+
+<a id="d3d12ddi-video-encoder-resolve-metadata-cpu-input-arguments-0120"></a>
+
+#### D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_INPUT_ARGUMENTS_0120
+
+```cpp
+typedef struct D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_INPUT_ARGUMENTS_0120
+{
+    D3D12DDI_VIDEO_ENCODER_PICTURE_RESOLUTION_DESC_0080          EncodedPictureEffectiveResolution;
+    D3D12DDI_HRESOURCE                                          hHWLayoutMetadata;
+    UINT64                                                      HWLayoutMetadataOffset;
+    D3D12DDI_VIDEO_ENCODER_OPTIONAL_METADATA_ENABLE_FLAGS_0102_0  OptionalMetadata;
+    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_0082_0           CodecConfiguration;
+} D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_INPUT_ARGUMENTS_0120;
+```
+
+<a id="d3d12ddi-video-encoder-resolve-metadata-cpu-output-arguments-0120"></a>
+
+#### D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_ARGUMENTS_0120
+
+```cpp
+typedef struct D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_ARGUMENTS_0120
+{
+    D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER_0120 ResolvedLayoutMetadata;
+    D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER_0120 OutputQPMap;
+    D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER_0120 OutputSATDMap;
+    D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER_0120 OutputBitAllocationMap;
+    D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER_0120 ResolvedFramePSNRData;
+    D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER_0120 ResolvedSubregionsPSNRData;
+} D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_ARGUMENTS_0120;
+```
+
+<a id="d3d12ddi-video-encoder-resolve-metadata-cpu-output-buffer-0120"></a>
+
+#### D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER_0120
+
+```cpp
+typedef struct D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER_0120
+{
+    _Field_size_bytes_opt_(ByteSize) void* pData;
+    UINT64 ByteSize;
+} D3D12DDI_VIDEO_ENCODER_RESOLVE_METADATA_CPU_OUTPUT_BUFFER_0120;
 ```
 
 <a id="d3d12ddi-video-encoder-output-metadata-0083-0"></a>
@@ -3567,6 +3669,8 @@ typedef enum D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAGS_0082_0
     D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_0100_0_PERSISTENT_RICE_ADAPTATION = 0x4000,
     D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_0100_0_CABAC_BYPASS_ALIGNMENT = 0x8000,
     D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_0100_0_SEPARATE_COLOUR_PLANE = 0x10000,
+    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_0115_TEMPORAL_MVP_ENABLED = 0x20000,
+    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAG_0115_STRONG_INTRA_SMOOTHING_ENABLED = 0x40000,
 } D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAGS_0082_0;
 ```
 
@@ -3678,6 +3782,10 @@ typedef enum D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAGS1_0100
     D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_0100_0_NONE = 0x0,
     D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_0100_0_SEPARATE_COLOUR_PLANE_SUPPORT = 0x1,
     D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_0100_0_SEPARATE_COLOUR_PLANE_REQUIRED = 0x2,
+    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_0115_TEMPORAL_MVP_ENABLED_SUPPORT = 0x4,
+    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_0115_TEMPORAL_MVP_ENABLED_REQUIRED = 0x8,
+    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_0115_STRONG_INTRA_SMOOTHING_ENABLED_SUPPORT = 0x10,
+    D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG1_0115_STRONG_INTRA_SMOOTHING_ENABLED_REQUIRED = 0x20,
 } D3D12DDI_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAGS1_0100_0;
 ```
 
@@ -3987,6 +4095,7 @@ typedef enum D3D12DDI_VIDEO_ENCODER_AV1_FEATURE_0095_FLAGS
     D3D12DDI_VIDEO_ENCODER_AV1_FEATURE_0095_FLAG_ALLOW_HIGH_PRECISION_MV = 0x800000,
     D3D12DDI_VIDEO_ENCODER_AV1_FEATURE_0095_FLAG_SKIP_MODE_PRESENT = 0x1000000,
     D3D12DDI_VIDEO_ENCODER_AV1_FEATURE_0095_FLAG_DELTA_LF_PARAMS = 0x2000000,
+    D3D12DDI_VIDEO_ENCODER_AV1_FEATURE_0115_FLAG_DISABLE_CDF_UPDATE_UNSUPPORTED = 0x4000000,
 } D3D12DDI_VIDEO_ENCODER_AV1_FEATURE_0095_FLAGS;
 ```
 

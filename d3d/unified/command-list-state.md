@@ -417,7 +417,7 @@ something well-defined).
 
 ### Suspending and resuming
 
-<ins><!-- d3d12-review-inline:begin:command-list-state:segments:0:authored:resume -->To [resume the same render pass](output-merger.md#suspend-and-resume) on another command list, call `BeginRenderPass` with `D3D12_RENDER_PASS_FLAG_RESUMING_PASS` and the same attachments and access declarations.<!-- d3d12-review-inline:end:command-list-state:segments:0:authored:resume --></ins>
+To [resume the same render pass](output-merger.md#suspend-and-resume) on another command list, call `BeginRenderPass` with `D3D12_RENDER_PASS_FLAG_RESUMING_PASS` and the same attachments and access declarations.
 
 <a id="indirect"></a>
 
@@ -482,7 +482,7 @@ The D3D12 runtime manages marker data by maintaining an internal copy whose life
 
 ## Driver state
 
-<ins><!-- d3d12-review-inline:begin:command-list-state:structure:3:authored:dynamic -->**See also:** [Dynamic PSO-derived state](#dynamic-state).<!-- d3d12-review-inline:end:command-list-state:structure:3:authored:dynamic --></ins>
+**See also:** [Dynamic PSO-derived state](#dynamic-state).
 
 To legally dynamically update the depth bias state after pipeline assignment, the assigned pipeline MUST have been created with `D3D12DDI_PIPELINE_STATE_FLAG_DYNAMIC_DEPTH_BIAS`. Likewise, to legally dynamically update the IB strip cut value, the assigned pipeline MUST have been created with `D3D12DDI_PIPELINE_STATE_FLAG_DYNAMIC_INDEX_BUFFER_STRIP_CUT`.
 

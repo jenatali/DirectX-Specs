@@ -59,6 +59,8 @@ in the decoded picture buffer (DPB). See [Video encoding](video-encoding.md#enco
 
 <ins><!-- d3d12-review-inline:begin:video-foundation:N-discovery:0:authored:migration-9c5305079ce5e2e7-0 -->Obtain `ID3D12VideoDevice` by calling `QueryInterface` on the D3D12 device. This interface derives directly from `IUnknown`. Use its [`CheckFeatureSupport`](#video-check-feature-support) method for `D3D12_FEATURE_VIDEO` selectors and video query structures. Use [`ID3D12Device::CheckFeatureSupport`](devices-and-capabilities.md#id3d12device-checkfeaturesupport) for core device features.<!-- d3d12-review-inline:end:video-foundation:N-discovery:0:authored:migration-9c5305079ce5e2e7-0 --></ins>
 
+<ins><!-- d3d12-review-inline:begin:video:video621:0:authored:acquisition -->If the runtime cannot initialize video support on the first request for a video interface, `QueryInterface` returns `E_NOINTERFACE`.<!-- d3d12-review-inline:end:video:video621:0:authored:acquisition --></ins>
+
 <ins><!-- d3d12-review-inline:begin:video-foundation:D160-family-availability:0:authored:migration-29ce7529301be73c-0 -->The common [command family availability query](#video-feature-area-support-api) reports decode, process and encode availability separately. Operation-specific capability queries determine support for each requested configuration.<!-- d3d12-review-inline:end:video-foundation:D160-family-availability:0:authored:migration-29ce7529301be73c-0 --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video:architecture:2:authored:lists -->See [Video command lists](execution.md#video-list-types) for the methods available on each command list type.<!-- d3d12-review-inline:end:video:architecture:2:authored:lists --></ins>
@@ -97,7 +99,7 @@ Gets information about the features that are supported by the current video driv
 
 #### Return values
 
-Returns **S\_OK** if successful; otherwise, returns **E\_INVALIDARG** if an unsupported data type is passed to the *pFeatureSupportData* parameter or a size mismatch is detected for the *FeatureSupportDataSize* parameter.
+<ins><!-- d3d12-review-inline:begin:video:video621:1:authored:results -->The method returns `S_OK` if the query succeeds, including when the result indicates no support. It returns `E_INVALIDARG` if `FeatureVideo` is unknown or `FeatureSupportDataSize` is not exactly the size of the structure for that selector. Individual queries can return other errors.<!-- d3d12-review-inline:end:video:video621:1:authored:results --></ins>
 
 <a id="other-video-queries"></a>
 
@@ -147,6 +149,12 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_FEATURE_AREA_SUPPORT
 
 <ins><!-- d3d12-review-inline:begin:video:destination-20261218:5:authored:revision -->[out] Whether the node supports the video encode command family.<!-- d3d12-review-inline:end:video:destination-20261218:5:authored:revision --></ins>
 
+<ins><!-- d3d12-review-inline:begin:video:video621:2:authored:access -->If the operating system denies access to the video encode engine, the runtime reports `FALSE` for `VideoEncodeSupport`.<!-- d3d12-review-inline:end:video:video621:2:authored:access --></ins>
+
+#### Queue support
+
+<ins><!-- d3d12-review-inline:begin:video:video621:3:authored:queues -->For each supported command family, the corresponding queue type supports predication and timestamp queries.<!-- d3d12-review-inline:end:video:video621:3:authored:queues --></ins>
+
 <a id="d3d12-feature-data-video-architecture"></a>
 
 ### D3D12_FEATURE_DATA_VIDEO_ARCHITECTURE
@@ -171,6 +179,8 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_ARCHITECTURE
 `IOCoherent`
 
 <ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:coherence -->[out] Indicates video I/O coherence. See [CPU/GPU access and heap properties](resources.md#cpu-access) and [Completion](execution.md#completion-lifetime).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:coherence --></ins>
+
+<ins><!-- d3d12-review-inline:begin:video:video621:4:authored:coherence -->On Windows systems with a native ARM or ARM64 processor, the runtime reports `FALSE` unless the driver successfully reports `TRUE` for video I/O coherence. On other systems the runtime reports `TRUE`.<!-- d3d12-review-inline:end:video:video621:4:authored:coherence --></ins>
 
 <a id="video-resource-contract"></a>
 
@@ -572,7 +582,7 @@ By reporting any video feature version, the driver must support the `pfnGetCaps`
 
 | Table | Member | DDI typedef |
 |---|---|---|
-| `D3D12DDI_DEVICE_FUNCS_VIDEO_0110` | `pfnGetCaps` | `PFND3D12DDI_VIDEO_GETCAPS` |
+| `D3D12DDI_DEVICE_FUNCS_VIDEO_0120` | `pfnGetCaps` | `PFND3D12DDI_VIDEO_GETCAPS` |
 
 ```cpp
 typedef HRESULT (APIENTRY *PFND3D12DDI_VIDEO_GETCAPS)(
@@ -609,11 +619,26 @@ typedef struct D3D12DDIARG_VIDEO_GETCAPS_0020
 } D3D12DDIARG_VIDEO_GETCAPS_0020;
 ```
 
+<ins><!-- d3d12-review-inline:begin:video:video621:5:authored:transport -->For video capability queries, the runtime sets `pInfo` to null. `pData` points to the structure selected by `Type`. `DataSize` is the size of that structure in bytes, excluding any storage addressed by its pointers.<!-- d3d12-review-inline:end:video:video621:5:authored:transport --></ins>
+
+<a id="d3d12ddicaps-type-video-architecture-data-0098"></a>
+
+### D3D12DDICAPS_TYPE_VIDEO_ARCHITECTURE_DATA_0098
+
+<ins><!-- d3d12-review-inline:begin:video:video621:6:authored:architecture -->The runtime uses `D3D12DDICAPS_TYPE_VIDEO_0098_ARCHITECTURE` (46) for [video architecture](#d3d12-feature-data-video-architecture) only on Windows ARM and ARM64 systems with video feature version `D3D12DDI_FEATURE_VERSION_VIDEO_0098_0` or later.<!-- d3d12-review-inline:end:video:video621:6:authored:architecture --></ins>
+
+```cpp
+typedef struct D3D12DDICAPS_TYPE_VIDEO_ARCHITECTURE_DATA_0098
+{
+    BOOL IOCoherent;
+} D3D12DDICAPS_TYPE_VIDEO_ARCHITECTURE_DATA_0098;
+```
+
 <a id="video-feature-area-support-driver"></a>
 
 ### D3D12DDI_VIDEO_FEATURE_AREA_SUPPORT_DATA_0053
 
-<ins><!-- d3d12-review-inline:begin:video-foundation:weekend-family-ddi-protocol:0 -->`D3D12DDICAPS_TYPE_VIDEO_0053_FEATURE_AREA_SUPPORT` (19) uses this payload with null `pInfo`, `pData` addressing the payload and `DataSize` equal to its `sizeof`, under the [video driver capability protocol](#pfnd3d12ddi_video_getcaps).<!-- d3d12-review-inline:end:video-foundation:weekend-family-ddi-protocol:0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-foundation:weekend-family-ddi-protocol:0 -->`D3D12DDICAPS_TYPE_VIDEO_0053_FEATURE_AREA_SUPPORT` (19) uses this payload under the [video driver capability protocol](#pfnd3d12ddi_video_getcaps).<!-- d3d12-review-inline:end:video-foundation:weekend-family-ddi-protocol:0 --></ins>
 
 ```cpp
 typedef struct D3D12DDI_VIDEO_FEATURE_AREA_SUPPORT_DATA_0053

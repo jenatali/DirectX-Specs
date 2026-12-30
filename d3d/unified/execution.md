@@ -1956,6 +1956,29 @@ Blt is deprecated and unused.
 | `pPresentHwQueues` | `PFND3D12DDI_PRESENT_0051` | [out, optional] Receives the hardware queues used for presentation. |
 
 
+<a id="ddi-present-private-data"></a>
+
+#### Resource presentation private data
+
+The driver calls `pfnGetResourcePresentPrivateDriverDataCb` in the [core runtime callback table](devices-and-capabilities.md#core-runtime-callbacks) to retrieve presentation data for a resource. It supplies the runtime device handle, a resource handle with a kernel resource, a writable buffer and its capacity in bytes.
+
+```cpp
+typedef struct _D3D12DDI_GETRESOURCEPRESENTPRIVATEDRIVERDATA
+{
+    HANDLE  hResource;
+    UINT PrivateDriverDataSize;
+    PVOID pPrivateDriverData;
+} D3D12DDI_GETRESOURCEPRESENTPRIVATEDRIVERDATA;
+```
+
+```cpp
+typedef _Check_return_ HRESULT (APIENTRY CALLBACK *PFND3D12DDI_GETRESOURCEPRESENTPRIVATEDRIVERDATA_CB_0125)(
+        _In_ HANDLE hDevice,
+        _Inout_ D3D12DDI_GETRESOURCEPRESENTPRIVATEDRIVERDATA*);
+```
+
+On success `PrivateDriverDataSize` receives the size returned by the kernel. If the buffer is too small, the callback returns `DXGI_ERROR_MORE_DATA` and writes the required size to `PrivateDriverDataSize`. A null argument block, a null buffer, zero capacity or a resource without a kernel handle results in `E_INVALIDARG`. On platforms without this service, the callback returns `DXGI_ERROR_UNSUPPORTED`.
+
 <a id="fence-driver-objects"></a>
 
 ### Fence driver objects and backing

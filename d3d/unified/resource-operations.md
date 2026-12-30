@@ -21,7 +21,7 @@ The [predication operation matrix](counters-queries-and-predication.md#predicati
 
 ### Access and synchronization
 
-See [Resource operation barriers](synchronization.md#resource-operation-barriers) for the required synchronization scopes, accesses, texture layouts and legacy resource states.
+See [Copy, clear, resolve and conversion barriers](synchronization.md#resource-operation-barriers) for the required synchronization scopes, accesses, texture layouts and legacy resource states.
 
 [Asynchronous commands](#async-commands) allow independent operations to overlap. The application must use enhanced barriers to order dependent copies, resolves, texture clears and fills when either command is asynchronous. It can use aggregate scopes that cover the required operations and accesses.
 
@@ -1738,6 +1738,8 @@ The runtime checks the resources, subresources, formats, sample counts and recta
 
 Feedback maps are transcoded to and from an application-usable format using `ResolveSubresourceRegion` with resolve modes `D3D12_RESOLVE_MODE_ENCODE_SAMPLER_FEEDBACK` and `D3D12_RESOLVE_MODE_DECODE_SAMPLER_FEEDBACK`.
 
+For both [enhanced barrier access and legacy resource state](synchronization.md#resource-operation-barriers), use `RESOLVE_SOURCE` for the input and `RESOLVE_DEST` for the output. The opaque feedback map is the input when decoding and the output when encoding.
+
 See [Sampler feedback map creation](resources.md#sampler-feedback-resources) for opaque formats, paired array sizes and initial contents.
 
 ##### Compatible transcode resources
@@ -3226,6 +3228,244 @@ typedef enum D3D12DDI_TILE_COPY_FLAGS
     D3D12DDI_TILE_COPY_FLAG_LINEAR_BUFFER_TO_SWIZZLED_TILED_RESOURCE = 0x2,
     D3D12DDI_TILE_COPY_FLAG_SWIZZLED_TILED_RESOURCE_TO_LINEAR_BUFFER = 0x4,
 } D3D12DDI_TILE_COPY_FLAGS;
+```
+
+<a id="ddi-async-commands"></a>
+
+### Native asynchronous commands
+
+When the runtime selects the [native implementation](#async-commands), it uses `D3D12DDI_TABLE_TYPE_0114_ASYNC_COMMANDS` (feature version 1, core DDI `0114` or later). The [fallback](#async-runtime-fallback) bypasses these entries. The driver records the operations below using the driver command list handle.
+
+| Driver entry | API operation |
+|---|---|
+| `pfnCopyBufferRegions` | [CopyBufferRegions](#copybufferregions) |
+| `pfnCopyTextureRegions` | [CopyTextureRegions](#copytextureregions) |
+| `pfnCopyResources` | [CopyResources](#copyresources) |
+| `pfnCopyTilesAsync` | [CopyTilesAsync](#copytilesasync) |
+| `pfnResolveSubresourceRegionAsync` | [ResolveSubresourceRegionAsync](#resolvesubresourceregionasync) |
+| `pfnResolveQueryDataAsync` | [ResolveQueryDataAsync](counters-queries-and-predication.md#resolvequerydataasync) |
+| `pfnClearBoundDepthStencilView` | [ClearBoundDepthStencilView](#clearbounddepthstencilview) |
+| `pfnClearBoundRenderTargetViews` | [ClearBoundRenderTargetViews](#clearboundrendertargetviews) |
+| `pfnClearTextureSubresources` | [ClearTextureSubresources](#cleartexturesubresources) |
+| `pfnFillBuffers` | [FillBuffers](#fillbuffers) |
+
+#### Copy arguments
+
+For buffer copies the runtime pairs `pDests[i]` with `pSources[i]` and supplies the byte count in `pSizes[i]`. For texture copies it expands each API description into source and destination placements and a list of regions. A buffer endpoint uses the placed footprint. A texture endpoint identifies the texture subresource.
+
+```cpp
+typedef struct D3D12DDI_TEXTURE_COPY_REGION
+{
+    UINT DstOffsetX;
+    UINT DstOffsetY;
+    UINT DstOffsetZ;
+    CONST D3D12DDI_BOX* pSrcBox;
+} D3D12DDI_TEXTURE_COPY_REGION;
+
+typedef struct D3D12DDI_TEXTURE_COPY_DESC
+{
+    D3D12DDIARG_BUFFER_PLACEMENT DstBufferPlacement;
+    D3D12DDIARG_PLACED_RESOURCE DstPlacedResource;
+    D3D12DDIARG_BUFFER_PLACEMENT SrcBufferPlacement;
+    D3D12DDIARG_PLACED_RESOURCE SrcPlacedResource;
+    UINT NumRegions;
+    const D3D12DDI_TEXTURE_COPY_REGION *pRegions;
+} D3D12DDI_TEXTURE_COPY_DESC;
+```
+
+```cpp
+typedef VOID ( APIENTRY* PFND3D12DDI_COPY_BUFFER_REGIONS )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    UINT NumRegions,
+    _In_reads_(NumRegions) CONST D3D12DDIARG_BUFFER_PLACEMENT *pDests,
+    _In_reads_(NumRegions) CONST D3D12DDIARG_BUFFER_PLACEMENT *pSources,
+    _In_reads_(NumRegions) const UINT64 *pSizes
+);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_COPY_TEXTURE_REGIONS )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    UINT NumCopyDescs,
+    _In_reads_(NumCopyDescs) const D3D12DDI_TEXTURE_COPY_DESC* pCopyDescs
+);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_COPY_RESOURCES )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    UINT NumSourceDestPairs,
+    _In_reads_(NumSourceDestPairs) D3D12DDI_HRESOURCE* phDestResources,
+    _In_reads_(NumSourceDestPairs) D3D12DDI_HRESOURCE* phSourceResources
+);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_COPY_TILES_ASYNC )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    D3D12DDI_HRESOURCE hTiledResource,
+    const D3D12DDI_TILED_RESOURCE_COORDINATE* pTileRegionStartCoordinate,
+    const D3D12DDI_TILE_REGION_SIZE* pTileRegionSize,
+    D3D12DDI_HRESOURCE hBuffer,
+    UINT64 BufferOffset,
+    D3D12DDI_TILE_COPY_FLAGS Flags
+);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_RESOLVE_SUBRESOURCE_REGION_ASYNC )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    D3D12DDI_HRESOURCE hDestResource,
+    UINT DestSubresource,
+    UINT DestX,
+    UINT DestY,
+    D3D12DDI_HRESOURCE hSourceResource,
+    UINT SourceSubresource,
+    const D3D12DDI_RECT* pSourceRect,
+    DXGI_FORMAT Format,
+    D3D12DDI_RESOLVE_MODE ResolveMode
+);
+```
+
+#### Clear and fill arguments
+
+The driver clamps regions of a bound depth/stencil clear to the dimensions of the subresource. `front` and `back` are relative to the view’s first array slice. For bound render targets, the bits of `RenderTargetMask` select the corresponding entries in the clear value and region arrays. For texture clears and buffer fills, the runtime passes the requested `Format` to the driver, including `DXGI_FORMAT_UNKNOWN`.
+
+```cpp
+typedef struct D3D12DDI_CLEAR_DATA
+{
+    union
+    {
+        FLOAT Floats[4];
+        UINT Uints[4];
+        INT Sints[4];
+        BYTE Bytes[16];
+    };
+} D3D12DDI_CLEAR_DATA;
+
+typedef enum D3D12DDI_CLEAR_FLAGS
+{
+    D3D12DDI_CLEAR_FLAG_DEPTH = 0x01,
+    D3D12DDI_CLEAR_FLAG_STENCIL = 0x02,
+} D3D12DDI_CLEAR_FLAGS;
+
+typedef struct D3D12DDI_CLEAR_TEXTURE_DESC
+{
+    D3D12DDI_HRESOURCE hTexture;
+    UINT SubresourceIndex;
+    D3D12DDI_CLEAR_DATA ClearValue;
+    DXGI_FORMAT Format;
+    const D3D12DDI_BOX *pRegion;
+} D3D12DDI_CLEAR_TEXTURE_DESC;
+
+typedef struct D3D12DDI_FILL_BUFFER_DESC
+{
+    D3D12DDI_HRESOURCE hBuffer;
+    UINT64 Offset;
+    D3D12DDI_CLEAR_DATA FillValue;
+    DXGI_FORMAT Format;
+    UINT RawPatternSizeInBytes;
+    UINT RepeatCount;
+} D3D12DDI_FILL_BUFFER_DESC;
+```
+
+```cpp
+typedef VOID ( APIENTRY* PFND3D12DDI_CLEAR_BOUND_DEPTH_STENCIL_VIEW )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    D3D12DDI_CLEAR_FLAGS ClearFlags,
+    FLOAT Depth,
+    UINT8 Stencil,
+    UINT NumRegions,
+    _In_reads_opt_(NumRegions) const D3D12DDI_BOX* pRegions
+);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_CLEAR_BOUND_RENDER_TARGET_VIEWS )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    UINT RenderTargetMask,
+    _In_reads_(8) const D3D12DDI_CLEAR_DATA *pClearValues,
+    _In_reads_opt_(8) const UINT *pNumRegions,
+    _In_reads_opt_(8) const D3D12DDI_BOX * const* ppRegions
+);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_CLEAR_TEXTURE_SUBRESOURCES )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    UINT NumClearDescs,
+    _In_reads_(NumClearDescs) const D3D12DDI_CLEAR_TEXTURE_DESC *pClearDescs
+);
+
+typedef VOID ( APIENTRY* PFND3D12DDI_FILL_BUFFERS )(
+    D3D12DDI_HCOMMANDLIST hDrvCommandList,
+    UINT NumFillDescs,
+    _In_reads_(NumFillDescs) const D3D12DDI_FILL_BUFFER_DESC *pFillDescs
+);
+```
+
+#### Asynchronous command table
+
+See [PFND3D12DDI_RESOLVE_QUERY_DATA_ASYNC](counters-queries-and-predication.md#ddi-async-query) for the query resolve entry.
+
+```cpp
+typedef struct D3D12DDI_ASYNC_COMMANDS_FUNCS_0114
+{
+    PFND3D12DDI_COPY_BUFFER_REGIONS pfnCopyBufferRegions;
+    PFND3D12DDI_COPY_TEXTURE_REGIONS pfnCopyTextureRegions;
+    PFND3D12DDI_COPY_RESOURCES pfnCopyResources;
+    PFND3D12DDI_COPY_TILES_ASYNC pfnCopyTilesAsync;
+    PFND3D12DDI_RESOLVE_SUBRESOURCE_REGION_ASYNC pfnResolveSubresourceRegionAsync;
+    PFND3D12DDI_RESOLVE_QUERY_DATA_ASYNC pfnResolveQueryDataAsync;
+    PFND3D12DDI_CLEAR_BOUND_DEPTH_STENCIL_VIEW pfnClearBoundDepthStencilView;
+    PFND3D12DDI_CLEAR_BOUND_RENDER_TARGET_VIEWS pfnClearBoundRenderTargetViews;
+    PFND3D12DDI_CLEAR_TEXTURE_SUBRESOURCES pfnClearTextureSubresources;
+    PFND3D12DDI_FILL_BUFFERS pfnFillBuffers;
+} D3D12DDI_ASYNC_COMMANDS_FUNCS_0114;
+```
+
+<a id="ddi-matrix-conversion"></a>
+
+### Matrix layout conversion DDIs
+
+The runtime uses `D3D12DDI_TABLE_TYPE_0115_LINEAR_ALGEBRA` for [matrix layout conversion](#matrix-layout-conversion) on devices with tier 1.0 support and an enabled conversion table. Versions 2 through 5 of the feature use the same table on core DDI `0115` or later. The [capability query layouts](devices-and-capabilities.md#ddi-linear-algebra) vary by feature version.
+
+| Driver entry | API operation |
+|---|---|
+| `pfnGetLinearAlgebraMatrixConversionDestinationInfo` | [GetLinearAlgebraMatrixConversionDestinationInfo](#getlinearalgebramatrixconversiondestinationinfo) |
+| `pfnConvertLinearAlgebraMatrix` | [ConvertLinearAlgebraMatrix](#convertlinearalgebramatrix) |
+
+For the destination query, the driver uses the supplied layout, stride, dimensions and data type to write the required byte count to `pDesc->DestSize`. For conversion, `pDesc` points to `DescCount` descriptions. Each `DataDesc` supplies the GPU virtual addresses of the destination and source matrices.
+
+```cpp
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO_0115 {
+    UINT DestSize;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_LAYOUT_0115  DestLayout;
+    UINT DestStride;
+    UINT NumRows;
+    UINT NumColumns;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 DestDataType;
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO_0115;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_DATA_0115 {
+    D3D12DDI_GPU_VIRTUAL_ADDRESS  DestVA;
+    D3D12DDI_GPU_VIRTUAL_ADDRESS  SrcVA;
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_DATA_0115;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_SRC_INFO_0115 {
+    UINT SrcSize;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 SrcDataType;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_LAYOUT_0115  SrcLayout;
+    UINT SrcStride;
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_SRC_INFO_0115;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_INFO_0115 {
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO_0115 DestInfo;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_SRC_INFO_0115 SrcInfo;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_DATA_0115 DataDesc;
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_INFO_0115;
+```
+
+```cpp
+typedef void ( APIENTRY* PFND3D12DDI_GET_LINEAR_ALGEBRA_MATRIX_CONVERSION_DESTINATION_INFO_0115 )( D3D12DDI_HDEVICE, D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO_0115* pDesc );
+
+typedef void ( APIENTRY* PFND3D12DDI_CONVERT_LINEAR_ALGEBRA_MATRIX_0115 )( D3D12DDI_HCOMMANDLIST, const D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONVERSION_INFO_0115* pDesc, UINT DescCount );
+```
+
+```cpp
+typedef struct D3D12DDI_LINEAR_ALGEBRA_FUNCS_0115
+{
+    PFND3D12DDI_GET_LINEAR_ALGEBRA_MATRIX_CONVERSION_DESTINATION_INFO_0115  pfnGetLinearAlgebraMatrixConversionDestinationInfo;
+    PFND3D12DDI_CONVERT_LINEAR_ALGEBRA_MATRIX_0115 pfnConvertLinearAlgebraMatrix;
+} D3D12DDI_LINEAR_ALGEBRA_FUNCS_0115;
 ```
 
 <a id="driver-callbacks"></a>

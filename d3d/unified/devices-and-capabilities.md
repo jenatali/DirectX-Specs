@@ -215,7 +215,6 @@ Retrieves the interface specified by `riid` from the class specified by `rclsid`
 | `CLSID_D3D12DeviceRemovedExtendedData` | [`ID3D12DeviceRemovedExtendedDataSettings`](diagnostics.md#dred-settings) |
 | `CLSID_D3D12SDKConfiguration` | [`ID3D12SDKConfiguration`](#id3d12sdkconfiguration-setsdkversion) |
 | `CLSID_D3D12DeviceFactory` | [`ID3D12DeviceFactory`](#independent-devices) |
-| `CLSID_D3D12DSRDeviceFactory` | `ID3D12DSRDeviceFactory` |
 | `CLSID_D3D12StateObjectFactory` | [`ID3D12StateObjectDatabaseFactory`](state-object-databases-and-identity.md#database-factory) |
 | `CLSID_D3D12RuntimeValidationControl` | [`ID3D12RuntimeValidationControl`](diagnostics.md#api-id3d12runtimevalidationcontrol-disablefailuresfromstrictervalidationinapplocalruntime) |
 | `CLSID_D3D12ApplicationIdentity` | [`ID3D12ApplicationIdentity`](state-object-databases-and-identity.md#id3d12applicationidentity-setapplicationidentity) |
@@ -3133,7 +3132,7 @@ typedef struct D3D12_FEATURE_DATA_SHADERCACHE_ABI_SUPPORT
 
 ##### Remarks
 
-If the driver does not support shader caching feature version `D3D12DDI_FEATURE_VERSION_SHADERCACHE_0114_0` or later, `ID3D12Device::CheckFeatureSupport` returns `E_FAIL` for an otherwise valid `D3D12_FEATURE_SHADER_CACHE_ABI_SUPPORT` query.
+If the runtime and driver have not negotiated the [required shader caching version](shader-delivery-and-caching.md#cache-support), `ID3D12Device::CheckFeatureSupport` returns `E_FAIL` for an otherwise valid `D3D12_FEATURE_SHADER_CACHE_ABI_SUPPORT` query without querying the driver.
 
 See [compiler and driver version domains](offline-compilation.md#version-domains).
 
@@ -3796,6 +3795,10 @@ The runtime supplies `hRTAdapter`, its adapter callback table and writable adapt
 
 The adapter callback table includes `pfnQueryAdapterInfoCb`, which the driver can use with `hRTAdapter` to query adapter information from the display miniport driver.
 
+To query a fix in the D3D12 runtime, the driver calls `pfnQueryAdapterInfoCb2` with `hRTAdapter` and a `D3DDDICB_QUERYADAPTERINFO2` whose `QueryType` is `D3DDDI_QUERYADAPTERTYPE_RUNTIMEBUGFIX`. The driver points `pPrivateDriverData` at a `D3DDDICB_QUERYADAPTERTYPE_RUNTIMEBUGFIX` structure, sets `BugfixFeature` to the fix to query and supplies the buffer size in bytes in `PrivateDriverDataSize`. The runtime writes `TRUE` to `Present` for `D3DDDI_BUGFIX_FEATURE_D3D12_SWIZZLE_FAST_PATH_5_HORIZONTAL_BITS` and `FALSE` for an unrecognized fix. The callback returns `S_OK` in either case.
+
+For this query, the callback returns `HRESULT_FROM_WIN32(ERROR_INSUFFICIENT_BUFFER)` if `PrivateDriverDataSize` is smaller than `sizeof(D3DDDICB_QUERYADAPTERTYPE_RUNTIMEBUGFIX)`. If the size is sufficient but `pPrivateDriverData` is null, it returns `E_INVALIDARG`.
+
 OpenAdapter12 precedes selection of the device DDI version.
 
 ```cpp
@@ -3956,21 +3959,32 @@ The table lists the latest query payload layouts. `DataSize` is `sizeof` the lis
 | `OPTIONS_0090` | 1077 | — | [`D3D12DDI_OPTIONS_DATA_0090`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3d12umddi/ns-d3d12umddi-d3d12ddi_options_data_0090) |
 | `OPTIONS_0091` | 1078 | — | [`D3D12DDI_OPTIONS_DATA_0091`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3d12umddi/ns-d3d12umddi-d3d12ddi_options_data_0091) |
 | `OPTIONS_0093` | 1079 | — | `D3D12DDI_OPTIONS_DATA_0093` |
-| `OPTIONS_0098` | 1080 | — | `D3D12DDI_OPTIONS_DATA_0098` |
-| `OPTIONS_0101` | 1081 | — | `D3D12DDI_OPTIONS_DATA_0101` |
+| `OPTIONS_0098` | 1080 | — | [`D3D12DDI_OPTIONS_DATA_0098`](resources.md#ddi-heap-capabilities) |
+| `OPTIONS_0101` | 1081 | — | [`D3D12DDI_OPTIONS_DATA_0101`](resources.md#ddi-heap-capabilities) |
 | `OPTIONS_0102` | 1082 | — | `D3D12DDI_OPTIONS_DATA_0102` |
 | `D3D12DDI_FEATURE_D3D12_PREDICATION_106` | 1084 | — | `D3D12DDI_FEATURE_DATA_PREDICATION_106` |
-| `D3D12DDI_FEATURE_PLACED_RESOURCE_SUPPORT_INFO_106` | 1085 | — | `D3D12DDI_FEATURE_DATA_PLACED_RESOURCE_SUPPORT_INFO_106` |
+| `D3D12DDI_FEATURE_PLACED_RESOURCE_SUPPORT_INFO_106` | 1085 | — | [`D3D12DDI_FEATURE_DATA_PLACED_RESOURCE_SUPPORT_INFO_106`](resources.md#ddi-heap-capabilities) |
 | `D3D12DDI_FEATURE_HARDWARE_COPY_106` | 1086 | — | `D3D12DDI_FEATURE_DATA_HARDWARE_COPY_106` |
 | `OPTIONS_0109` | 1087 | — | [`D3D12DDI_OPTIONS_DATA_0109`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3d12umddi/ns-d3d12umddi-d3d12ddi_options_data_0109) |
 | `OPTIONS_0110` | 1088 | — | [`D3D12DDI_OPTIONS_DATA_0110`](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3d12umddi/ns-d3d12umddi-d3d12ddi_options_data_0110) |
 | `TIGHT_ALIGNMENT_TIER_0111` | 1089 | — | [`D3D12DDI_TIGHT_ALIGNMENT_TIER_DATA_0111`](resources.md#tight-alignment-driver-support) |
+| `GUID_TEXTURE_LAYOUT_TIER_0111` | 1090 | — | [`D3D12DDI_GUID_TEXTURE_LAYOUT_TIER_DATA_0111`](resources.md#ddi-guid-layouts) |
 | `SHADER_MODEL_6_8_OPTIONS_0110` | 1091 | — | `D3D12DDI_SHADER_MODEL_6_8_OPTIONS_0110` |
 | `0112_NATIVE_FENCE_SUPPORT` | 1093 | — | `D3D12DDICAPS_NATIVE_FENCE_SUPPORT_DATA_0112` |
 | `D3D12DDI_APPLICATION_SPECIFIC_DRIVER_STATE_113` | 1094 | — | `D3D12DDI_FEATURE_DATA_APPLICATION_SPECIFIC_DRIVER_STATE_113` |
 | `OPTIONS_0118` | 1095 | — | `D3D12DDI_OPTIONS_DATA_0118` |
+| `GUID_TEXTURE_LAYOUT_GUID_SUPPORT_0118` | 1097 | — | [`D3D12DDI_GUID_TEXTURE_LAYOUT_GUID_SUPPORT_DATA_0118`](resources.md#ddi-guid-layouts) |
+| `PARTIAL_GRAPHICS_PROGRAMS` | 1099 | — | [`D3D12DDI_OPTIONS_DATA_PARTIAL_GRAPHICS_PROGRAMS`](state-objects.md#ddi-partial-programs) |
+| `D3D12DDI_CAPS_TYPE_DUMP_FILE` | 1103 | — | [`D3D12DDI_FEATURE_DATA_DUMP_FILE_0121`](diagnostics.md#d3d12ddi_feature_data_dump_file_0121) |
+| `VARIABLE_GROUPSHARED_LIMITS` | 1104 | — | [`D3D12DDI_VARIABLE_GROUPSHARED_LIMITS_DATA`](#ddi-groupshared-limits) |
 | `OPTIONS_0122` | 1105 | — | [`D3D12DDI_OPTIONS_DATA_0122`](#d3d12ddi_options_data_0122) |
+| `DEBUG_BREAK` | 1106 | — | [`D3D12DDI_FEATURE_DATA_DEBUG_BREAK_0122`](diagnostics.md#d3d12ddi_feature_data_debug_break_0122) |
+| `OPTIONS_UAV_OF_DEPTH_STENCIL` | 1108 | — | [`D3D12DDI_D3D12_OPTIONS_DATA_UAV_OF_DEPTH_STENCIL`](formats.md#ddi-depth-uav) |
+| `LINEAR_ALGEBRA_TIER` | 1110 | — | [`D3D12DDI_LINEAR_ALGEBRA_TIER_0115`](#ddi-linear-algebra) |
+| `LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT` | 1111 | — | [`D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_4`](#ddi-linear-algebra-operations) |
 | `0126_FENCE_BARRIERS_SUPPORT` | 1113 | — | [`D3D12DDICAPS_FENCE_BARRIERS_SUPPORT_DATA_0126`](execution.md#ddi-fence-barrier-support) |
+| `LINEAR_ALGEBRA_OPERATION_ENUMERATION` | 1114 | — | [`D3D12DDI_LINEAR_ALGEBRA_OPERATION_ENUMERATION_0115_3`](#ddi-linear-algebra-enumeration) |
+| `LINEAR_ALGEBRA_QUERY_FORMS` | 1115 | — | [`D3D12DDI_LINEAR_ALGEBRA_QUERY_FORMS_0115_2`](#ddi-linear-algebra) |
 | `0128_HARDWARE_SCHEDULING_EXTENDED_LOG_SUPPORT` | 1116 | — | [`D3D12DDICAPS_HARDWARE_SCHEDULING_EXTENDED_LOG_SUPPORT_DATA_0128`](execution.md#ddi-extended-log-support) |
 
 <a id="driver-responsibilities"></a>
@@ -4136,6 +4150,403 @@ typedef struct D3D12DDI_OPTIONS_DATA_0122
 | `Max1DDispatchMeshSize` | [Mesh dispatch X limit](#d3d12_feature_data_d3d12_options22) |
 | `ViewCreationByteOffsetSupported` | [Byte-offset view support](binding.md#byte-offset-view-support), including the [DDI dimension and SRV/UAV representations](binding.md#driver-byte-offset-views). The runtime maps this report to `CreateByteOffsetViewsSupported`. Support requires negotiated DDI revision 122 or later. |
 
+<a id="ddi-groupshared-limits"></a>
+
+##### Variable groupshared memory limits
+
+Starting with core DDI `0122`, the driver reports the maximum number of bytes of `groupshared` memory per thread group separately for compute, amplification and mesh shaders. The runtime applies the [stage minimums and rounding rules](#d3d12_feature_data_variable_groupshared_limits) to the three results.
+
+```cpp
+typedef struct D3D12DDI_VARIABLE_GROUPSHARED_LIMITS_DATA
+{
+    UINT MaxGroupSharedMemoryPerGroupCS;
+    UINT MaxGroupSharedMemoryPerGroupAS;
+    UINT MaxGroupSharedMemoryPerGroupMS;
+} D3D12DDI_VARIABLE_GROUPSHARED_LIMITS_DATA;
+```
+
+<a id="ddi-linear-algebra"></a>
+
+##### Linear algebra capabilities
+
+Starting with core DDI `0115`, the runtime queries the [linear algebra tier](#d3d12_feature_data_linear_algebra_support) before negotiating the extended feature. A failed tier query indicates no support. The [matrix conversion table](resource-operations.md#ddi-matrix-conversion) and the operation queries have separate version requirements.
+
+```cpp
+typedef enum D3D12DDI_LINEAR_ALGEBRA_TIER_0115
+{
+    D3D12DDI_LINEAR_ALGEBRA_TIER_NOT_SUPPORTED = 0x00,
+    D3D12DDI_LINEAR_ALGEBRA_TIER_1_0 = 0x10,
+} D3D12DDI_LINEAR_ALGEBRA_TIER_0115;
+```
+
+For a supported tier and feature version 3 or later, the driver reports the available query forms for each operation. `GRANULAR` selects a query for one configuration. `ENUMERATION` supplies a list of supported configurations. If both are available, the runtime uses the granular form for individual support queries. If only enumeration is available, it derives support from the enumerated entries.
+
+```cpp
+typedef enum D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAGS_0115_2
+{
+    D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAG_NONE = 0x0,
+    D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAG_GRANULAR = 0x1,
+    D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAG_ENUMERATION = 0x2,
+} D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAGS_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_QUERY_FORMS_0115_2
+{
+    D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAGS_0115_2 MatrixConstruction;
+    D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAGS_0115_2 WaveMatrixMultiply;
+    D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAGS_0115_2 ThreadGroupMatrixMultiply;
+    D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAGS_0115_2 ThreadVectorMatrixMultiply;
+    D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAGS_0115_2 ThreadOuterProduct;
+    D3D12DDI_LINEAR_ALGEBRA_QUERY_FORM_FLAGS_0115_2 AtomicAccumulateStore;
+} D3D12DDI_LINEAR_ALGEBRA_QUERY_FORMS_0115_2;
+```
+
+If the query for supported forms fails, the runtime disables linear algebra support. Unknown form bits or a missing query form for matrix construction, wave matrix multiplication or thread vector-matrix multiplication cause device creation to fail.
+
+###### Query layouts by feature version
+
+| Feature version | Operation support | Operation enumeration |
+|---|---|---|
+| 3 | `D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_2` | `D3D12DDI_LINEAR_ALGEBRA_OPERATION_ENUMERATION_0115_2` |
+| 4 | `D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_3` | `D3D12DDI_LINEAR_ALGEBRA_OPERATION_ENUMERATION_0115_3` |
+| 5 | `D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_4` | `D3D12DDI_LINEAR_ALGEBRA_OPERATION_ENUMERATION_0115_3` |
+
+```cpp
+typedef enum D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 {
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_NONE = 0,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_SINT16 = 2,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_UINT16 = 3,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_SINT32 = 4,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_UINT32 = 5,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_FLOAT16 = 7,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_FLOAT32 = 8,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_SINT8 = 18,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_UINT8 = 19,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_FLOAT8_E4M3FN = 20,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_FLOAT8_E5M2 = 21,
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_BFLOAT16 = 22
+} D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115;
+
+typedef enum D3D12DDI_LINEAR_ALGEBRA_MATRIX_LAYOUT_0115 {
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_LAYOUT_ROW_MAJOR,
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_LAYOUT_COLUMN_MAJOR,
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_LAYOUT_MUL_OPTIMAL,
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_LAYOUT_OUTER_PRODUCT_OPTIMAL
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_LAYOUT_0115;
+
+typedef enum D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115
+{
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115_MATRIX_CONSTRUCTION,
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115_WAVE_MATRIX_MULTIPLY,
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115_THREADGROUP_MATRIX_MULTIPLY,
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115_THREAD_VECTOR_MATRIX_MULTIPLY,
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115_THREAD_OUTER_PRODUCT,
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115_ATOMIC_ACCUMULATE_STORE,
+} D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115;
+
+typedef enum D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS_0115
+{
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAG_NONE = 0,
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAG_SUPPORTED = 1,
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAG_EMULATED_INPUTS = 2,
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAG_EMULATED_OUTPUTS = 4,
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAG_TRANSPOSE = 8,
+} D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS_0115;
+```
+
+<a id="ddi-linear-algebra-operations"></a>
+
+###### Operation support
+
+`OperationType` selects the active member of the [operation support query](#d3d12_feature_data_linear_algebra_matrix_operation_support). The runtime supplies the operation inputs and the driver fills the corresponding support fields. The thread vector-matrix, outer product and atomic accumulation payloads are common to all three layouts.
+
+```cpp
+typedef struct D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_INPUTS_0115
+{
+    UINT WaveSize;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 MatrixAComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 MatrixBComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 AccumulatorComponentType;
+} D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_INPUTS_0115;
+```
+
+```cpp
+typedef struct D3D12DDI_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_SUPPORT_0115
+{
+    // Inputs
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 VectorInputType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 MatrixInputType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 BiasInputType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 VectorResultType;
+
+    // Outputs
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS_0115 SupportFlags;
+} D3D12DDI_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_SUPPORT_0115;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_THREAD_OUTER_PRODUCT_SUPPORT_0115
+{
+    // Inputs
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 InputComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 ResultComponentType;
+
+    // Outputs
+    BOOL Supported;
+} D3D12DDI_LINEAR_ALGEBRA_THREAD_OUTER_PRODUCT_SUPPORT_0115;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_ATOMIC_ACCUMULATE_STORE_SUPPORT_0115
+{
+    // Inputs
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 ComponentType;
+
+    // Outputs
+    BOOL RWByteAddressBufferSupported;
+    BOOL GroupSharedSupported;
+} D3D12DDI_LINEAR_ALGEBRA_ATOMIC_ACCUMULATE_STORE_SUPPORT_0115;
+```
+
+Version 3 uses a three-dimensional shape for construction. The runtime sets `N` to zero for matrix A, `M` to zero for matrix B and `K` to zero for the accumulator. The driver reports thread group multiplication support with a range of group sizes. The requested size must be within the range and a multiple of the nonzero minimum.
+
+```cpp
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_SHAPE_0115_2
+{
+    UINT M;  // Rows in matrix A
+    UINT K;  // Columns in matrix A / Rows in matrix B
+    UINT N;  // Columns in matrix B
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_SHAPE_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SUPPORT_0115_2
+{
+    // Inputs
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 ComponentType;
+    UINT WaveSize;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SHAPE_0115_2 Shape;
+
+    // Outputs
+    BOOL Supported;
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SUPPORT_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_SUPPORT_0115_2
+{
+    // Inputs
+    D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_INPUTS_0115 Inputs;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SHAPE_0115_2 Shape;
+
+    // Outputs
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS_0115 SupportFlags;
+} D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_SUPPORT_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_SUPPORT_0115_2
+{
+    // Inputs
+    D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_INPUTS_0115 WaveInputs;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SHAPE_0115_2 Shape;
+
+    // Outputs
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS_0115 SupportFlags;
+    UINT MinThreadGroupSize;
+    UINT MaxThreadGroupSize;
+    UINT PreferredThreadGroupSize;
+} D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_SUPPORT_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_2
+{
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115 OperationType;
+    union
+    {
+        D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SUPPORT_0115_2 MatrixConstruction;
+        D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_SUPPORT_0115_2 WaveMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_SUPPORT_0115_2 ThreadGroupMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_SUPPORT_0115 ThreadVectorMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_OUTER_PRODUCT_SUPPORT_0115 ThreadOuterProductSupport;
+        D3D12DDI_LINEAR_ALGEBRA_ATOMIC_ACCUMULATE_STORE_SUPPORT_0115 AccumulateStore;
+    };
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_2;
+```
+
+Version 4 specifies the matrix use and scope explicitly for construction. Version 5 also supplies the requested thread group size to the driver for thread group multiplication, instead of deriving support from a size range.
+
+```cpp
+typedef enum D3D12DDI_LINEAR_ALGEBRA_MATRIX_USE_0115_3
+{
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_USE_A = 0,
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_USE_B = 1,
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_USE_ACCUMULATOR = 2,
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_USE_0115_3;
+
+typedef enum D3D12DDI_LINEAR_ALGEBRA_MATRIX_SCOPE_0115_3
+{
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SCOPE_THREAD = 0,
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SCOPE_WAVE = 1,
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SCOPE_THREADGROUP = 2,
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_SCOPE_0115_3;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SHAPE_0115_3
+{
+    UINT M;
+    UINT N;
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SHAPE_0115_3;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SUPPORT_0115_3
+{
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 ComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_USE_0115_3 Use;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SCOPE_0115_3 Scope;
+    UINT WaveSize;
+    UINT ThreadGroupSize;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SHAPE_0115_3 Shape;
+    BOOL Supported;
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SUPPORT_0115_3;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_3
+{
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115 OperationType;
+    union
+    {
+        D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SUPPORT_0115_3 MatrixConstruction;
+        D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_SUPPORT_0115_2 WaveMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_SUPPORT_0115_2 ThreadGroupMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_SUPPORT_0115 ThreadVectorMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_OUTER_PRODUCT_SUPPORT_0115 ThreadOuterProductSupport;
+        D3D12DDI_LINEAR_ALGEBRA_ATOMIC_ACCUMULATE_STORE_SUPPORT_0115 AccumulateStore;
+    };
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_3;
+```
+
+```cpp
+typedef struct D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_SUPPORT_0115_4
+{
+    // Inputs
+    D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_INPUTS_0115 WaveInputs;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SHAPE_0115_2 Shape;
+    UINT ThreadGroupSize;
+
+    // Outputs
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS_0115 SupportFlags;
+} D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_SUPPORT_0115_4;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_4
+{
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115 OperationType;
+    union
+    {
+        D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SUPPORT_0115_3 MatrixConstruction;
+        D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_SUPPORT_0115_2 WaveMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_SUPPORT_0115_4 ThreadGroupMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_SUPPORT_0115 ThreadVectorMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_OUTER_PRODUCT_SUPPORT_0115 ThreadOuterProductSupport;
+        D3D12DDI_LINEAR_ALGEBRA_ATOMIC_ACCUMULATE_STORE_SUPPORT_0115 AccumulateStore;
+    };
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_OPERATION_SUPPORT_0115_4;
+```
+
+<a id="ddi-linear-algebra-enumeration"></a>
+
+###### Operation enumeration
+
+For each operation with nonzero query form flags, the runtime requests the entry count and then supplies storage for that many entries. `OperationType` selects the array in the union. A failed call, a zero count or a changed count on the second call leaves no cached entries for that operation. The runtime uses the cached results for [operation enumeration](#d3d12_feature_data_linear_algebra_operation_enumeration).
+
+```cpp
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_ENUMERATION_ENTRY_0115_2
+{
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 ComponentType;
+    UINT MinWaveSize;
+    UINT MaxWaveSize;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SHAPE_0115_2 Shape;
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_ENUMERATION_ENTRY_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2
+{
+    UINT MinWaveSize;
+    UINT MaxWaveSize;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 MatrixAComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 MatrixBComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 AccumulatorComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS_0115 SupportFlags;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SHAPE_0115_2 Shape;
+} D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2
+{
+    UINT MinWaveSize;
+    UINT MaxWaveSize;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 MatrixAComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 MatrixBComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 AccumulatorComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS_0115 SupportFlags;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SHAPE_0115_2 Shape;
+    UINT MinThreadGroupSize;
+    UINT MaxThreadGroupSize;
+    UINT PreferredThreadGroupSize;
+} D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2
+{
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 VectorInputType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 MatrixInputType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 BiasInputType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 VectorResultType;
+    D3D12DDI_LINEAR_ALGEBRA_MULTIPLICATION_SUPPORT_FLAGS_0115 SupportFlags;
+} D3D12DDI_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_THREAD_OUTER_PRODUCT_ENUMERATION_ENTRY_0115_2
+{
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 InputComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 ResultComponentType;
+} D3D12DDI_LINEAR_ALGEBRA_THREAD_OUTER_PRODUCT_ENUMERATION_ENTRY_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_ATOMIC_ACCUMULATE_STORE_ENUMERATION_ENTRY_0115_2
+{
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 ComponentType;
+    BOOL RWByteAddressBufferSupported;
+    BOOL GroupSharedSupported;
+} D3D12DDI_LINEAR_ALGEBRA_ATOMIC_ACCUMULATE_STORE_ENUMERATION_ENTRY_0115_2;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_OPERATION_ENUMERATION_0115_2
+{
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115 OperationType;
+    UINT NumEntries;
+    union
+    {
+        D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_ENUMERATION_ENTRY_0115_2 *MatrixConstruction;
+        D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2 *WaveMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2  *ThreadGroupMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2 *ThreadVectorMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_OUTER_PRODUCT_ENUMERATION_ENTRY_0115_2 *ThreadOuterProduct;
+        D3D12DDI_LINEAR_ALGEBRA_ATOMIC_ACCUMULATE_STORE_ENUMERATION_ENTRY_0115_2 *AccumulateStore;
+    };
+} D3D12DDI_LINEAR_ALGEBRA_OPERATION_ENUMERATION_0115_2;
+```
+
+For version 3 the runtime expands each construction entry into the three matrix uses at both wave and thread group scope. It uses the `M` and `K` dimensions for A, `K` and `N` for B, and `M` and `N` for the accumulator. Versions 4 and 5 specify the use and scope in each construction entry.
+
+```cpp
+typedef struct D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_ENUMERATION_ENTRY_0115_3
+{
+    D3D12DDI_LINEAR_ALGEBRA_DATATYPE_0115 ComponentType;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_USE_0115_3 Use;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_SCOPE_0115_3 Scope;
+    UINT MinWaveSize;
+    UINT MaxWaveSize;
+    UINT MinThreadGroupSize;
+    UINT MaxThreadGroupSize;
+    D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_SHAPE_0115_3 Shape;
+} D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_ENUMERATION_ENTRY_0115_3;
+
+typedef struct D3D12DDI_LINEAR_ALGEBRA_OPERATION_ENUMERATION_0115_3
+{
+    D3D12DDI_LINEAR_ALGEBRA_OPERATION_TYPE_0115 OperationType;
+    UINT NumEntries;
+    union
+    {
+        D3D12DDI_LINEAR_ALGEBRA_MATRIX_CONSTRUCTION_ENUMERATION_ENTRY_0115_3 *MatrixConstruction;
+        D3D12DDI_LINEAR_ALGEBRA_WAVE_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2 *WaveMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREADGROUP_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2 *ThreadGroupMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_VECTOR_MATRIX_MULTIPLY_ENUMERATION_ENTRY_0115_2 *ThreadVectorMatrixMultiply;
+        D3D12DDI_LINEAR_ALGEBRA_THREAD_OUTER_PRODUCT_ENUMERATION_ENTRY_0115_2 *ThreadOuterProduct;
+        D3D12DDI_LINEAR_ALGEBRA_ATOMIC_ACCUMULATE_STORE_ENUMERATION_ENTRY_0115_2 *AccumulateStore;
+    };
+} D3D12DDI_LINEAR_ALGEBRA_OPERATION_ENUMERATION_0115_3;
+```
+
 <a id="device-storage"></a>
 
 #### Private device storage
@@ -4218,6 +4629,7 @@ typedef struct D3D12DDIARG_CREATEDEVICE_0109
         CONST struct D3D12DDI_CORELAYER_DEVICECALLBACKS_0062* p12UMCallbacks_0062;
         CONST struct D3D12DDI_CORELAYER_DEVICECALLBACKS_0112* p12UMCallbacks_0112;
         CONST struct D3D12DDI_CORELAYER_DEVICECALLBACKS_0116* p12UMCallbacks_0116;
+        CONST struct D3D12DDI_CORELAYER_DEVICECALLBACKS_0125* p12UMCallbacks_0125;
     };
     D3D12DDI_CREATE_DEVICE_FLAGS Flags;
     D3D12DDI_GPU_VIRTUAL_ADDRESS_RANGE* pReserveRanges;
@@ -4416,6 +4828,13 @@ typedef enum D3D12DDI_FEATURE_0020
     D3D12DDI_FEATURE_0043_RENDER_PASS = 10,
     D3D12DDI_FEATURE_0054_DOWNLEVEL_SUPPORT = 11,
     D3D12DDI_FEATURE_0076_PIN_RESOURCES = 12,
+    D3D12DDI_FEATURE_0115_LINEAR_ALGEBRA = 15,
+    D3D12DDI_FEATURE_0114_ASYNC_COMMANDS = 17,
+    D3D12DDI_FEATURE_0118_GUID_TEXTURE_LAYOUT = 19,
+    D3D12DDI_FEATURE_0119_CPU_QUERY_RESOLVE = 20,
+    D3D12DDI_FEATURE_0121_DUMP_FILE = 22,
+    D3D12DDI_FEATURE_0121_USER_DEFINED_ANNOTATION = 23,
+    D3D12DDI_FEATURE_0126_DRIVER_REPORTED_MESSAGES = 32,
 } D3D12DDI_FEATURE_0020;
 ```
 
@@ -4556,6 +4975,72 @@ Installs the runtime callback table identified by `Table` for an enabled feature
 [in] Size of the runtime callback table, in bytes.
 
 
+
+<a id="core-runtime-callbacks"></a>
+
+#### Core runtime callbacks
+
+The runtime supplies the core callback table through the `p12UMCallbacks` union in [device creation](#device-creation). The runtime sets `pfnCreatePagingQueueCb` and `pfnDestroyPagingQueueCb` to null.
+
+```cpp
+typedef struct D3D12DDI_CORELAYER_DEVICECALLBACKS_0126
+{
+    PFND3D12DDI_SETERROR_CB pfnSetErrorCb;
+    PFND3D12DDI_SETCOMMANDLISTERROR_CB pfnSetCommandListErrorCb;
+    PFND3D12DDI_SETCOMMANDLISTDDITABLE_CB pfnSetCommandListDDITableCb;
+    // KM callbacks for 12
+    PFND3D12DDI_CREATECONTEXT_CB pfnCreateContextCb;
+#if D3D_UMD_INTERFACE_VERSION >= D3D_UMD_INTERFACE_VERSION_WDDM2_0
+    PFND3D12DDI_CREATECONTEXTVIRTUAL_CB pfnCreateContextVirtualCb;
+#else
+    void* pfnReservedCreateContextVirtualCb;
+#endif
+    PFND3D12DDI_DESTROYCONTEXT_CB pfnDestroyContextCb;
+#if D3D_UMD_INTERFACE_VERSION >= D3D_UMD_INTERFACE_VERSION_WDDM2_0
+    PFND3D12DDI_CREATEPAGINGQUEUE_CB pfnCreatePagingQueueCb;
+    PFND3D12DDI_DESTROYPAGINGQUEUE_CB pfnDestroyPagingQueueCb;
+    PFND3D12DDI_MAKERESIDENT_CB pfnMakeResidentCb;
+    PFND3D12DDI_EVICT_CB pfnEvictCb;
+    PFND3D12DDI_RECLAIMALLOCATIONS2_CB  pfnReclaimAllocations2Cb;
+    PFND3D12DDI_OFFERALLOCATIONS_CB pfnOfferAllocationsCb;
+#else
+    void* pfnReservedCreatePagingQueueCb;
+    void* pfnReservedDestroyPagingQueueCb;
+    void* pfnReservedMakeResidentCb;
+    void* pfnReservedEvictCb;
+    void* pfnReservedReclaimAllocations2Cb;
+    void* pfnReservedOfferAllocationsCb;
+#endif
+    PFND3D12DDI_ALLOCATE_CB_0022 pfnAllocateCb;
+    PFND3D12DDI_DEALLOCATE_CB_0022 pfnDeallocateCb;
+#if D3D_UMD_INTERFACE_VERSION >= D3D_UMD_INTERFACE_VERSION_WDDM2_5
+    PFND3D12DDI_CREATESCHEDULINGGROUPCONTEXT_CB_0050 pfnCreateSchedulingGroupContextCb;
+    PFND3D12DDI_CREATESCHEDULINGGROUPCONTEXTVIRTUAL_CB_0050 pfnCreateSchedulingGroupContextVirtualCb;
+    PFND3D12DDI_CREATEHWQUEUE_CB_0050 pfnCreateHwQueueCb;
+#else
+    void* pfnReservedCreateSchedulingGroupContextCb;
+    void* pfnReservedCreateSchedulingGroupContextVirtualCb;
+    void* pfnReservedCreateHwQueueCb;
+#endif
+    PFND3D12DDI_QUEUEPROCESSINGWORK_CB_0062 pfnQueueBackgroundProcessingWorkCb;
+    PFND3D12DDI_CREATENATIVEFENCE_CB_0112 pfnCreateNativeFenceCb;
+    PFND3D12DDI_OPENNATIVEFENCE_CB_0116 pfnOpenNativeFenceCb;
+#if D3D_UMD_INTERFACE_VERSION >= D3D_UMD_INTERFACE_VERSION_WDDM3_2
+    PFND3D12DDI_CREATEHWQUEUEFORUSERMODESUBMISSION_CB_0123 pfnCreateHwQueueForUserModeSubmissionCb;
+    PFND3D12DDI_CONNECTDOORBELL_CB_0123 pfnConnectDoorbellCb;
+    PFND3D12DDI_RESIZERINGBUFFER_CB_0123 pfnResizeRingBufferCb;
+    PFND3D12DDI_NOTIFYWORKSUBMISSION_CB_0123 pfnNotifyWorkSubmissionCb;
+#else
+    void* pfnReservedCreateHwQueueForUserModeSubmissionCb;
+    void* pfnReservedConnectDoorbellCb;
+    void* pfnReservedResizeRingBufferCb;
+    void* pfnReservedNotifyWorkSubmissionCb;
+#endif
+    PFND3D12DDI_GETRESOURCEPRESENTPRIVATEDRIVERDATA_CB_0125  pfnGetResourcePresentPrivateDriverDataCb;
+    PFND3D12DDI_REPORTMESSAGE_CB_0126 pfnReportMessageCb;
+    PFND3D12DDI_QUERYOBJECTIDENTITY_CB_0126 pfnQueryObjectIdentityCb;
+} D3D12DDI_CORELAYER_DEVICECALLBACKS_0126;
+```
 
 <a id="callback-storage"></a>
 

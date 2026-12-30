@@ -506,7 +506,7 @@ During an invocation, the driver may insert UAV barriers needed to synchronize t
 
 ### Current slot associations
 
-The six device entries are in `D3D12DDI_DEVICE_FUNCS_CORE_0119`. The two recording entries in `D3D12DDI_COMMAND_LIST_FUNCS_3D_0124` use the `_0052` signatures.
+The six device entries are in `D3D12DDI_DEVICE_FUNCS_CORE_0121`. The two recording entries in `D3D12DDI_COMMAND_LIST_FUNCS_3D_0124` use the `_0052` signatures.
 
 | Member | Signature | API and driver contract |
 | --- | --- | --- |

@@ -2286,7 +2286,7 @@ The build, postbuild info, and copy DDIs do not participate in [runtime bypass](
 | `D3D12DDI_COMMAND_LIST_FUNCS_3D_0124::pfnBuildRaytracingAccelerationStructure` | `PFND3D12DDI_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_0054` | [BuildRaytracingAccelerationStructure](#buildraytracingaccelerationstructure) |
 | `D3D12DDI_COMMAND_LIST_FUNCS_3D_0124::pfnEmitRaytracingAccelerationStructurePostbuildInfo` | `PFND3D12DDI_EMIT_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_0054` | [EmitRaytracingAccelerationStructurePostbuildInfo](#emitraytracingaccelerationstructurepostbuildinfo) |
 | `D3D12DDI_COMMAND_LIST_FUNCS_3D_0124::pfnCopyRaytracingAccelerationStructure` | `PFND3D12DDI_COPY_RAYTRACING_ACCELERATION_STRUCTURE_0054` | [CopyRaytracingAccelerationStructure](#copyraytracingaccelerationstructure) |
-| `D3D12DDI_DEVICE_FUNCS_CORE_0119::pfnGetRaytracingAccelerationStructurePrebuildInfo` | `PFND3D12DDI_GET_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO_0054` | [GetRaytracingAccelerationStructurePrebuildInfo](#getraytracingaccelerationstructureprebuildinfo) |
+| `D3D12DDI_DEVICE_FUNCS_CORE_0121::pfnGetRaytracingAccelerationStructurePrebuildInfo` | `PFND3D12DDI_GET_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO_0054` | [GetRaytracingAccelerationStructurePrebuildInfo](#getraytracingaccelerationstructureprebuildinfo) |
 
 The driver consumes all CPU descs during the DDI and
 copies any CPU values it needs afterward. This includes the outer argument,

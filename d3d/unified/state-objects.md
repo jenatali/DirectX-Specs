@@ -300,8 +300,8 @@ Value                           | Subobject payload
 `D3D12_STATE_SUBOBJECT_TYPE_VIEW_INSTANCING` | [D3D12_VIEW_INSTANCING_DESC](pipeline-state.md#d3d12_view_instancing_desc).
 `D3D12_STATE_SUBOBJECT_TYPE_GENERIC_PROGRAM` | Generic program definition subobject. See [D3D12_GENERIC_PROGRAM_DESC](#d3d12_generic_program_desc).
 `D3D12_STATE_SUBOBJECT_TYPE_DEPTH_STENCIL2` | [D3D12_DEPTH_STENCIL_DESC2](pipeline-state.md#d3d12_depth_stencil_desc2).
-`D3D12_STATE_SUBOBJECT_TYPE_GLOBAL_SERIALIZED_ROOT_SIGNATURE` | [D3D12_GLOBAL_SERIALIZED_ROOT_SIGNATURE](state-object-databases-and-identity.md#d3d12_global_serialized_root_signature).
-`D3D12_STATE_SUBOBJECT_TYPE_LOCAL_SERIALIZED_ROOT_SIGNATURE` | [D3D12_LOCAL_SERIALIZED_ROOT_SIGNATURE](state-object-databases-and-identity.md#d3d12_local_serialized_root_signature).
+`D3D12_STATE_SUBOBJECT_TYPE_GLOBAL_SERIALIZED_ROOT_SIGNATURE` | [D3D12_GLOBAL_SERIALIZED_ROOT_SIGNATURE](state-object-databases-and-identity.md#d3d12_global_serialized_root_signature). Used for [offline compilation](offline-compilation.md#input-ownership) and [database storage](state-object-databases-and-identity.md#storage-only-forms).
+`D3D12_STATE_SUBOBJECT_TYPE_LOCAL_SERIALIZED_ROOT_SIGNATURE` | [D3D12_LOCAL_SERIALIZED_ROOT_SIGNATURE](state-object-databases-and-identity.md#d3d12_local_serialized_root_signature). Used for [offline compilation](offline-compilation.md#input-ownership) and [database storage](state-object-databases-and-identity.md#storage-only-forms).
 `D3D12_STATE_SUBOBJECT_TYPE_COMPILER_EXISTING_COLLECTION` | [D3D12_COMPILER_EXISTING_COLLECTION_DESC](offline-compilation.md#d3d12_compiler_existing_collection_desc). Used only for offline compilation. A compiler collection is not valid input to device state object creation.
 `D3D12_STATE_SUBOBJECT_TYPE_EXISTING_COLLECTION_BY_KEY` | [D3D12_EXISTING_COLLECTION_BY_KEY_DESC](state-object-databases-and-identity.md#d3d12_existing_collection_by_key_desc). Used only for [database storage](state-object-databases-and-identity.md#storage-only-forms). It is not valid input to device `CreateStateObject`.
 `D3D12_STATE_SUBOBJECT_TYPE_PARTIAL_GRAPHICS_PROGRAM` | [D3D12_PARTIAL_GRAPHICS_PROGRAM_DESC](#d3d12_partial_graphics_program_desc).
@@ -2006,6 +2006,8 @@ subobjects in the DXIL library that it gets).
 
 During state object creation, the runtime resolves defaults and overrides and passes the driver explicit lists of [associated subobjects](#export-summaries).
 
+For both creation and incremental addition, the runtime counts only the input layout elements that match the generic program's vertex shader input signature. If none match, the runtime omits the input layout subobject and its association with the program. It likewise omits a stream output subobject with zero entries and its association. The subobject and association counts passed to the driver reflect these omissions.
+
 <a id="d3d12ddi_state_subobject_0054"></a>
 
 ### D3D12DDI_STATE_SUBOBJECT_0054
@@ -2065,6 +2067,13 @@ typedef enum D3D12DDI_STATE_SUBOBJECT_TYPE
     // 27 is unused
     D3D12DDI_STATE_SUBOBJECT_TYPE_VIEW_INSTANCING = 28, // D3D12DDI_VIEW_INSTANCING_DESC
     D3D12DDI_STATE_SUBOBJECT_TYPE_GENERIC_PROGRAM = 29, // D3D12DDI_GENERIC_PROGRAM_DESC_0108
+    D3D12DDI_STATE_SUBOBJECT_TYPE_GLOBAL_SERIALIZED_ROOT_SIGNATURE = 30, // Offline compiler only
+    D3D12DDI_STATE_SUBOBJECT_TYPE_LOCAL_SERIALIZED_ROOT_SIGNATURE = 31, // Offline compiler only
+    D3D12DDI_STATE_SUBOBJECT_TYPE_PARTIAL_GRAPHICS_PROGRAM = 37,
+    D3D12DDI_STATE_SUBOBJECT_TYPE_OUTPUT_LINKAGE_SIGNATURE = 38,
+    D3D12DDI_STATE_SUBOBJECT_TYPE_PRERASTERIZATION_OUTPUT_LINKAGE_SIGNATURE = 39,
+    D3D12DDI_STATE_SUBOBJECT_TYPE_PRERASTERIZATION_SHADERS_PARTIAL_PROGRAM_FIELDS = 40,
+    D3D12DDI_STATE_SUBOBJECT_TYPE_PIXEL_SHADER_PARTIAL_PROGRAM_FIELDS = 41,
 
     // DDI only objects
     D3D12DDI_STATE_SUBOBJECT_TYPE_SHADER_EXPORT_SUMMARY = 0x100000, // D3D12DDI_FUNCTION_SUMMARY_0054
@@ -2107,12 +2116,20 @@ typedef enum D3D12DDI_STATE_OBJECT_FLAGS
     D3D12DDI_STATE_OBJECT_FLAG_ALLOW_LOCAL_DEPENDENCIES_ON_EXTERNAL_DEFINITIONS = 0x1,
     D3D12DDI_STATE_OBJECT_FLAG_ALLOW_EXTERNAL_DEPENDENCIES_ON_LOCAL_DEFINITIONS = 0x2,
     D3D12DDI_STATE_OBJECT_FLAG_ALLOW_STATE_OBJECT_ADDITIONS = 0x4,
+    D3D12DDI_STATE_OBJECT_FLAG_FULL_SPECIALIZATION = 0x8,
+    D3D12DDI_STATE_OBJECT_FLAG_DEBUG_BREAK_ALWAYS_BREAK = 0x80,
+    D3D12DDI_STATE_OBJECT_FLAG_DEBUG_BREAK_FORCE_NOP = 0x100,
+    D3D12DDI_STATE_OBJECT_FLAG_PREFER_MINIMAL_LINK = 0x200,
+    D3D12DDI_STATE_OBJECT_FLAG_PREFER_MINIMAL_LINK_BACKGROUND_SPECIALIZE = 0x400,
+    D3D12DDI_STATE_OBJECT_FLAG_RAYQUERY_ALLOW_OPACITY_MICROMAPS_ON_PRE_SM69_SHADERS_0127  = 0x800,
 } D3D12DDI_STATE_OBJECT_FLAGS;
 ```
 
 <a id="d3d12ddi_state_object_config_0054"></a>
 
 #### D3D12DDI_STATE_OBJECT_CONFIG_0054
+
+The [state object flags](#d3d12_state_object_flags) apply to `D3D12DDI_STATE_OBJECT_CONFIG_0054`. The runtime omits the pre-6.9 RayQuery opacity micromap flag for drivers that predate support for that opt-in.
 
 ```cpp
 typedef struct D3D12DDI_STATE_OBJECT_CONFIG_0054
@@ -2298,6 +2315,111 @@ typedef struct D3D12DDI_GENERIC_PROGRAM_DESC_0108
 } D3D12DDI_GENERIC_PROGRAM_DESC_0108;
 ```
 
+<a id="ddi-partial-programs"></a>
+
+### Partial graphics programs in the driver
+
+Starting with core DDI `0122`, the runtime queries `D3D12DDICAPS_TYPE_PARTIAL_GRAPHICS_PROGRAMS` for the [partial graphics program tier](#d3d12_feature_data_partial_graphics_programs). If the query fails, the runtime reports no support.
+
+```cpp
+typedef enum D3D12DDI_PARTIAL_GRAPHICS_PROGRAMS_TIER
+{
+    D3D12DDI_PARTIAL_GRAPHICS_PROGRAMS_TIER_NOT_SUPPORTED = 0,
+    D3D12DDI_PARTIAL_GRAPHICS_PROGRAMS_TIER_1_0 = 10,
+} D3D12DDI_PARTIAL_GRAPHICS_PROGRAMS_TIER;
+
+typedef struct D3D12DDI_OPTIONS_DATA_PARTIAL_GRAPHICS_PROGRAMS
+{
+    D3D12DDI_PARTIAL_GRAPHICS_PROGRAMS_TIER PartialGraphicsProgramsTier;
+} D3D12DDI_OPTIONS_DATA_PARTIAL_GRAPHICS_PROGRAMS;
+```
+
+#### Partial program description
+
+The driver receives the [partial graphics program](#d3d12_partial_graphics_program_desc) with the shader export names in `pExports` and the resolved driver subobjects in `pSubobjects`. `ProgramType` selects the pre-rasterization or pixel shader portion.
+
+```cpp
+typedef enum D3D12DDI_PARTIAL_GRAPHICS_PROGRAM_TYPE
+{
+    D3D12DDI_PARTIAL_GRAPHICS_PROGRAM_TYPE_NONE,
+    D3D12DDI_PARTIAL_GRAPHICS_PROGRAM_TYPE_PRERASTERIZATION_SHADER,
+    D3D12DDI_PARTIAL_GRAPHICS_PROGRAM_TYPE_PIXEL_SHADER,
+} D3D12DDI_PARTIAL_GRAPHICS_PROGRAM_TYPE;
+
+typedef struct D3D12DDI_PARTIAL_GRAPHICS_PROGRAM_DESC_0121
+{
+    LPCWSTR ProgramName;
+    UINT NumExports;
+    LPCWSTR* pExports;
+    UINT NumSubobjects;
+    const D3D12DDI_STATE_SUBOBJECT_0054* const* pSubobjects;
+    D3D12DDI_PARTIAL_GRAPHICS_PROGRAM_TYPE ProgramType;
+} D3D12DDI_PARTIAL_GRAPHICS_PROGRAM_DESC_0121;
+```
+
+#### Linkage signatures
+
+For the [pre-rasterization partial program](#pre-rasterization-shaders-partial-program), the runtime orders the output linkage elements by the last pre-rasterization shader’s output signature. Each element identifies a semantic and the range of components consumed by the pixel shader.
+
+```cpp
+typedef struct D3D12DDI_OUTPUT_LINKAGE_ELEMENT_DESC_0121
+{
+    LPCSTR SemanticName;
+    UINT SemanticIndex;
+    BYTE StartComponent;
+    BYTE ComponentCount;
+} D3D12DDI_OUTPUT_LINKAGE_ELEMENT_DESC_0121;
+
+typedef struct D3D12DDI_OUTPUT_LINKAGE_SIGNATURE_DESC_0121
+{
+    const D3D12DDI_OUTPUT_LINKAGE_ELEMENT_DESC_0121* pOutputLinkageElementDescs;
+    UINT NumElements;
+} D3D12DDI_OUTPUT_LINKAGE_SIGNATURE_DESC_0121;
+```
+
+For the [pixel shader partial program](#pixel-shader-partial-program), the runtime translates each semantic name and index to a register in the pixel shader input signature. `RegisterMask` selects `ComponentCount` consecutive components starting at `StartComponent` relative to the first component of that signature element.
+
+```cpp
+typedef struct D3D12DDI_PRERASTERIZATION_OUTPUT_LINKAGE_ELEMENT_DESC_0121
+{
+    UINT RegisterIndex;
+    BYTE RegisterMask;
+} D3D12DDI_PRERASTERIZATION_OUTPUT_LINKAGE_ELEMENT_DESC_0121;
+
+typedef struct D3D12DDI_PRERASTERIZATION_OUTPUT_LINKAGE_SIGNATURE_DESC_0121
+{
+    const D3D12DDI_PRERASTERIZATION_OUTPUT_LINKAGE_ELEMENT_DESC_0121* pOutputLinkageElementDescs;
+    UINT NumElements;
+} D3D12DDI_PRERASTERIZATION_OUTPUT_LINKAGE_SIGNATURE_DESC_0121;
+```
+
+#### State fixed at compilation and supplied at link time
+
+See [pre-rasterization shader fields](#d3d12_prerasterization_shaders_partial_program_fields_desc) and [pixel shader fields](#d3d12_pixel_shader_partial_program_fields_desc).
+
+```cpp
+typedef struct D3D12DDI_PRERASTERIZATION_SHADERS_PARTIAL_PROGRAM_FIELDS_0121
+{
+    BOOL ExcludePS;
+    BOOL LateLinkInputLayoutSubobject;
+} D3D12DDI_PRERASTERIZATION_SHADERS_PARTIAL_PROGRAM_FIELDS_0121;
+
+typedef struct D3D12DDI_PIXEL_SHADER_PARTIAL_PROGRAM_FIELDS_0121
+{
+    D3D12DDI_LINE_RASTERIZATION_MODE LineRasterizationMode;
+    UINT ForcedSampleCount;
+    BOOL AlphaToCoverageEnable;
+    BOOL DualSourceBlendEnable;
+    BOOL LateLinkRasterizerSubobject;
+    BOOL LateLinkBlendSubobject;
+    BOOL LateLinkSampleMaskSubobject;
+    BOOL LateLinkSampleDescSubobject;
+    BOOL LateLinkDepthStencilFormatSubobject;
+    BOOL LateLinkRenderTargetFormatSubobject;
+    BOOL LateLinkDepthStencilSubobject;
+} D3D12DDI_PIXEL_SHADER_PARTIAL_PROGRAM_FIELDS_0121;
+```
+
 <a id="export-summaries"></a>
 
 ### Resolved export summaries and link validation
@@ -2423,7 +2545,7 @@ components in them) are reused across runs of an application.
 ### Device DDI table membership
 
 
-`D3D12DDI_DEVICE_FUNCS_CORE_0119` contains the following entries:
+`D3D12DDI_DEVICE_FUNCS_CORE_0121` contains the following entries:
 
 | Member | Signature | Contract |
 | --- | --- | --- |

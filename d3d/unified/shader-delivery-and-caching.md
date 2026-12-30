@@ -23,6 +23,8 @@ shader lookup during pipeline state or state object creation.
 [`D3D12_FEATURE_DATA_SHADERCACHE_ABI_SUPPORT`](devices-and-capabilities.md#d3d12_feature_data_shadercache_abi_support)
 reports the ABI range used for [database compatibility](runtime-cache-discovery.md#compatibility).
 
+On Windows, both the shader cache ABI query and [explicit PSDB support](#explicit-psdbs) require the runtime and driver to negotiate shader caching version `D3D12DDI_FEATURE_VERSION_SHADERCACHE_0114_0` or later.
+
 <a id="d3d12-shader-cache-support-flags"></a>
 
 ### D3D12_SHADER_CACHE_SUPPORT_FLAGS
@@ -88,7 +90,7 @@ typedef struct D3D12_FEATURE_DATA_EXPLICIT_PSDBS {
 
 `ExplicitPsdbsSupported`
 
-[out] `TRUE` if the driver supports Advanced Shader Delivery and the runtime supports explicit PSDBs. Returns `FALSE` on non-Win32 platforms.
+[out] On Windows, the runtime writes `TRUE` if the [negotiated shader caching version](#cache-support) supports explicit PSDBs. Otherwise, including on non-Win32 platforms, it writes `FALSE`. An otherwise valid query returns `S_OK` in either case.
 
 To open a `FILE` or `REGISTERED` session or select any
 non-null session for precompiled lookup, the application must also configure an
@@ -1539,7 +1541,7 @@ typedef void ( APIENTRY* PFND3D12DDI_IMPLICITSHADERCACHECONTROL_0080 )(
 
 When processing `IMPLICIT_DRIVER_MANAGED` requests from [`ShaderCacheControl`](#id3d12device9-shadercachecontrol), the runtime calls `pfnImplicitShaderCacheControl` if the driver reports `DriverManagedShaderCachePresent`. These requests are hints that the driver may act on.
 
-If the driver reports true for `DriverManagedShaderCachePresent`, then the driver should also provide a non-null function for `D3D12DDI_DEVICE_FUNCS_CORE_0119::pfnImplicitShaderCacheControl`.
+If the driver reports true for `DriverManagedShaderCachePresent`, then the driver should also provide a non-null function for `D3D12DDI_DEVICE_FUNCS_CORE_0121::pfnImplicitShaderCacheControl`.
 
 During device initialization, the runtime can notify the driver that the cache is already disabled.
 
@@ -1548,7 +1550,7 @@ During device initialization, the runtime can notify the driver that the cache i
 
 ### Pipeline library device function slots
 
-| `D3D12DDI_DEVICE_FUNCS_CORE_0119` slot | Published signature |
+| `D3D12DDI_DEVICE_FUNCS_CORE_0121` slot | Published signature |
 |---|---|
 | `pfnCalcPrivatePipelineLibrarySize` | [`PFND3D12DDI_CALC_PRIVATE_PIPELINE_LIBRARY_SIZE_0010`](#ddi-pfnd3d12ddi-calc-private-pipeline-library-size-0010) |
 | `pfnCreatePipelineLibrary` | [`PFND3D12DDI_CREATE_PIPELINE_LIBRARY_0010`](#ddi-pfnd3d12ddi-create-pipeline-library-0010) |

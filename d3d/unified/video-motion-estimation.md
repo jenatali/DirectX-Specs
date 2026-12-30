@@ -793,7 +793,7 @@ The pixel height of the texture that the motion estimation operation was perform
 
 ## Driver reference
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:46:authored:revision -->`D3D12DDI_DEVICE_FUNCS_VIDEO_0110` contains the private size, creation and destruction slots for [`CreateVideoMotionEstimator`](#motion-create-estimator) and [`CreateVideoMotionVectorHeap`](#motion-create-heap):
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:46:authored:revision -->`D3D12DDI_DEVICE_FUNCS_VIDEO_0120` contains the private size, creation and destruction slots for [`CreateVideoMotionEstimator`](#motion-create-estimator) and [`CreateVideoMotionVectorHeap`](#motion-create-heap):
 `pfnCalcPrivateVideoMotionEstimatorSize`, `pfnCreateVideoMotionEstimator`,
 `pfnDestroyVideoMotionEstimator`, `pfnCalcPrivateVideoMotionVectorHeapSize`,
 `pfnCreateVideoMotionVectorHeap`, and `pfnDestroyVideoMotionVectorHeap`.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:46:authored:revision --></ins>

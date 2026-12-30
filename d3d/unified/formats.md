@@ -1926,6 +1926,20 @@ Index 0 always contains the fixed index bit for subset 0. Partition order goes f
 
 Driver support for [format list casting](#cast-lists) is reported via `RelaxedFormatCastingSupported` in `D3D12DDI_OPTIONS_DATA_0090` when `GetCaps` is called with `D3D12DDICAPS_TYPE_OPTIONS_0090`. This query is available starting with DDI version 0090.
 
+<a id="ddi-depth-uav"></a>
+
+### Depth/stencil UAV support
+
+Starting with core DDI `0122`, the runtime queries `D3D12DDICAPS_TYPE_OPTIONS_UAV_OF_DEPTH_STENCIL`. The driver reports [depth/stencil UAV support and D32S8 interleaving](#depth-uav-support) in separate fields. The runtime defaults both fields to `FALSE` if the query is unavailable or fails.
+
+```cpp
+typedef struct D3D12DDI_D3D12_OPTIONS_DATA_UAV_OF_DEPTH_STENCIL
+{
+    BOOL UAVOfDepthStencilSupported;
+    BOOL D32S8Interleaved;
+} D3D12DDI_D3D12_OPTIONS_DATA_UAV_OF_DEPTH_STENCIL;
+```
+
 <a id="driver-format-queries"></a>
 
 <a id="current-driver-format-query-callbacks"></a>
@@ -1934,7 +1948,7 @@ Driver support for [format list casting](#cast-lists) is reported via `RelaxedFo
 
 ### Driver format query DDIs
 
-`pfnCheckFormatSupport` and `pfnCheckMultisampleQualityLevels` are members of `D3D12DDI_DEVICE_FUNCS_CORE_0119`. They supply driver results for [`D3D12_FEATURE_FORMAT_SUPPORT`](#d3d12-feature-data-format-support) and [`D3D12_FEATURE_MULTISAMPLE_QUALITY_LEVELS`](#d3d12-feature-data-multisample-quality-levels), respectively.
+`pfnCheckFormatSupport` and `pfnCheckMultisampleQualityLevels` are members of `D3D12DDI_DEVICE_FUNCS_CORE_0121`. They supply driver results for [`D3D12_FEATURE_FORMAT_SUPPORT`](#d3d12-feature-data-format-support) and [`D3D12_FEATURE_MULTISAMPLE_QUALITY_LEVELS`](#d3d12-feature-data-multisample-quality-levels), respectively.
 
 Both queries write their results into caller-provided CPU storage before returning.
 
