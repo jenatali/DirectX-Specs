@@ -208,21 +208,21 @@ The CLSID of the object class from which to retrieve the interface. The followin
 
 
 
-| Class identifier | GUID | Base Interface |
-|---|---|---|
-| `CLSID_D3D12Debug` | `f2352aeb-dd84-49fe-b97b-a9dcfdcc1b4f` | [`ID3D12Debug`](diagnostics.md#debug-configuration) |
-| `CLSID_D3D12Tools` | `e38216b1-3c8c-4833-aa09-0a06b65d96c8` | [`ID3D12Tools`](diagnostics.md#instrumentation-validation-controls) |
-| `CLSID_D3D12DeviceRemovedExtendedData` | `4a75bbc4-9ff4-4ad8-9f18-abae84dc5ff2` | [`ID3D12DeviceRemovedExtendedDataSettings`](diagnostics.md#dred-settings) |
-| `CLSID_D3D12SDKConfiguration` | `7cda6aca-a03e-49c8-9458-0334d20e07ce` | [`ID3D12SDKConfiguration`](#id3d12sdkconfiguration-setsdkversion) |
-| `CLSID_D3D12DeviceFactory` | `114863bf-c386-4aee-b39d-8f0bbb062955` | [`ID3D12DeviceFactory`](#independent-devices) |
-| `CLSID_D3D12DSRDeviceFactory` | `bb6dd27e-94a9-41a6-9f1b-133772172428` | `ID3D12DSRDeviceFactory` |
-| `CLSID_D3D12StateObjectFactory` | `54e1c9f3-1303-4112-bf8e-7bf2bb606a73` | [`ID3D12StateObjectDatabaseFactory`](state-object-databases-and-identity.md#database-factory) |
-| `CLSID_D3D12RuntimeValidationControl` | `e5b53e74-3fca-47b4-88b9-a8b41ef8fb73` | [`ID3D12RuntimeValidationControl`](diagnostics.md#api-id3d12runtimevalidationcontrol-disablefailuresfromstrictervalidationinapplocalruntime) |
-| `CLSID_D3D12ApplicationIdentity` | `08d8e1e8-75a6-42a7-bf3a-d05fe529c47c` | [`ID3D12ApplicationIdentity`](state-object-databases-and-identity.md#id3d12applicationidentity-setapplicationidentity) |
-| `CLSID_D3D12AsyncCommandsFallback` | `ef4992f0-0fae-424e-b484-7bcd8e569e3e` | [`ID3D12AsyncCommandsFallback`](#async-fallback) |
-| `CLSID_D3D12InfoQueue` | `4a87fbe2-9e5b-4c5d-a821-8e06f833719a` | [`ID3D12InfoQueue`](diagnostics.md#debug-messages) |
-| `CLSID_D3D12StateObjectDatabaseCapture` | `2b6c3e2f-eb8e-4db9-8cf4-1e047e671b7f` | [`ID3D12StateObjectDatabaseCapture`](state-object-databases-and-identity.md#id3d12stateobjectdatabasecapture-enablecapture) |
-| `CLSID_D3DShaderCacheInstallerFactory` | `16195a0b-607c-41f1-bf03-c7694d60a8d4` | [`ID3DShaderCacheInstallerFactory`](shader-cache-registration.md#factory-bootstrap) |
+| Class identifier | Base interface |
+|---|---|
+| `CLSID_D3D12Debug` | [`ID3D12Debug`](diagnostics.md#debug-configuration) |
+| `CLSID_D3D12Tools` | [`ID3D12Tools`](diagnostics.md#instrumentation-validation-controls) |
+| `CLSID_D3D12DeviceRemovedExtendedData` | [`ID3D12DeviceRemovedExtendedDataSettings`](diagnostics.md#dred-settings) |
+| `CLSID_D3D12SDKConfiguration` | [`ID3D12SDKConfiguration`](#id3d12sdkconfiguration-setsdkversion) |
+| `CLSID_D3D12DeviceFactory` | [`ID3D12DeviceFactory`](#independent-devices) |
+| `CLSID_D3D12DSRDeviceFactory` | `ID3D12DSRDeviceFactory` |
+| `CLSID_D3D12StateObjectFactory` | [`ID3D12StateObjectDatabaseFactory`](state-object-databases-and-identity.md#database-factory) |
+| `CLSID_D3D12RuntimeValidationControl` | [`ID3D12RuntimeValidationControl`](diagnostics.md#api-id3d12runtimevalidationcontrol-disablefailuresfromstrictervalidationinapplocalruntime) |
+| `CLSID_D3D12ApplicationIdentity` | [`ID3D12ApplicationIdentity`](state-object-databases-and-identity.md#id3d12applicationidentity-setapplicationidentity) |
+| `CLSID_D3D12AsyncCommandsFallback` | [`ID3D12AsyncCommandsFallback`](#async-fallback) |
+| `CLSID_D3D12InfoQueue` | [`ID3D12InfoQueue`](diagnostics.md#debug-messages) |
+| `CLSID_D3D12StateObjectDatabaseCapture` | [`ID3D12StateObjectDatabaseCapture`](state-object-databases-and-identity.md#id3d12stateobjectdatabasecapture-enablecapture) |
+| `CLSID_D3DShaderCacheInstallerFactory` | [`ID3DShaderCacheInstallerFactory`](shader-cache-registration.md#factory-bootstrap) |
 
 
 `riid`

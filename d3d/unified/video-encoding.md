@@ -66,7 +66,7 @@ HRESULT CreateVideoEncoder(
 
 #### Behavior
 
-<ins><!-- d3d12-review-inline:begin:video-encoding:api-id3d12videodevice3-%2Dcreatevideoencoder-behavior:0:authored:migration-8016e4acd6fcd2ab-0 -->Creates a video encoder instance.<!-- d3d12-review-inline:end:video-encoding:api-id3d12videodevice3-%2Dcreatevideoencoder-behavior:0:authored:migration-8016e4acd6fcd2ab-0 --></ins>
+Creates a video encoder instance.
 
 #### Parameters
 
@@ -97,7 +97,7 @@ HRESULT CreateVideoEncoderHeap(
 
 #### Behavior
 
-<ins><!-- d3d12-review-inline:begin:video-encoding:api-id3d12videodevice3-%2Dcreatevideoencoderheap-behavior:0:authored:migration-958cb4f944047bf1-0 -->Creates a video encoder heap instance.<!-- d3d12-review-inline:end:video-encoding:api-id3d12videodevice3-%2Dcreatevideoencoderheap-behavior:0:authored:migration-958cb4f944047bf1-0 --></ins>
+Creates a video encoder heap instance.
 
 #### Parameters
 
@@ -786,7 +786,7 @@ timestamp or completion queries.<!-- d3d12-review-inline:end:video-encoding:reco
 
 A host might follow the steps outlined below to use the low level D3D12 API in a basic encoding session.
 
-1. Host queries supported codecs, profiles, maximum level, available codec features, etc. Host queries input color format support, subsampling and bit depth modes support, HW specific <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-157:1:modified:source-fedb3ebcfb0bc347-0-0 -->requirements<!-- d3d12-review-inline:end:video-encoding-controls:S01-157:1:modified:source-fedb3ebcfb0bc347-0-0 --></ins> such as memory alignment constraints, support cap flags and limits for reconstructed picture memory allocations, maximum subregions number, etc.
+1. Host queries supported codecs, profiles, maximum level, available codec features, etc. Host queries input color format support, subsampling and bit depth modes support, HW specific requirements such as memory alignment constraints, support cap flags and limits for reconstructed picture memory allocations, maximum subregions number, etc.
 
 2. <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:120:modified:revision -->The host tests the selected configuration with the appropriate [combined support query](#encoding-capabilities). It checks `SupportFlags` for constraints such as texture array requirements and for capabilities such as dynamic resolution or rate control changes.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:120:modified:revision --></ins>
 
@@ -796,7 +796,7 @@ A host might follow the steps outlined below to use the low level D3D12 API in a
 
 5. *Preparation for encoding loop;* Host has input frame resources ready, allocates resources for DPB buffer and compressed output resources according to the encoder flags, alignment requirements and maximum size constraints. *Depending on available resources on physical system, the user will select a size for the in-flight sliding window of commands to fill the GPU work pipeline. These resources are instantiated/prepared at this stage.*
 
-6. *Preparation for encoding loop;* Host prepares command submission order <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-157:1:modified:source-fedb3ebcfb0bc347-1-0 -->according<!-- d3d12-review-inline:end:video-encoding-controls:S01-157:1:modified:source-fedb3ebcfb0bc347-1-0 --></ins> to the GOP configured (taking into account B frame reordering) and fills in the picture control, reference picture control structures according to the resources allocated in previous step. At this point, the user might also pass the codec specific syntax associated to the current picture header, if any.
+6. *Preparation for encoding loop;* Host prepares command submission order according to the GOP configured (taking into account B frame reordering) and fills in the picture control, reference picture control structures according to the resources allocated in previous step. At this point, the user might also pass the codec specific syntax associated to the current picture header, if any.
 
 7. *Video encoding loop;* Please see diagram below that depicts *an example* of how a sequence of execution might look like as a particular example.
     * Optional step in the encoding loop: Host might be able to reconfigure some aspects of the encoding session such as resolution/subregions layout/rate control/gop pattern in the command recording. User needs to take into account the codec restrictions such as an IDR frame requirement and hence the picture management buffers flushing on resolution change, etc.
@@ -1531,7 +1531,7 @@ typedef struct D3D12DDI_FEATURE_DATA_VIDEO_ENCODER_RESOLUTION_SUPPORT_FRAME_ANAL
 
 ### Encoder and heap driver contracts
 
-<ins><!-- d3d12-review-inline:begin:video-encoding:S01-099:0 -->See [Published DDI table associations](#encoding-ddi-table-associations).<!-- d3d12-review-inline:end:video-encoding:S01-099:0 --></ins>
+See [Published DDI table associations](#encoding-ddi-table-associations).
 
 <a id="d3d12ddi-hvideoencoder-0080"></a>
 

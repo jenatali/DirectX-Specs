@@ -131,7 +131,7 @@ typedef enum D3D12_VIDEO_MOTION_ESTIMATOR_VECTOR_PRECISION_FLAGS
 
 ### D3D12_FEATURE_DATA_VIDEO_FEATURE_AREA_SUPPORT
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_FEATURE_AREA_SUPPORT-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_FEATURE_AREA_SUPPORT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-motion-estimation:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_FEATURE_AREA_SUPPORT-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_FEATURE_AREA_SUPPORT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 <ins><!-- d3d12-review-inline:begin:video-motion:weekend-shared-area-api-route:0 -->See [command family availability payload](video.md#video-feature-area-support-api).<!-- d3d12-review-inline:end:video-motion:weekend-shared-area-api-route:0 --></ins>
 
@@ -139,7 +139,7 @@ typedef enum D3D12_VIDEO_MOTION_ESTIMATOR_VECTOR_PRECISION_FLAGS
 
 ### D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_MOTION_ESTIMATOR` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-motion-estimation:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_MOTION_ESTIMATOR` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 ```cpp
 typedef struct D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR
@@ -178,7 +178,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR
 
 ### D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_SIZE
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_SIZE-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_MOTION_ESTIMATOR_SIZE` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-motion-estimation:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_SIZE-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_MOTION_ESTIMATOR_SIZE` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 ```cpp
 typedef struct D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_SIZE
@@ -244,7 +244,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_SIZE
 
 ### D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-motion-estimation:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 <a id="d3d12-video-protected-resource-support-flags"></a>
 
@@ -507,7 +507,7 @@ D3D12_VIDEO_MOTION_VECTOR_HEAP_DESC GetDesc();
 
 #### Behavior
 
-Gets the [D3D12_VIDEO_MOTION_VECTOR_HEAP_DESC](#d3d12-video-motion-vector-heap-desc) structure that was passed into <ins><!-- d3d12-review-inline:begin:video-motion:A5-behavior:0:occurrence:f51f5778c5a6-1 -->[ID3D12VideoDevice1::CreateVideoMotionVectorHeap](#motion-create-heap)<!-- d3d12-review-inline:end:video-motion:A5-behavior:0:occurrence:f51f5778c5a6-1 --></ins> when the <ins><!-- d3d12-review-inline:begin:video-motion:A5-behavior:0:occurrence:e296dc6e81f3-2 -->[ID3D12VideoMotionVectorHeap](#motion-objects)<!-- d3d12-review-inline:end:video-motion:A5-behavior:0:occurrence:e296dc6e81f3-2 --></ins> was created.
+Gets the [D3D12_VIDEO_MOTION_VECTOR_HEAP_DESC](#d3d12-video-motion-vector-heap-desc) structure that was passed into [ID3D12VideoDevice1::CreateVideoMotionVectorHeap](#motion-create-heap) when the [ID3D12VideoMotionVectorHeap](#motion-objects) was created.
 
 #### Return values
 
@@ -528,7 +528,7 @@ HRESULT GetProtectedResourceSession(
 
 #### Behavior
 
-Gets the [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessions) that was passed into <ins><!-- d3d12-review-inline:begin:video-motion:A6-behavior:0:occurrence:bd0146456050-1 -->[ID3D12VideoDevice1::CreateVideoMotionVectorHeap](#motion-create-heap)<!-- d3d12-review-inline:end:video-motion:A6-behavior:0:occurrence:bd0146456050-1 --></ins> when the <ins><!-- d3d12-review-inline:begin:video-motion:A6-behavior:0:occurrence:12e6d21afcac-2 -->[ID3D12VideoMotionVectorHeap](#motion-objects)<!-- d3d12-review-inline:end:video-motion:A6-behavior:0:occurrence:12e6d21afcac-2 --></ins> was created.
+Gets the [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessions) that was passed into [ID3D12VideoDevice1::CreateVideoMotionVectorHeap](#motion-create-heap) when the [ID3D12VideoMotionVectorHeap](#motion-objects) was created.
 
 #### Parameters
 
@@ -542,7 +542,7 @@ The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` i
 
 #### Return values
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:protection-fixes:2:authored:heap -->If the vector heap has no associated session, the method returns `DXGI_ERROR_NOT_FOUND` and writes null to the supplied output. Otherwise it returns the result of querying the session for `riid`, including `E_NOINTERFACE` for an unsupported interface.<!-- d3d12-review-inline:end:video-motion-estimation:protection-fixes:2:authored:heap --></ins>
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:protection-fixes:2:authored:heap -->See the [return values for `ID3D12VideoMotionEstimator::GetProtectedResourceSession`](#motion-estimator-get-session).<!-- d3d12-review-inline:end:video-motion-estimation:protection-fixes:2:authored:heap --></ins>
 
 ## Motion estimation and resolve
 
@@ -550,7 +550,7 @@ The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` i
 
 <a id="encode-list-lifecycle-and-motion-recording"></a>
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:0:authored:lifecycle -->[Encode list lifecycle](video.md#encode-list-lifecycle):<!-- d3d12-review-inline:end:video-motion-estimation:architecture:0:authored:lifecycle --></ins> <a id="id3d12videoencodecommandlistclearstate"></a><a id="encode-clear-state"></a><ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:1:authored:encode-clear-state -->[`ClearState`](video.md#encode-clear-state)<!-- d3d12-review-inline:end:video-motion-estimation:architecture:1:authored:encode-clear-state --></ins>, <a id="id3d12videoencodecommandlistclose"></a><a id="encode-close"></a><ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:2:authored:encode-close -->[`Close`](video.md#encode-close)<!-- d3d12-review-inline:end:video-motion-estimation:architecture:2:authored:encode-close --></ins>, <a id="id3d12videoencodecommandlistreset"></a><a id="recording-storage"></a><a id="encode-reset"></a><ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:3:authored:encode-reset -->[`Reset`](video.md#encode-reset)<!-- d3d12-review-inline:end:video-motion-estimation:architecture:3:authored:encode-reset --></ins>.
+<ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:0:authored:lifecycle -->[Encode list lifecycle](video.md#encode-list-lifecycle):<!-- d3d12-review-inline:end:video-motion-estimation:architecture:0:authored:lifecycle --></ins> <a id="id3d12videoencodecommandlistclearstate"></a><a id="encode-clear-state"></a>[`ClearState`](video.md#encode-clear-state), <a id="id3d12videoencodecommandlistclose"></a><a id="encode-close"></a>[`Close`](video.md#encode-close), <a id="id3d12videoencodecommandlistreset"></a><a id="recording-storage"></a><a id="encode-reset"></a>[`Reset`](video.md#encode-reset).
 
 <ins><!-- d3d12-review-inline:begin:video-motion-estimation:architecture:4:modified:objects -->`Reset` and `ClearState` do not clear motion vector heap contents or recreate a motion estimator.<!-- d3d12-review-inline:end:video-motion-estimation:architecture:4:modified:objects --></ins>
 
@@ -783,11 +783,11 @@ The [ID3D12VideoMotionVectorHeap](#motion-objects) containing the hardware-depen
 
 `PixelWidth`
 
-The pixel width of the texture that the motion estimation operation was performed on. The motion <ins><!-- d3d12-review-inline:begin:video-motion:M-D3D12_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_INPUT:3:modified:source-f4e5c207e86635c6-0-0 -->vector<!-- d3d12-review-inline:end:video-motion:M-D3D12_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_INPUT:3:modified:source-f4e5c207e86635c6-0-0 --></ins> heap may be allocated to support a <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:44:modified:revision -->size range. This parameter identifies the size<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:44:modified:revision --></ins> of the last motion estimation operation.
+The pixel width of the texture that the motion estimation operation was performed on. The motion vector heap may be allocated to support a <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:44:modified:revision -->size range. This parameter identifies the size<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:44:modified:revision --></ins> of the last motion estimation operation.
 
 `PixelHeight`
 
-The pixel height of the texture that the motion estimation operation was performed on. The motion <ins><!-- d3d12-review-inline:begin:video-motion:M-D3D12_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_INPUT:5:modified:source-9dff5b03fa6de537-0-0 -->vector<!-- d3d12-review-inline:end:video-motion:M-D3D12_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_INPUT:5:modified:source-9dff5b03fa6de537-0-0 --></ins> heap may be allocated to support a <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:45:modified:revision -->size range. This parameter identifies the size<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:45:modified:revision --></ins> of the last motion estimation operation.
+The pixel height of the texture that the motion estimation operation was performed on. The motion vector heap may be allocated to support a <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:45:modified:revision -->size range. This parameter identifies the size<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:45:modified:revision --></ins> of the last motion estimation operation.
 
 <a id="motion-driver"></a>
 

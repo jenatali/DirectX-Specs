@@ -117,7 +117,7 @@ Returns **S\_OK** if successful; otherwise, returns **E\_INVALIDARG** if an unsu
 
 ### D3D12_FEATURE_DATA_VIDEO_FEATURE_AREA_SUPPORT
 
-<ins><!-- d3d12-review-inline:begin:video-foundation:weekend-family-query-protocol:0 -->Query: `D3D12_FEATURE_VIDEO_FEATURE_AREA_SUPPORT` (19) with [`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support).<!-- d3d12-review-inline:end:video-foundation:weekend-family-query-protocol:0 --></ins>
+Query: `D3D12_FEATURE_VIDEO_FEATURE_AREA_SUPPORT` (19) with [`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support).
 
 ```cpp
 typedef struct D3D12_FEATURE_DATA_VIDEO_FEATURE_AREA_SUPPORT
@@ -151,7 +151,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_FEATURE_AREA_SUPPORT
 
 ### D3D12_FEATURE_DATA_VIDEO_ARCHITECTURE
 
-<ins><!-- d3d12-review-inline:begin:video-decode:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_ARCHITECTURE-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_ARCHITECTURE` with [`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support).<!-- d3d12-review-inline:end:video-decode:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_ARCHITECTURE-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_ARCHITECTURE` with [`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support).
 
 | `D3D12_FEATURE_VIDEO` case | Value | Payload | Inputs | Outputs |
 |---|---|---|---|---|
@@ -365,12 +365,7 @@ enum D3D12_VIDEO_PROTECTED_RESOURCE_SUPPORT_FLAGS
 
 Decoder and motion estimation references must be protected resources when the output is a protected resource.  Video processing may read from a combination of protected and unprotected resources when writing to a protected resource.
 
-<ins><!-- d3d12-review-inline:begin:video-foundation:AB-protected-video-discovery:0:authored:migration-cbb55bb10c5d33ad-0 -->The application queries protected resource support by calling
-[`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support)
-with a feature from the following table. `pFeatureSupportData` addresses the
-corresponding payload, and `FeatureSupportDataSize` is the size of that payload in bytes.
-The application initializes the input fields of the payload. A successful
-query writes `SupportFlags`.<!-- d3d12-review-inline:end:video-foundation:AB-protected-video-discovery:0:authored:migration-cbb55bb10c5d33ad-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-foundation:AB-protected-video-discovery:0:authored:migration-cbb55bb10c5d33ad-0 -->To query protected resource support, call [`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support) with one of these features. `pFeatureSupportData` must point to the corresponding payload. `FeatureSupportDataSize` must equal its size in bytes. The application must initialize the input fields. On success, the method writes `SupportFlags`.<!-- d3d12-review-inline:end:video-foundation:AB-protected-video-discovery:0:authored:migration-cbb55bb10c5d33ad-0 --></ins>
 
 | API feature | Value | Payload |
 |---|---|---|
@@ -384,7 +379,7 @@ query writes `SupportFlags`.<!-- d3d12-review-inline:end:video-foundation:AB-pro
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODE_PROTECTED_RESOURCES
 
-<ins><!-- d3d12-review-inline:begin:video:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_DECODE_PROTECTED_RESOURCES-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_DECODE_PROTECTED_RESOURCES` with [`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support).<!-- d3d12-review-inline:end:video:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_DECODE_PROTECTED_RESOURCES-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODE_PROTECTED_RESOURCES` with [`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support).
 
 ```cpp
 typedef struct D3D12_FEATURE_DATA_VIDEO_DECODE_PROTECTED_RESOURCES
@@ -413,7 +408,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_DECODE_PROTECTED_RESOURCES
 
 ### D3D12_FEATURE_DATA_VIDEO_PROCESS_PROTECTED_RESOURCES
 
-<ins><!-- d3d12-review-inline:begin:video:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_PROCESS_PROTECTED_RESOURCES-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_PROCESS_PROTECTED_RESOURCES` with [`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support).<!-- d3d12-review-inline:end:video:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_PROCESS_PROTECTED_RESOURCES-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_PROCESS_PROTECTED_RESOURCES` with [`ID3D12VideoDevice::CheckFeatureSupport`](#video-check-feature-support).
 
 ```cpp
 typedef struct D3D12_FEATURE_DATA_VIDEO_PROCESS_PROTECTED_RESOURCES
@@ -809,4 +804,4 @@ typedef struct D3D12DDI_VIDEO_MOTION_ESTIMATOR_PROTECTED_RESOURCES_DATA_0072
 
 <ins><!-- d3d12-review-inline:begin:video:protection-fixes:1:authored:budget -->The `Protected` input specifies whether to budget for protected resources in the [decoder heap](video-decode.md#d3d12-feature-data-video-decoder-heap-size1), [processor](video-processing.md#d3d12-feature-data-video-processor-size1), [processor with LUT configuration](video-processing.md#d3d12-feature-data-video-processor-size2) and [motion estimator](video-motion-estimation.md#d3d12-feature-data-video-motion-estimator-size) size queries.<!-- d3d12-review-inline:end:video:protection-fixes:1:authored:budget --></ins>
 
-<ins><!-- d3d12-review-inline:begin:video-foundation:AB-primary-protected-video-requirements:3:modified:vi04-runtime-to-driver -->Before recording one or more operations that write to a protected resource, the runtime must call the driver through `PFND3D12DDI_SETPROTECTEDRESOURCESESSION_0030` with a non-null protected resource session. The runtime must call this DDI with `NULL` before recording one or more operations that write to non-protected resources.<!-- d3d12-review-inline:end:video-foundation:AB-primary-protected-video-requirements:3:modified:vi04-runtime-to-driver --></ins>
+<ins><!-- d3d12-review-inline:begin:video-foundation:AB-primary-protected-video-requirements:3:modified:vi04-runtime-to-driver -->Before recording one or more operations that write to a protected resource, the runtime calls the driver through `PFND3D12DDI_SETPROTECTEDRESOURCESESSION_0030` with a non-null protected resource session. The runtime calls this DDI with `NULL` before recording one or more operations that write to non-protected resources.<!-- d3d12-review-inline:end:video-foundation:AB-primary-protected-video-requirements:3:modified:vi04-runtime-to-driver --></ins>

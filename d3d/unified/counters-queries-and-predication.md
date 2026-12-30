@@ -775,7 +775,7 @@ An active [predicate](#predication-operation-matrix) does not suppress this comm
 
 [`pDestBuffer`](resources.md#resource-storage)
 
-[in] Destination buffer. It must contain the complete output range. The Agility SDK 1.621 runtime records `E_INVALIDARG` if the buffer resides on a `D3D12_HEAP_TYPE_UPLOAD` heap.
+[in] Destination buffer. It must contain the complete output range. The runtime records `E_INVALIDARG` if the buffer resides on a `D3D12_HEAP_TYPE_UPLOAD` heap.
 
 `DestOffset`
 

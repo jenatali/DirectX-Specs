@@ -610,16 +610,14 @@ HRESULT ReflectSharedProperties(
 
 <ins><!-- d3d12-review-inline:begin:sharing-interop:destination:0:modified:grouping -->Creator identifiers in `d3d12compatibility.h` identify components that implement APIs on D3D12. [ID3D12Device9::CreateCommandQueue1](command-queues.md#id3d12device9-createcommandqueue1) accepts a [`CreatorID`](command-queues.md#creator-ids) independently of the `riid` for the returned queue.<!-- d3d12-review-inline:end:sharing-interop:destination:0:modified:grouping --></ins>
 
-| Identifier | GUID |
-|---|---|
-| `D3D11On12CreatorID` | `edbf5678-2960-4e81-8429-99d4b2630c4e` |
-| `D3D9On12CreatorID` | `fffcbb7f-15d3-42a2-841e-9d8d32f37ddd` |
-| `OpenGLOn12CreatorID` | `6bb3cd34-0d19-45ab-97ed-d720ba3dfc80` |
-| `OpenCLOn12CreatorID` | `3f76bb74-91b5-4a88-b126-20ca0331cd60` |
-| `VulkanOn12CreatorID` | `bc806e01-3052-406c-a3e8-9fc07f048f98` |
-| `DirectMLTensorFlowCreatorID` | `cb7490ac-8a0f-44ec-9b7b-6f4cafe8e9ab` |
-| `DirectMLPyTorchCreatorID` | `af029192-fba1-4b05-9116-235e06560354` |
-| `DirectMLWebNNCreatorID` | `fdf01a76-1e11-450f-902b-74f04ea08094` |
+- `D3D11On12CreatorID`
+- `D3D9On12CreatorID`
+- `OpenGLOn12CreatorID`
+- `OpenCLOn12CreatorID`
+- `VulkanOn12CreatorID`
+- `DirectMLTensorFlowCreatorID`
+- `DirectMLPyTorchCreatorID`
+- `DirectMLWebNNCreatorID`
 
 <a id="sharing-driver"></a>
 

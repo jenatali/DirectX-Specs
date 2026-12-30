@@ -1637,15 +1637,15 @@ HRESULT WINAPI D3D12SDKLayersGetInterface(
 
 `rclsid`
 
-Input. Specify `CLSID_D3D12InfoQueue`.
+[in] Specify `CLSID_D3D12InfoQueue`.
 
 `riid`
 
-Input. The IID of `IUnknown`, [`ID3D12InfoQueue`](#debug-messages) or [`ID3D12InfoQueue1`](#message-callbacks).
+[in] The IID of `IUnknown`, [`ID3D12InfoQueue`](#debug-messages) or [`ID3D12InfoQueue1`](#message-callbacks).
 
 `ppvInterface`
 
-Output. On success, the function writes a reference to the requested interface. The caller releases it with `IUnknown::Release`. On failure, the function writes a null pointer if storage was supplied.
+[out] On success, the function writes a reference to the requested interface. The caller releases it with `IUnknown::Release`. On failure, the function writes a null pointer if storage was supplied.
 
 #### Return values
 
@@ -2968,7 +2968,7 @@ typedef struct D3D12_FEATURE_DATA_USER_DEFINED_ANNOTATION
 
 `Supported`
 
-Output. `TRUE` if the driver supports user-defined annotations. The [current mode](#id3d12devicetools2-getuserdefinedannotationmode) is a separate device setting.
+[out] `TRUE` if the driver supports user-defined annotations. The [current mode](#id3d12devicetools2-getuserdefinedannotationmode) is a separate device setting.
 
 <a id="d3d12_user_defined_annotation_mode"></a>
 
@@ -3014,7 +3014,7 @@ The setting applies to subsequently created device children. Existing children r
 
 [`mode`](#d3d12_user_defined_annotation_mode)
 
-Input. The annotation mode to use. If `ForceDriverRetailAnnotations` was enabled in D3DConfig at device creation, the device keeps `D3D12_USER_DEFINED_ANNOTATION_MODE_DRIVER_RETAIL` regardless of the requested mode.
+[in] The annotation mode to use. If `ForceDriverRetailAnnotations` was enabled in D3DConfig at device creation, the device keeps `D3D12_USER_DEFINED_ANNOTATION_MODE_DRIVER_RETAIL` regardless of the requested mode.
 
 #### Return values
 
@@ -3118,7 +3118,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -3150,7 +3150,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -3200,7 +3200,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -3232,7 +3232,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -3282,7 +3282,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -3314,7 +3314,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -3364,7 +3364,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -3396,7 +3396,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -3461,7 +3461,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -3493,7 +3493,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `pData`
 
-Optional input payload bytes.
+[in, optional] Payload bytes.
 
 `Size`
 
@@ -4649,15 +4649,15 @@ typedef struct D3D12_FEATURE_DATA_DUMP_FILE
 
 `SupportedByOS`
 
-Output. `TRUE` if the operating system supports collecting process debug data for dump files.
+[out] `TRUE` if the operating system supports collecting process debug data for dump files.
 
 [`DumpFileDriverTier`](#d3d12_dump_file_driver_tier)
 
-Output. The level of driver support for collecting dump data.
+[out] The level of driver support for collecting dump data.
 
 `DumpFileDriverOptionsMask`
 
-Output. Each set bit identifies a supported [driver option](#d3d12_dump_file_driver_options).
+[out] Each set bit identifies a supported [driver option](#d3d12_dump_file_driver_options).
 
 <a id="d3d12_dump_file_driver_tier"></a>
 
@@ -4751,7 +4751,7 @@ The method selects the data the driver tracks during execution and collects for 
 
 [`driverOptions`](#d3d12_dump_file_driver_options)
 
-Input. Select supported options from the [driver options mask](#d3d12_feature_data_dump_file). When multiple overhead levels are selected, the highest takes effect. `D3D12_DUMP_FILE_DRIVER_OPTION_NO_DATA` requests no driver data.
+[in] Select supported options from the [driver options mask](#d3d12_feature_data_dump_file). When multiple overhead levels are selected, the highest takes effect. `D3D12_DUMP_FILE_DRIVER_OPTION_NO_DATA` requests no driver data.
 
 #### Return values
 
@@ -4785,11 +4785,11 @@ The only `ID3D12DeviceDumpFile` methods that may be called from the callbacks ar
 
 [`pBeginCallback`](#d3d12_dumpfilebegincallback)
 
-Input. The function the runtime calls before creating the dump.
+[in] The function the runtime calls before creating the dump.
 
 [`pEndCallback`](#d3d12_dumpfileendcallback)
 
-Input. The function the runtime calls after the attempt, including when the begin callback declines creation.
+[in] The function the runtime calls after the attempt, including when the begin callback declines creation.
 
 #### Return values
 
@@ -4861,15 +4861,15 @@ Applications must call this method only from the [begin callback](#d3d12_dumpfil
 
 `pBlob`
 
-Input. A non-null pointer to the bytes to copy.
+[in] A non-null pointer to the bytes to copy.
 
 `sizeBytes`
 
-Input. The number of bytes to copy. It must be greater than zero.
+[in] The number of bytes to copy. It must be greater than zero.
 
 `metadata`
 
-Input. An application-defined value associated with the blob.
+[in] An application-defined value associated with the blob.
 
 #### Return values
 
@@ -4893,7 +4893,7 @@ The runtime reads the device’s local retention setting before calling the begi
 
 `retain`
 
-Input. Set to `TRUE` to keep the local file after processing or `FALSE` to request deletion. Retention is off by default. D3DConfig can select the initial setting. The setting persists until changed or the device is destroyed.
+[in] Set to `TRUE` to keep the local file after processing or `FALSE` to request deletion. Retention is off by default. D3DConfig can select the initial setting. The setting persists until changed or the device is destroyed.
 
 #### Return values
 

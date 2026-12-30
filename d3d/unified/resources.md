@@ -549,7 +549,7 @@ Encoding's [readable reconstructed-picture contract](video-encoding-controls.md#
 
 ### D3D12_RESOURCE_FLAG_RAYTRACING_ACCELERATION_STRUCTURE
 
-Requires the DirectX Agility SDK 1.608.0 or later. Indicates that a buffer is to be used as a raytracing acceleration structure. When using D3D12 Enhanced Barriers, this flag serves as a replacement for `D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE`, since buffers have no layout in the enhanced barrier model. Requires `D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS` to be set.
+Indicates that a buffer is to be used as a raytracing acceleration structure. When using D3D12 Enhanced Barriers, this flag serves as a replacement for `D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE`, since buffers have no layout in the enhanced barrier model. Requires `D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS` to be set.
 
 <a id="video-process-3dlut-only"></a>
 
@@ -690,11 +690,6 @@ To select a layout, [enumerate the GUIDs](#get-texture-layout-count) that meet t
 
 D3D12 defines public layout GUIDs. Vendors define private GUIDs, which must differ from the public GUIDs. A private GUID can have different meanings across vendors. See [sharing GUID layouts across adapters](sharing-and-interoperability.md#cross-adapter-guid-layouts).
 
-```cpp
-DEFINE_GUID(D3D12_GUID_TEXTURE_LAYOUT_NULL, 0x00000000, 0x0000, 0x0000, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00);
-DEFINE_GUID(D3D12_GUID_TEXTURE_LAYOUT_ROW_MAJOR_WITH_RENDER_AND_VPBLT_CAPABILITY, 0x451b3cc7, 0x91ce, 0x49fa, 0xba, 0x67, 0x0d, 0xca, 0x71, 0x9c, 0xcb, 0xb8);
-```
-
 #### D3D12_GUID_TEXTURE_LAYOUT_ROW_MAJOR_WITH_RENDER_AND_VPBLT_CAPABILITY
 
 ```cpp
@@ -738,11 +733,11 @@ typedef struct D3D12_FEATURE_DATA_GUID_TEXTURE_LAYOUT
 
 `pDesc`
 
-Input. Points to the texture description and layout GUID to test. Pass null to query only the device tier.
+[in] Points to the texture description and layout GUID to test. Pass null to query only the device tier.
 
 `Support1`
 
-Output. [Format support flags](formats.md#d3d12-format-support1) for the description. Valid only when `GuidSupported` is true.
+[out] [Format support flags](formats.md#d3d12-format-support1) for the description. Valid only when `GuidSupported` is true.
 
 The layout must report `D3D12_FORMAT_SUPPORT1_TEXTURE1D`, `D3D12_FORMAT_SUPPORT1_TEXTURE2D` or `D3D12_FORMAT_SUPPORT1_TEXTURE3D` for the corresponding texture dimension. Multiple mip levels require `D3D12_FORMAT_SUPPORT1_MIP`. Multisampling requires `D3D12_FORMAT_SUPPORT1_MULTISAMPLE_RENDERTARGET`.
 
@@ -750,17 +745,17 @@ The render target and depth-stencil flags require `D3D12_FORMAT_SUPPORT1_RENDER_
 
 `Support2`
 
-Output. [Additional format support flags](formats.md#d3d12-format-support2) for the description. Valid only when `GuidSupported` is true.
+[out] [Additional format support flags](formats.md#d3d12-format-support2) for the description. Valid only when `GuidSupported` is true.
 
 `D3D12_RESOURCE_FLAG_ALLOW_UNORDERED_ACCESS` requires at least one of `D3D12_FORMAT_SUPPORT2_UAV_TYPED_LOAD` and `D3D12_FORMAT_SUPPORT2_UAV_TYPED_STORE`. Check the bit for each operation the application needs. This query does not report `D3D12_FORMAT_SUPPORT1_TYPED_UNORDERED_ACCESS_VIEW` in `Support1`.
 
 `GuidTextureLayoutTier`
 
-Output. `D3D12_GUID_TEXTURE_LAYOUT_TIER_NOT_SUPPORTED` indicates no support. `D3D12_GUID_TEXTURE_LAYOUT_TIER_1` supports GUID selection. Support for each public or private GUID is reported separately.
+[out] `D3D12_GUID_TEXTURE_LAYOUT_TIER_NOT_SUPPORTED` indicates no support. `D3D12_GUID_TEXTURE_LAYOUT_TIER_1` supports GUID selection. Support for each public or private GUID is reported separately.
 
 `GuidSupported`
 
-Output. True if the device supports the GUID for the specified texture. False if the tier is unsupported, `pDesc` is null or `LayoutGuid` is `D3D12_GUID_TEXTURE_LAYOUT_NULL`.
+[out] True if the device supports the GUID for the specified texture. False if the tier is unsupported, `pDesc` is null or `LayoutGuid` is `D3D12_GUID_TEXTURE_LAYOUT_NULL`.
 
 When `GuidSupported` is true, check `Support1` and `Support2` to determine which [uses of the texture](#guid-layout-creation) the layout supports.
 
@@ -823,11 +818,11 @@ Counts the supported texture layouts that match the requested texture and capabi
 
 `pFilter`
 
-Required input. The [filter](#texture-layout-filter) to apply.
+[in] Required. The [filter](#texture-layout-filter) to apply.
 
 `pNumGuids`
 
-Required output. Receives the number of matching GUIDs.
+[out] Required. Receives the number of matching GUIDs.
 
 #### Return values
 
@@ -855,15 +850,15 @@ The driver must return matching GUIDs in descending order of performance prefere
 
 `pFilter`
 
-Required input. The [filter](#texture-layout-filter) to apply.
+[in] Required. The [filter](#texture-layout-filter) to apply.
 
 `NumGuids`
 
-Input. Number of GUIDs to retrieve. Must not exceed the count returned by [GetTextureLayoutCount](#get-texture-layout-count) for the same filter.
+[in] Number of GUIDs to retrieve. Must not exceed the count returned by [GetTextureLayoutCount](#get-texture-layout-count) for the same filter.
 
 `pGuids`
 
-Required output. Receives `NumGuids` matching GUIDs.
+[out] Required. Receives `NumGuids` matching GUIDs.
 
 #### Return values
 
@@ -925,7 +920,7 @@ Reports the texture’s physical row pitches and subresource offsets, not [copy 
 
 `pResourceDesc`
 
-Required input. Describes a texture with `Layout` set to `D3D12_TEXTURE_LAYOUT_GUID` and a supported row-major `LayoutGuid`.
+[in] Required. Describes a texture with `Layout` set to `D3D12_TEXTURE_LAYOUT_GUID` and a supported row-major `LayoutGuid`.
 
 `FirstSubresource`
 
@@ -937,7 +932,7 @@ Must be 1, or 2 for a two-plane format.
 
 `pLayoutInfo`
 
-Output. Supply storage for `NumSubresources` [layout records](#row-major-texture-layout-info) in subresource order.
+[out] Supply storage for `NumSubresources` [layout records](#row-major-texture-layout-info) in subresource order.
 
 #### Return values
 
@@ -1698,7 +1693,7 @@ See `numResourceDescs` in [base query](#get-resource-allocation-info).
 
 `pResourceDescs`
 
-Input array of `numResourceDescs` [`D3D12_RESOURCE_DESC1`](#extended-description) structures.
+[in] Array of `numResourceDescs` [`D3D12_RESOURCE_DESC1`](#extended-description) structures.
 
 `pResourceAllocationInfo1`
 
@@ -1792,19 +1787,19 @@ Number of resource descriptions.
 
 `pResourceDescs`
 
-Input array of `numResourceDescs` [resource descriptions](#resource-desc2). For a GUID layout, supply the same `LayoutGuid` that will be used for placement.
+[in] Array of `numResourceDescs` [resource descriptions](#resource-desc2). For a GUID layout, supply the same `LayoutGuid` that will be used for placement.
 
 `pNumCastableFormats`
 
-Optional input array of format counts, one per description.
+[in, optional] Array of format counts, one per description.
 
 `ppCastableFormats`
 
-Optional input array of pointers to [castable format lists](formats.md#cast-lists), one per description. The count and list rules of [GetResourceAllocationInfo3](#get-resource-allocation-info3) apply.
+[in, optional] Array of pointers to [castable format lists](formats.md#cast-lists), one per description. The count and list rules of [GetResourceAllocationInfo3](#get-resource-allocation-info3) apply.
 
 `pResourceAllocationInfo1`
 
-Optional output array of `numResourceDescs` per-resource allocation results.
+[out, optional] Array of `numResourceDescs` per-resource allocation results.
 
 #### Return values
 
@@ -1865,7 +1860,7 @@ The node-specific capability queries are
 [`D3D12_FEATURE_DATA_PROTECTED_RESOURCE_SESSION_TYPE_COUNT`](devices-and-capabilities.md#d3d12_feature_data_protected_resource_session_type_count)
 and [`D3D12_FEATURE_DATA_PROTECTED_RESOURCE_SESSION_TYPES`](devices-and-capabilities.md#d3d12_feature_data_protected_resource_session_types).
 
-The standard `D3D12_PROTECTED_RESOURCES_SESSION_HARDWARE_PROTECTED` type (`62B0084E-C70E-4DAA-A109-30FF8D5A0482`) corresponds to `D3D12_PROTECTED_RESOURCE_SESSION_DESC`. Additional type GUIDs require Microsoft approval for retail use. Developer mode bypasses the GUID allow-list check for extension development. The device must still support the requested type and enforce its protection requirements.
+The standard `D3D12_PROTECTED_RESOURCES_SESSION_HARDWARE_PROTECTED` type corresponds to `D3D12_PROTECTED_RESOURCE_SESSION_DESC`. Additional type GUIDs require Microsoft approval for retail use. Developer mode bypasses the GUID allow-list check for extension development. The device must still support the requested type and enforce its protection requirements.
 
 Protected content validity is observed through session status and its
 [read-only uniqueness fence](execution.md#status-fences). Invalid contents
@@ -2990,7 +2985,7 @@ The cast list is fixed at creation and does not change for the lifetime of the r
 
 `pCastableFormats`
 
-Input/output. Supply a non-null array with room for the number of entries returned by [GetCastableFormatsCount](#get-castable-formats-count).
+[in, out] Supply a non-null array with room for the number of entries returned by [GetCastableFormatsCount](#get-castable-formats-count).
 
 This method does not take an element count, so the runtime cannot validate the size of the caller's array. Passing an array with fewer than `GetCastableFormatsCount()` elements results in undefined behavior.
 
@@ -3064,7 +3059,7 @@ Number of consecutive subresources. The range must be nonempty and within the te
 
 `pLayoutInfo`
 
-Output. Supply storage for `NumSubresources` [layout records](#opaque-texture-row-major-layout-info). Entry `i` describes subresource `FirstSubresource + i`.
+[out] Supply storage for `NumSubresources` [layout records](#opaque-texture-row-major-layout-info). Entry `i` describes subresource `FirstSubresource + i`.
 
 #### Return values
 
@@ -4878,21 +4873,21 @@ The byte offset the runtime adds to each subresource offset.
 
 `pLayouts`
 
-Optional output array of `NumSubresources` [placed footprints](#copyable-footprints).
+[out, optional] Array of `NumSubresources` [placed footprints](#copyable-footprints).
 
 `pNumRows`
 
-Optional output array of `NumSubresources` row counts.
+[out, optional] Array of `NumSubresources` row counts.
 
 `pRowSizeInBytes`
 
-Optional output array of `NumSubresources` unpadded row sizes in bytes. For block-compressed formats, each row consists of blocks. For planar formats, the row size describes the selected plane.
+[out, optional] Array of `NumSubresources` unpadded row sizes in bytes. For block-compressed formats, each row consists of blocks. For planar formats, the row size describes the selected plane.
 
 For example, a row of 32 pixels at four bytes per pixel has 128 bytes of data. With 256-byte pitch alignment, `pRowSizeInBytes` reports 128 and `RowPitch` is 256.
 
 `pTotalBytes`
 
-Optional output. Receives the total number of bytes required for the selected subresources, excluding `BaseOffset`.
+[out, optional] Receives the total number of bytes required for the selected subresources, excluding `BaseOffset`.
 
 #### Return values
 
@@ -4958,7 +4953,7 @@ Computes [copyable footprints](#copyable-footprints) for a resource described by
 
 `pDesc`
 
-Required input. Points to a [`D3D12_RESOURCE_DESC2`](#resource-desc2).
+[in] Required. Points to a [`D3D12_RESOURCE_DESC2`](#resource-desc2).
 
 The remaining parameters have the same meanings as in [`GetCopyableFootprints`](#get-copyable-footprints).
 

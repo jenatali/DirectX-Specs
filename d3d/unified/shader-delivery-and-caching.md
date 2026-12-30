@@ -134,7 +134,7 @@ typedef enum D3D12_SHADER_CACHE_MODE
 | `D3D12_SHADER_CACHE_MODE_REGISTERED` | The runtime opens a registered component's database read-only for the current adapter family. |
 
 `DISK` caches can be cleared in one of these ways:
-1. Explicitly, by calling `SetDeleteOnDestroy()` on a writable session, and then releasing all corresponding sessions.
+1. Explicitly, by calling [`SetDeleteOnDestroy`](#id3d12shadercachesession-setdeleteondestroy) on a writable session, and then releasing all corresponding sessions.
 2. Explicitly, by calling [`ShaderCacheControl`](#id3d12device9-shadercachecontrol) with `D3D12_SHADER_CACHE_KIND_FLAG_APPLICATION_MANAGED` and `CLEAR`.
 3. Implicitly, on a [version mismatch](#session-identity) when reopening a writable cache.
 4. Externally, by the disk cleanup utility enumerating it and clearing it. This will not happen for caches created with the `D3D12_SHADER_CACHE_FLAG_USE_WORKING_DIR` flag.
@@ -922,7 +922,7 @@ void SetDeleteOnDestroy();
 
 #### Behavior
 
-The method has no effect on a read-only session. For a writable session, the runtime clears the underlying cache when all corresponding session objects have been destroyed.
+The method has no effect on a read-only session. For a writable disk cache, deletion requires [`D3D12_SHADER_CACHE_SUPPORT_SHADER_SESSION_DELETE`](#d3d12-shader-cache-support-flags). If supported, the runtime deletes the cache when the last corresponding session object is destroyed. Otherwise, `SetDeleteOnDestroy` has no effect.
 
 See [`D3D12_SHADER_CACHE_MODE`](#d3d12-shader-cache-mode) for other ways to clear `DISK` caches.
 

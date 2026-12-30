@@ -116,11 +116,11 @@ Disable direct modes.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_H264_DIRECT_MODES_SPATIAL`
 
-Enables Direct spatial mode. Please check for support in <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-055:5:modified:source-70589427442cc7a8-0-0 -->D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_DIRECT_SPATIAL_ENCODING_SUPPORT<!-- d3d12-review-inline:end:video-encoding-controls:S01-055:5:modified:source-70589427442cc7a8-0-0 --></ins>.
+Enables Direct spatial mode. Please check for support in D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_DIRECT_SPATIAL_ENCODING_SUPPORT.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_H264_DIRECT_MODES_TEMPORAL`
 
-Enables Direct temporal mode. Please check for support in <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-055:7:modified:source-3723c47a03c9f476-0-0 -->D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_DIRECT_TEMPORAL_ENCODING_SUPPORT<!-- d3d12-review-inline:end:video-encoding-controls:S01-055:7:modified:source-3723c47a03c9f476-0-0 --></ins>.
+Enables Direct temporal mode. Please check for support in D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_DIRECT_TEMPORAL_ENCODING_SUPPORT.
 
 <a id="source-s01-056"></a>
 
@@ -138,15 +138,15 @@ No Flags.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_H264_FLAG_USE_CONSTRAINED_INTRAPREDICTION`
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:encode-fixes:0:modified:h264 -->Enables constrained intra prediction. For the restriction on using inter-coded neighbors for intra prediction, see `constrained_intra_pred_flag` in the picture parameter set semantics of [ITU-T H.264](https://www.itu.int/rec/T-REC-H.264), clause 7.4.2.2.<!-- d3d12-review-inline:end:video-encoding-codecs:encode-fixes:0:modified:h264 --></ins> Please check for support in <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-056:6:modified:source-556c42bcd08b2392-0-0 -->D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_CONSTRAINED_INTRAPREDICTION_SUPPORT<!-- d3d12-review-inline:end:video-encoding-controls:S01-056:6:modified:source-556c42bcd08b2392-0-0 --></ins>.
+<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:encode-fixes:0:modified:h264 -->Enables constrained intra prediction. For the restriction on using inter-coded neighbors for intra prediction, see `constrained_intra_pred_flag` in the picture parameter set semantics of [ITU-T H.264](https://www.itu.int/rec/T-REC-H.264), clause 7.4.2.2.<!-- d3d12-review-inline:end:video-encoding-codecs:encode-fixes:0:modified:h264 --></ins> Please check for support in D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_CONSTRAINED_INTRAPREDICTION_SUPPORT.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_H264_FLAG_USE_ADAPTIVE_8x8_TRANSFORM`
 
-If activated, enables the usage of adaptive 8x8 transform. Please check for support in <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-056:8:modified:source-a96f577ceb818db3-0-0 -->D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_ADAPTIVE_8x8_TRANSFORM_ENCODING_SUPPORT<!-- d3d12-review-inline:end:video-encoding-controls:S01-056:8:modified:source-a96f577ceb818db3-0-0 --></ins>.
+If activated, enables the usage of adaptive 8x8 transform. Please check for support in D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_ADAPTIVE_8x8_TRANSFORM_ENCODING_SUPPORT.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_H264_FLAG_ENABLE_CABAC_ENCODING`
 
-If set to 1 enables CABAC entropy coding. If turned off, will use CAVLC. Please check for support in <ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-056:10:modified:source-40309f0cddb71307-0-0 -->D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_CABAC_ENCODING_SUPPORT<!-- d3d12-review-inline:end:video-encoding-controls:S01-056:10:modified:source-40309f0cddb71307-0-0 --></ins>.
+If set to 1 enables CABAC entropy coding. If turned off, will use CAVLC. Please check for support in D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_H264_FLAG_CABAC_ENCODING_SUPPORT.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_H264_FLAG_ALLOW_REQUEST_INTRA_CONSTRAINED_SLICES`
 
@@ -643,8 +643,6 @@ For <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S03-008:1:modified
 
 Released declaration: [`D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAGS`](video-encoding-types.md#d3d12-video-encoder-codec-configuration-support-hevc-flags).
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:7:modified:revision -->Reports HW capabilities for HEVC.<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:7:modified:revision --></ins>
-
 #### Constants
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAG_NONE`
@@ -704,19 +702,19 @@ Indicates possible values for luma coding block sizes for HEVC. These values can
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_CUSIZE_8x8`
 
-Indicates a luma coding block <ins><!-- d3d12-review-inline:begin:video-encoding-controls:weekend-vi06-cu8:0:preserved-repair:of -->of<!-- d3d12-review-inline:end:video-encoding-controls:weekend-vi06-cu8:0:preserved-repair:of --></ins> pixel size 8.
+Indicates a luma coding block of pixel size 8.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_CUSIZE_16x16`
 
-Indicates a luma coding block <ins><!-- d3d12-review-inline:begin:video-encoding-controls:weekend-vi06-cu16:0:preserved-repair:of -->of<!-- d3d12-review-inline:end:video-encoding-controls:weekend-vi06-cu16:0:preserved-repair:of --></ins> pixel size 16.
+Indicates a luma coding block of pixel size 16.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_CUSIZE_32x32`
 
-Indicates a luma coding block <ins><!-- d3d12-review-inline:begin:video-encoding-controls:weekend-vi06-cu32:0:preserved-repair:of -->of<!-- d3d12-review-inline:end:video-encoding-controls:weekend-vi06-cu32:0:preserved-repair:of --></ins> pixel size 32.
+Indicates a luma coding block of pixel size 32.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_CUSIZE_64x64`
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-controls:S01-045:9:modified:vi06-of -->Indicates a luma coding block of pixel size 64.<!-- d3d12-review-inline:end:video-encoding-controls:S01-045:9:modified:vi06-of --></ins>
+Indicates a luma coding block of pixel size 64.
 
 <a id="source-s01-046"></a>
 
@@ -730,19 +728,19 @@ Indicates possible values for luma transform block sizes for HEVC. These values 
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_TUSIZE_4x4`
 
-Indicates a luma transform block <ins><!-- d3d12-review-inline:begin:video-encoding-controls:weekend-vi06-tu4:0:preserved-repair:of -->of<!-- d3d12-review-inline:end:video-encoding-controls:weekend-vi06-tu4:0:preserved-repair:of --></ins> pixel size 4.
+Indicates a luma transform block of pixel size 4.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_TUSIZE_8x8`
 
-Indicates a luma transform block <ins><!-- d3d12-review-inline:begin:video-encoding-controls:weekend-vi06-tu8:0:preserved-repair:of -->of<!-- d3d12-review-inline:end:video-encoding-controls:weekend-vi06-tu8:0:preserved-repair:of --></ins> pixel size 8.
+Indicates a luma transform block of pixel size 8.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_TUSIZE_16x16`
 
-Indicates a luma transform block <ins><!-- d3d12-review-inline:begin:video-encoding-controls:weekend-vi06-tu16:0:preserved-repair:of -->of<!-- d3d12-review-inline:end:video-encoding-controls:weekend-vi06-tu16:0:preserved-repair:of --></ins> pixel size 16.
+Indicates a luma transform block of pixel size 16.
 
 `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_TUSIZE_32x32`
 
-Indicates a luma transform block <ins><!-- d3d12-review-inline:begin:video-encoding-controls:weekend-vi06-tu32:0:preserved-repair:of -->of<!-- d3d12-review-inline:end:video-encoding-controls:weekend-vi06-tu32:0:preserved-repair:of --></ins> pixel size 32.
+Indicates a luma transform block of pixel size 32.
 
 <a id="source-s01-047"></a>
 
@@ -756,32 +754,32 @@ Used in D3D12_FEATURE_DATA_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT for HEVC. U
 
 `SupportFlags`
 
-Output param. Indicates which optional features are supported for the codec. The flags can be combined.
+[out] Indicates which optional features are supported for the codec. The flags can be combined.
 
 `MinLumaCodingUnitSize`
 
-Input param. Indicates the minimum luma coding block size requested. This value matches what the user will code in SPS.
+[in] Indicates the minimum luma coding block size requested. This value matches what the user will code in SPS.
 
 `MaxLumaCodingUnitSize`
 
-Input param. Indicates the max luma coding block size requested. This value matches what the user will code in SPS.
+[in] Indicates the max luma coding block size requested. This value matches what the user will code in SPS.
 
 `MinLumaTransformUnitSize`
 
-Input param. Indicates the minimum luma transform block size requested. This value matches the pixel size of what the user will code in SPS.log2_min_luma_transform_block_size_minus2.
+[in] Indicates the minimum luma transform block size requested. This value matches the pixel size of what the user will code in SPS.log2_min_luma_transform_block_size_minus2.
 
 `MaxLumaTransformUnitSize`
 
-Input param. Indicates the max luma transform block size requested. This value has to be consistent with the pixel size the user will code in SPS.log2_diff_max_min_luma_transform_block_size.
+[in] Indicates the max luma transform block size requested. This value has to be consistent with the pixel size the user will code in SPS.log2_diff_max_min_luma_transform_block_size.
 The variable MaxTbLog2SizeY is set equal to log2_min_luma_transform_block_size_minus2 + 2 + log2_diff_max_min_luma_transform_block_size.
 
 `max_transform_hierarchy_depth_inter`
 
-Input param. Specifies the maximum hierarchy depth for transform units of coding units coded in inter prediction mode. The value of max_transform_hierarchy_depth_inter shall be in the range of 0 to CtbLog2SizeY − MinTbLog2SizeY, inclusive.
+[in] Specifies the maximum hierarchy depth for transform units of coding units coded in inter prediction mode. The value of max_transform_hierarchy_depth_inter shall be in the range of 0 to CtbLog2SizeY − MinTbLog2SizeY, inclusive.
 
 `max_transform_hierarchy_depth_intra`
 
-Input param. Specifies the maximum hierarchy depth for transform units of coding units coded in intra prediction mode. The value of max_transform_hierarchy_depth_intra shall be in the range of 0 to CtbLog2SizeY − MinTbLog2SizeY, inclusive.
+[in] Specifies the maximum hierarchy depth for transform units of coding units coded in intra prediction mode. The value of max_transform_hierarchy_depth_intra shall be in the range of 0 to CtbLog2SizeY − MinTbLog2SizeY, inclusive.
 
 <a id="source-s03-006"></a>
 
@@ -810,43 +808,43 @@ Released declaration: [`D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC1`](
 
 `allowed_diff_cu_chroma_qp_offset_depth_values`
 
-Driver output. A bitmask indicating which values are allowed to be configured when encoding with `diff_cu_chroma_qp_offset_depth`.
+[out] A bitmask indicating which values are allowed to be configured when encoding with `diff_cu_chroma_qp_offset_depth`.
 
 Codec valid range for support for `diff_cu_chroma_qp_offset_depth` is [0, 3].
 
 `allowed_log2_sao_offset_scale_luma_values`
 
-Driver output. A bitmask indicating which values are allowed to be configured when encoding with `log2_sao_offset_scale_luma`.
+[out] A bitmask indicating which values are allowed to be configured when encoding with `log2_sao_offset_scale_luma`.
 
 Codec valid range for support for `log2_sao_offset_scale_luma` is [0, 6].
 
 `allowed_log2_sao_offset_scale_chroma_values`
 
-Driver output. A bitmask indicating which values are allowed to be configured when encoding with `log2_sao_offset_scale_chroma`.
+[out] A bitmask indicating which values are allowed to be configured when encoding with `log2_sao_offset_scale_chroma`.
 
 Codec valid range for support for `log2_sao_offset_scale_chroma` is [0, 6].
 
 `allowed_log2_max_transform_skip_block_size_minus2_values`
 
-Driver output. A bitmask indicating which values are allowed to be configured when encoding with `log2_max_transform_skip_block_size_minus2`.
+[out] A bitmask indicating which values are allowed to be configured when encoding with `log2_max_transform_skip_block_size_minus2`.
 
 Codec valid range for support for `log2_max_transform_skip_block_size_minus2` is [0, 3].
 
 `allowed_chroma_qp_offset_list_len_minus1_values`
 
-Driver output. A bitmask indicating which values are allowed to be configured when encoding with `chroma_qp_offset_list_len_minus1`.
+[out] A bitmask indicating which values are allowed to be configured when encoding with `chroma_qp_offset_list_len_minus1`.
 
 Codec valid range for support for `chroma_qp_offset_list_len_minus1` is [0, 5].
 
 `allowed_cb_qp_offset_list_values`
 
-Driver output. A bitmask indicating which values are allowed to be configured when encoding with <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:focused-review:864:modified:part0 -->`cb_qp_offset_list`<!-- d3d12-review-inline:end:video-encoding-codecs:focused-review:864:modified:part0 --></ins>.
+[out] A bitmask indicating which values are allowed to be configured when encoding with `cb_qp_offset_list`.
 
 Codec valid range for support for `cb_qp_offset_list[index]` is [-12, 12].
 
 `allowed_cr_qp_offset_list_values`
 
-Driver output. A bitmask indicating which values are allowed to be configured when encoding with <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:focused-review:870:modified:part0 -->`cr_qp_offset_list`<!-- d3d12-review-inline:end:video-encoding-codecs:focused-review:870:modified:part0 --></ins>.
+[out] A bitmask indicating which values are allowed to be configured when encoding with `cr_qp_offset_list`.
 
 Codec valid range for support for `cr_qp_offset_list[index]` is [-12, 12].
 
@@ -859,7 +857,7 @@ Released declaration: [`D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_HEVC_FLAGS`](vid
 <a id="source-s03-009"></a>
 
 Defines the set of flags for the codec-specific encoder configuration properties and SPS syntax. These flags set by the client must conform to the caps reported in <ins><!-- d3d12-review-inline:begin:video-encoding-controls:destination-20261218:15:modified:revision -->[`D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAGS`](#source-s01-044)<!-- d3d12-review-inline:end:video-encoding-controls:destination-20261218:15:modified:revision --></ins> and <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S03-009:0 -->[`D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAGS1`](#source-s03-006)<!-- d3d12-review-inline:end:video-encoding-codecs:S03-009:0 --></ins>.
-Also, the coded <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S03-009:1:modified:source-9280266c4bac7e66-0-0 -->bitstream<!-- d3d12-review-inline:end:video-encoding-codecs:S03-009:1:modified:source-9280266c4bac7e66-0-0 --></ins> headers for the current frame where the associated syntax with these flags is used must match with the ones set when recording EncodeFrame for the current frame.
+Also, the coded bitstream headers for the current frame where the associated syntax with these flags is used must match with the ones set when recording EncodeFrame for the current frame.
 
 #### Constants
 
@@ -1049,7 +1047,7 @@ Released declaration: [`D3D12_VIDEO_ENCODER_PICTURE_CONTROL_CODEC_DATA_HEVC_FLAG
 <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S03-010:0 -->See also [HEVC1 picture parameters](#source-s03-011).<!-- d3d12-review-inline:end:video-encoding-codecs:S03-010:0 --></ins>
 
 Defines the set of flags for the codec-specific picture control properties and PPS syntax. These flags set by the client must conform to the caps reported in `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAGS` and `D3D12_VIDEO_ENCODER_CODEC_CONFIGURATION_SUPPORT_HEVC_FLAGS1`.
-Also, the coded <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S03-010:1:modified:source-8d83fcd712e59d8c-0-0 -->bitstream<!-- d3d12-review-inline:end:video-encoding-codecs:S03-010:1:modified:source-8d83fcd712e59d8c-0-0 --></ins> headers for the current frame where the associated syntax with these flags is used must match with the ones set when recording EncodeFrame for the current frame.
+Also, the coded bitstream headers for the current frame where the associated syntax with these flags is used must match with the ones set when recording EncodeFrame for the current frame.
 
 #### Constants
 
@@ -1612,19 +1610,19 @@ Released declaration: [`D3D12_VIDEO_ENCODER_AV1_CODEC_CONFIGURATION_SUPPORT`](vi
 
 `SupportedFeatureFlags`
 
-Output param. Indicates which features are supported for the codec. Supported features can be set or not by the API Client.
+[out] Indicates which features are supported for the codec. Supported features can be set or not by the API Client.
 
 `RequiredFeatureFlags`
 
-Output param. Indicates which features the driver **requires** to be set.
+[out] Indicates which features the driver **requires** to be set.
 
 `SupportedInterpolationFilters`
 
-Output parameter. Indicates which values can be selected on input parameters of type D3D12_VIDEO_ENCODER_AV1_INTERPOLATION_FILTERS.
+[out] Indicates which values can be selected on input parameters of type D3D12_VIDEO_ENCODER_AV1_INTERPOLATION_FILTERS.
 
 `SupportedRestorationParams`
 
-Output parameter. Indicates which values can be selected as input parameters for *FrameRestorationType* and *LoopRestorationPixelSize* in *D3D12_VIDEO_ENCODER_AV1_RESTORATION_CONFIG*.
+[out] Indicates which values can be selected as input parameters for *FrameRestorationType* and *LoopRestorationPixelSize* in *D3D12_VIDEO_ENCODER_AV1_RESTORATION_CONFIG*.
 
 The first array indexing corresponds to the restoration filter type:
 
@@ -1651,17 +1649,17 @@ The value returned in SupportedRestorationParams[i][j] is a bitflag mask indicat
 
 `SupportedSegmentationModes`
 
-Output parameter. Indicates which segmentation modes can be selected in D3D12_VIDEO_ENCODER_AV1_SEGMENTATION_CONFIG.
+[out] Indicates which segmentation modes can be selected in D3D12_VIDEO_ENCODER_AV1_SEGMENTATION_CONFIG.
 
 `SupportedTxModes`
 
-Output parameter. Indicates which values can be selected on input parameters of type D3D12_VIDEO_ENCODER_AV1_TX_MODE for different D3D12_VIDEO_ENCODER_AV1_FRAME_TYPE.
+[out] Indicates which values can be selected on input parameters of type D3D12_VIDEO_ENCODER_AV1_TX_MODE for different D3D12_VIDEO_ENCODER_AV1_FRAME_TYPE.
 
 **Note**: Driver must support at least 1 mode for each frame type (ie. mask value cannot be 0).
 
 `SegmentationBlockSize`
 
-Output parameter. Indicates the block size for the segment map.
+[out] Indicates the block size for the segment map.
 <ins><!-- d3d12-review-inline:begin:video-encoding-codecs:weekend-vi06-segment-block:0:modified:grammar -->This is the block size for both input blocks in D3D12_VIDEO_ENCODER_AV1_SEGMENTATION_MAP for custom segmentation and the segment map written in the compressed bitstream by the driver in auto segmentation.<!-- d3d12-review-inline:end:video-encoding-codecs:weekend-vi06-segment-block:0:modified:grammar --></ins>
 
 `PostEncodeValuesFlags`
@@ -1744,19 +1742,19 @@ Released declaration: [`D3D12_VIDEO_ENCODER_CODEC_AV1_PICTURE_CONTROL_SUPPORT`](
 
 `PredictionMode`
 
-Input param. The requested prediction mode to be used. The driver must return the output parameters below assuming a frame will be encoded using this prediction mode in the picture params structure.
+[in] The requested prediction mode to be used. The driver must return the output parameters below assuming a frame will be encoded using this prediction mode in the picture params structure.
 
 `MaxUniqueReferencesPerFrame`
 
-Output param. Indicates how many unique reference frames in the DPB can be selected at the same time for a given frame from any of the reference types (LAST, ..., ALTREF, etc) in the picture control parameters from the DPB that the API Client manages. In other words, the maximum number of distinct (and with ReconstructedPictureResourceIndex != 0xFF) entries in D3D12_VIDEO_ENCODE_REFERENCE_FRAMES.ppTexture2Ds[ReferenceFramesReconPictureDescriptors[ReferenceIndices[i]].ReconstructedPictureResourceIndex] for i in [0..<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S02-037:5:modified:source-caf4293b23223a62-0-0 -->6<!-- d3d12-review-inline:end:video-encoding-codecs:S02-037:5:modified:source-caf4293b23223a62-0-0 --></ins>].
+[out] Indicates how many unique reference frames in the DPB can be selected at the same time for a given frame from any of the reference types (LAST, ..., ALTREF, etc) in the picture control parameters from the DPB that the API Client manages. In other words, the maximum number of distinct (and with ReconstructedPictureResourceIndex != 0xFF) entries in D3D12_VIDEO_ENCODE_REFERENCE_FRAMES.ppTexture2Ds[ReferenceFramesReconPictureDescriptors[ReferenceIndices[i]].ReconstructedPictureResourceIndex] for i in [0..<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:S02-037:5:modified:source-caf4293b23223a62-0-0 -->6<!-- d3d12-review-inline:end:video-encoding-codecs:S02-037:5:modified:source-caf4293b23223a62-0-0 --></ins>].
 
 `SupportedFrameTypes`
 
-Output param. Indicates the supported frame types to be used in D3D12_VIDEO_ENCODER_AV1_FRAME_TYPE.
+[out] Indicates the supported frame types to be used in D3D12_VIDEO_ENCODER_AV1_FRAME_TYPE.
 
 `SupportedReferenceWarpedMotionFlags`
 
-Output param. Indicates the supported types to be used in D3D12_VIDEO_ENCODER_AV1_REFERENCE_PICTURE_WARPED_MOTION_INFO.TransformationType.
+[out] Indicates the supported types to be used in D3D12_VIDEO_ENCODER_AV1_REFERENCE_PICTURE_WARPED_MOTION_INFO.TransformationType.
 
 <a id="source-s02-039"></a>
 
@@ -1815,7 +1813,7 @@ Similarly, if spatial scalability is supported, the different resolutions of the
 
 ### D3D12_FEATURE_DATA_VIDEO_ENCODER_FRAME_SUBREGION_LAYOUT_CONFIG
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_ENCODER_FRAME_SUBREGION_LAYOUT_CONFIG-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_ENCODER_FRAME_SUBREGION_LAYOUT_CONFIG` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-encoding-codecs:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_ENCODER_FRAME_SUBREGION_LAYOUT_CONFIG-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_ENCODER_FRAME_SUBREGION_LAYOUT_CONFIG` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 Released declaration: [`D3D12_FEATURE_DATA_VIDEO_ENCODER_FRAME_SUBREGION_LAYOUT_CONFIG`](video-encoding-types.md#d3d12-feature-data-video-encoder-frame-subregion-layout-config).
 
@@ -1871,52 +1869,52 @@ Released declaration: [`D3D12_VIDEO_ENCODER_AV1_FRAME_SUBREGION_LAYOUT_CONFIG_SU
 
 `Use128SuperBlocks`
 
-Input parameter. Indicates if the returned values by the driver in superblock units need to be expressed as 128x128 superblocks.
+[in] Indicates if the returned values by the driver in superblock units need to be expressed as 128x128 superblocks.
 Otherwise the superblock default size 64x64 must be used.
 
 `TilesConfiguration`
 
-Input parameter. Desired tile configuration to check support for.
+[in] Desired tile configuration to check support for.
 
 `ValidationFlags`
 
-Output parameter. Indicates more details when D3D12_FEATURE_DATA_VIDEO_ENCODER_FRAME_SUBREGION_LAYOUT_CONFIG.IsSupported is false.
+[out] Indicates more details when D3D12_FEATURE_DATA_VIDEO_ENCODER_FRAME_SUBREGION_LAYOUT_CONFIG.IsSupported is false.
 
 `MinTileRows`
 
-Output parameter. Minimum number of horizontal partitions.
+[out] Minimum number of horizontal partitions.
 
 `MaxTileRows`
 
-Output parameter. Maximum number of horizontal partitions.
+[out] Maximum number of horizontal partitions.
 
 `MinTileCols`
 
-Output parameter. Minimum number of vertical partitions.
+[out] Minimum number of vertical partitions.
 
 `MaxTileCols`
 
-Output parameter. Maximum number of vertical partitions.
+[out] Maximum number of vertical partitions.
 
 `MinTileWidth`
 
-Output parameter. Minimum width of any tile, in superblock units.
+[out] Minimum width of any tile, in superblock units.
 
 `MaxTileWidth`
 
-Output parameter. Maximum width of any tile, in superblock units.
+[out] Maximum width of any tile, in superblock units.
 
 `MinTileArea`
 
-Output parameter. Minimum dimension of any tile, in superblock units.
+[out] Minimum dimension of any tile, in superblock units.
 
 `MaxTileArea`
 
-Output parameter. Maximum dimension of any tile, in superblock units.
+[out] Maximum dimension of any tile, in superblock units.
 
 `TileSizeBytesMinus1`
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:59:modified:revision -->Output parameter. The number of bytes used to code a tile size, minus one. The application writes this value to `tile_size_bytes_minus_1` in `tile_info()`. It uses `TileSizeBytesMinus1 + 1` bytes to code `tile_size_minus_1` in `tile_group_obu()`. See the [AV1 resolved layout](video-encoding-controls.md#source-s02-077) for the payload size calculation.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:59:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:59:modified:revision -->[out] The number of bytes used to code a tile size, minus one. The application writes this value to `tile_size_bytes_minus_1` in `tile_info()`. It uses `TileSizeBytesMinus1 + 1` bytes to code `tile_size_minus_1` in `tile_group_obu()`. See the [AV1 resolved layout](video-encoding-controls.md#source-s02-077) for the payload size calculation.<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:59:modified:revision --></ins>
 
 <a id="source-s02-040"></a>
 
@@ -2008,7 +2006,7 @@ Widths of tile cols.
 
 `ContextUpdateTileId`
 
-<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:90:modified:revision -->Input. Specifies `context_update_tile_id` in the AV1 frame header. In either grid mode the driver may override this value after `EncodeFrame` execution if it reported `D3D12_VIDEO_ENCODER_AV1_POST_ENCODE_VALUES_FLAG_CONTEXT_UPDATE_TILE_ID`. Otherwise, it must copy the input unchanged. In both cases, the driver writes `ContextUpdateTileId` in the [resolved tile layout](video-encoding-controls.md#source-s02-077).<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:90:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-encoding-codecs:destination-20261218:90:modified:revision -->[in] Specifies `context_update_tile_id` in the AV1 frame header. In either grid mode the driver may override this value after `EncodeFrame` execution if it reported `D3D12_VIDEO_ENCODER_AV1_POST_ENCODE_VALUES_FLAG_CONTEXT_UPDATE_TILE_ID`. Otherwise, it must copy the input unchanged. In both cases, the driver writes `ContextUpdateTileId` in the [resolved tile layout](video-encoding-controls.md#source-s02-077).<!-- d3d12-review-inline:end:video-encoding-codecs:destination-20261218:90:modified:revision --></ins>
 
 #### Remarks
 

@@ -1272,7 +1272,7 @@ Optional event signaled when the commit's background tasks finish. Must be null 
 
 `pbFurtherMeasurementsDesired`
 
-Optional output that receives `TRUE` if the driver requests [further measurements](#further-measurements) and `FALSE` at steady state.
+[out, optional] Receives `TRUE` if the driver requests [further measurements](#further-measurements) and `FALSE` at steady state.
 
 
 #### Return values

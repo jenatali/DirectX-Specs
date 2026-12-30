@@ -165,7 +165,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_PROCESS_SUPPORT
 
 ### D3D12_FEATURE_DATA_VIDEO_PROCESS_SUPPORT1
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:28:authored:queries -->Query: `D3D12_FEATURE_VIDEO_PROCESS_SUPPORT1` (53) with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support). All members except `SupportLUT` have the meanings and directions defined by [D3D12_FEATURE_DATA_VIDEO_PROCESS_SUPPORT](#d3d12-feature-data-video-process-support).<!-- d3d12-review-inline:end:video-processing:retailvideo621:28:authored:queries --></ins>
+Query: `D3D12_FEATURE_VIDEO_PROCESS_SUPPORT1` (53) with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support). <ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:28:authored:queries -->All members except `SupportLUT` have the meanings and directions defined by [D3D12_FEATURE_DATA_VIDEO_PROCESS_SUPPORT](#d3d12-feature-data-video-process-support).<!-- d3d12-review-inline:end:video-processing:retailvideo621:28:authored:queries --></ins>
 
 ```cpp
 typedef struct D3D12_FEATURE_DATA_VIDEO_PROCESS_SUPPORT1
@@ -988,7 +988,7 @@ typedef enum D3D12_VIDEO_PROCESS_ALPHA_FILL_MODE
 
 ### D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE
 
-<ins><!-- d3d12-review-inline:begin:video-processing:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_PROCESSOR_SIZE` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-processing:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_PROCESSOR_SIZE` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 Describes the allocation size of an <ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:27:authored:revision -->unprotected<!-- d3d12-review-inline:end:video-processing:destination-20261218:27:authored:revision --></ins> video <ins><!-- d3d12-review-inline:begin:video-process:P-d3d12_feature_data_video_processor_size-summary:0:modified:source-1f76c48a6d6e06ef-0-0 -->processor<!-- d3d12-review-inline:end:video-process:P-d3d12_feature_data_video_processor_size-summary:0:modified:source-1f76c48a6d6e06ef-0-0 --></ins>.
 
@@ -1034,7 +1034,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE
 
 ### D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE1
 
-<ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:29:authored:revision -->Query: `D3D12_FEATURE_VIDEO_PROCESSOR_SIZE1` (32) with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support). The common members have the meanings and directions defined by [D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE](#d3d12-feature-data-video-processor-size).<!-- d3d12-review-inline:end:video-processing:destination-20261218:29:authored:revision --></ins>
+Query: `D3D12_FEATURE_VIDEO_PROCESSOR_SIZE1` (32) with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support). <ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:29:authored:revision -->The common members have the meanings and directions defined by [D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE](#d3d12-feature-data-video-processor-size).<!-- d3d12-review-inline:end:video-processing:destination-20261218:29:authored:revision --></ins>
 
 ```cpp
 typedef struct D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE1
@@ -1059,7 +1059,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE1
 
 ### D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE2
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:38:authored:queries -->Query: `D3D12_FEATURE_VIDEO_PROCESSOR_SIZE2` (54) with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-processing:retailvideo621:38:authored:queries --></ins>
+Query: `D3D12_FEATURE_VIDEO_PROCESSOR_SIZE2` (54) with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 ```cpp
 typedef struct D3D12_FEATURE_DATA_VIDEO_PROCESSOR_SIZE2
@@ -1378,7 +1378,7 @@ HRESULT GetInputStreamDescs1(
 
 #### Return values
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:12:authored:reflection -->As for [GetInputStreamDescs](#video-processor-get-input-stream-descs), the method returns `E_INVALIDARG` for a mismatched count or a null output pointer. Otherwise it returns `S_OK`.<!-- d3d12-review-inline:end:video-processing:retailvideo621:12:authored:reflection --></ins>
+<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:12:authored:reflection -->See the [return values for `GetInputStreamDescs`](#video-processor-get-input-stream-descs).<!-- d3d12-review-inline:end:video-processing:retailvideo621:12:authored:reflection --></ins>
 
 <a id="video-processor-get-output-stream-desc"></a>
 
@@ -1416,15 +1416,15 @@ HRESULT GetProtectedResourceSession(
 
 <ins><!-- d3d12-review-inline:begin:video-process:AB-id3d12videoprocessor1-getprotectedresourcesession-contract:2:authored:migration-8bd70e5deebd23e7-0 -->`riid`
 
-Selects an interface on the associated protected resource session.
+[in] Selects an interface on the associated protected resource session.
 
 `ppProtectedSession`
 
-Receives that interface with a caller-owned COM reference.<!-- d3d12-review-inline:end:video-process:AB-id3d12videoprocessor1-getprotectedresourcesession-contract:2:authored:migration-8bd70e5deebd23e7-0 --></ins>
+[out, optional] If supplied, receives a caller-owned reference to that interface on success.<!-- d3d12-review-inline:end:video-process:AB-id3d12videoprocessor1-getprotectedresourcesession-contract:2:authored:migration-8bd70e5deebd23e7-0 --></ins>
 
 #### Return values
 
-<ins><!-- d3d12-review-inline:begin:video-process:AB-id3d12videoprocessor1-getprotectedresourcesession-contract:4:authored:migration-9a454cb07437c167-0 -->If no session is associated with the object, the method sets `*ppProtectedSession` to null and returns `DXGI_ERROR_NOT_FOUND`. Otherwise, it queries the session for `riid` and returns the resulting `HRESULT`, including `E_NOINTERFACE` for an unsupported interface.<!-- d3d12-review-inline:end:video-process:AB-id3d12videoprocessor1-getprotectedresourcesession-contract:4:authored:migration-9a454cb07437c167-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-process:AB-id3d12videoprocessor1-getprotectedresourcesession-contract:4:authored:migration-9a454cb07437c167-0 -->If no session is associated with the object, the method writes null to the supplied output and returns `DXGI_ERROR_NOT_FOUND`. Otherwise, it queries the session for `riid` and returns the resulting `HRESULT`, including `E_NOINTERFACE` for an unsupported interface.<!-- d3d12-review-inline:end:video-process:AB-id3d12videoprocessor1-getprotectedresourcesession-contract:4:authored:migration-9a454cb07437c167-0 --></ins>
 
 <a id="process-recording"></a>
 

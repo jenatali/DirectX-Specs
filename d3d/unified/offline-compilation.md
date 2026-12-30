@@ -731,6 +731,43 @@ The compiler plugin may sub-divide DDI objects (PSOs, SOs, and Partial SOs) in a
 
 Stored values in cache sessions may be directly compared with previous compiler version output, adapter families considered to be similar in some fashion, etc. for further deduplication.  Compilers should refrain from storing additional data in the same value buffer that causes comparison failure when compiled binaries are otherwise identical.  Compilers can instead store compiler metadata for each compiler output for this type of data instead.  For example, storing compiler version or application version information that produced a binary with the value will cause comparison to fail even if they are otherwise identical.
 
+<a id="psdb-format"></a>
+
+#### Precompiled shader database format (version 5)
+
+A version 5 PSDB has SQLite `application_id` `0xd3d12cdb` (signed value `-741266213`) and `user_version` 5. These identify the file format. The runtime checks the application and compiler information in `app_id` and `compiler_id` for [compatibility with the application and driver](runtime-cache-discovery.md#compatibility). Each identity table is created when its identity is first stored and contains one row with `id = 0`.
+
+To find the compiled values for a group, look up its key in `groupkeys` and match `groupkeys.keyid` to `groups.groupkeyid`. Each `groups.valuekeyid` identifies a row in `keys`. Several groups can refer to the same value key. For example, two pipelines that use the same compiled shader can share its code.
+
+`vals` stores one row per value key and [value type](#d3d12_compiler_value_type). Object code (0), compiler metadata (1), debug PDB (2) and performance data (3) for the same key have the same `keyid` and different `type` values.
+
+```sql
+PRAGMA user_version = 5;
+PRAGMA application_id = -741266213;
+
+CREATE TABLE keys(keyid INTEGER PRIMARY KEY, key BLOB, last_accessed REAL);
+CREATE UNIQUE INDEX key_index ON keys(key);
+CREATE INDEX lru ON keys(last_accessed DESC);
+
+CREATE TABLE vals(keyid INTEGER REFERENCES keys(keyid) ON DELETE CASCADE, type INTEGER, value BLOB);
+CREATE UNIQUE INDEX value_index ON vals(keyid, type);
+
+CREATE TABLE groupkeys(keyid INTEGER PRIMARY KEY, key BLOB, version INTEGER);
+CREATE UNIQUE INDEX groupkey_index ON groupkeys(key);
+CREATE TABLE groups(groupkeyid INTEGER REFERENCES groupkeys(keyid) ON DELETE CASCADE, valuekeyid INTEGER);
+
+CREATE TABLE app_id(id INTEGER PRIMARY KEY, exe_path TEXT, app_name TEXT, engine_name TEXT,
+    app_version INTEGER, engine_version INTEGER, app_profile_version INTEGER);
+CREATE TABLE compiler_id(id INTEGER PRIMARY KEY, abi INTEGER, version INTEGER, family TEXT);
+```
+
+The runtime also maintains `keys.pinned` and `cache_meta` in writable caches. Opening an older version 5 file for writing adds them if absent, without changing `user_version`. Existing keys default to unpinned. Read-only opens do not require these additions.
+
+```sql
+ALTER TABLE keys ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS cache_meta(name TEXT PRIMARY KEY, value INTEGER, text_value TEXT);
+```
+
 <a id="output-types"></a>
 
 ### Public output types

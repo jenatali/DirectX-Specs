@@ -82,11 +82,11 @@ State objects combine shader libraries, exports and configuration into collectio
 
 ### Shader delivery
 
-[Shader delivery and caching](shader-delivery-and-caching.md) describes <ins><!-- d3d12-review-inline:begin:index:cache-input:0:modified:scope -->application cache sessions and control of the runtime and driver caches.<!-- d3d12-review-inline:end:index:cache-input:0:modified:scope --></ins>
+[Shader delivery and caching](shader-delivery-and-caching.md) describes application cache sessions and control of the runtime and driver caches.
 
 [Advanced Shader Delivery](advanced-shader-delivery.md) lets an application use code compiled for its GPU before it runs. The process has four stages:
 
-1. [State object databases and application identity](state-object-databases-and-identity.md) — capture creation inputs in the [published database format](state-object-database-format.md).
+1. [State object databases and application identity](state-object-databases-and-identity.md) — capture creation inputs in the [database format](state-object-databases-and-identity.md#database-format).
 2. [Offline compilation](offline-compilation.md) — compile those inputs for a target adapter family using a compiler plugin.
 3. [Shader cache registration](shader-cache-registration.md) — associate installed databases with an application and its components.
 4. [Runtime cache discovery and compatibility selection](runtime-cache-discovery.md) — find compatible databases and look up compiled values during object creation.

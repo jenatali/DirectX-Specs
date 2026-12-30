@@ -537,7 +537,7 @@ HRESULT CreateVideoExtensionCommand(
 
 Creates a video extension command.
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:13:modified:revision -->The runtime copies the creation description. In the inspected runtime, creation translates a temporary copy of a nonempty creation blob before calling the driver.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:13:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:13:modified:revision -->The runtime copies the creation description. Before calling the driver, the inspected runtime translates a temporary copy of any nonempty creation blob.<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:13:modified:revision --></ins>
 
 #### Parameters
 
@@ -698,7 +698,7 @@ For commands that will execute, the application must retain its own references t
 | `D3D12_COMMAND_LIST_SUPPORT_FLAG_VIDEO_PROCESS` | `D3D12_RESOURCE_STATE_VIDEO_PROCESS_READ` | `D3D12_RESOURCE_STATE_VIDEO_PROCESS_WRITE` |
 | `D3D12_COMMAND_LIST_SUPPORT_FLAG_VIDEO_ENCODE` | `D3D12_RESOURCE_STATE_VIDEO_ENCODE_READ` | `D3D12_RESOURCE_STATE_VIDEO_ENCODE_WRITE` |
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:10:modified:revision -->See [Video resources](video.md#video-resource-contract). See
+<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:10:modified:revision -->See [Video resources](video.md#video-resource-contract),
 [enhanced decode](synchronization.md#decode-enhanced-barrier),
 [enhanced process](synchronization.md#process-enhanced-barrier),
 [enhanced encode](synchronization.md#encode-enhanced-barrier) barriers,

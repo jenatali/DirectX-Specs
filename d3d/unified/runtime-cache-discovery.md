@@ -47,7 +47,7 @@ The runtime uses the application description configured with [`SetApplicationIde
 
 ## Recognized databases and compatibility
 
-For automatic read-only consumption, the file must be readable as a recognized PSDB, contain the required identity metadata and satisfy the application and target compatibility checks.
+For automatic read-only consumption, the file must be readable as a recognized [PSDB](offline-compilation.md#psdb-format), contain the required identity metadata and satisfy the application and target compatibility checks.
 
 [`D3D_SHADER_CACHE_COMPILER_PROPERTIES`](shader-cache-registration.md#d3d_shader_cache_compiler_properties) are used to determine compatibility with the compiler parameters used to produce a PSDB:
 
@@ -99,6 +99,16 @@ During initialization, the runtime copies the configuration, the identity string
 
 See [Control scope and failure ordering](shader-delivery-and-caching.md#cache-control-scope) for the per-device effects of [ShaderCacheControl](shader-delivery-and-caching.md#id3d12device9-shadercachecontrol) and shared cache clearing.
 
+<a id="registration-override"></a>
+
+## Overriding registration for testing
+
+To test a PSDB on Windows without changing the registration catalog, set the D3DConfig `device` option `precompiled-db-path` to the file's path before starting the application. The runtime uses this file instead of the registered `default` component. It reads the settings once per process. An empty path leaves normal discovery in effect.
+
+By default, `precompiled-db-registration-override` is `true`. The runtime takes the [application description](#effective-identity) from the specified file in preference to `SetApplicationIdentity` and registration. A [version 5 PSDB](offline-compilation.md#psdb-format) contains no application GUID, so the runtime uses `GUID_NULL`. The usual [PSDB compatibility checks](#compatibility) apply. If the runtime cannot read the description, it does not fall back to another identity source or open the registered PSDB.
+
+Setting `precompiled-db-registration-override` to `false` overrides only the path. The runtime selects the application identity as usual but skips the compiler and application identity checks for the specified file.
+
 <a id="psdb-selection"></a>
 
 ## Selecting a PSDB for object creation
@@ -109,7 +119,7 @@ its flags for the operation. It uses the first applicable choice:
 1. A non-null `pSession` in a [PSDB subobject](shader-delivery-and-caching.md#psdb-subobject)
    in the pipeline state stream or state object description.
 2. The device's [explicit default](#set-default-psdb), initially unset.
-3. The session opened by [automatic discovery](#default-discovery).
+3. The session opened by [automatic discovery](#default-discovery) or the [registration override](#registration-override).
 
 If `pSession` is null and `Flags` is `D3D12_SHADER_CACHE_SESSION_SUBOBJECT_FLAG_NONE`, the runtime treats the PSDB subobject as omitted. If none of the choices applies, the runtime selects no PSDB. If the selected session is disabled or a lookup misses, the runtime does not try another PSDB.
 
@@ -607,6 +617,8 @@ typedef HRESULT(APIENTRY CALLBACK *PFND3D12DDI_SHADERCACHEUNUSEDVALUE_CB)(
 ```
 
 `pfnShaderCacheUnusedValueCb` reports an unused compiled value hit for a runtime object. The driver must supply valid runtime handles and input storage for the synchronous call.
+
+<ins><!-- d3d12-review-inline:begin:asd-exchange:unused:0:authored:example -->For example, the driver can find compiled code in the cache but decide not to use it after inspecting the accompanying compiler metadata. It can report that hit as unused without evicting the code.<!-- d3d12-review-inline:end:asd-exchange:unused:0:authored:example --></ins>
 
 #### Parameters
 

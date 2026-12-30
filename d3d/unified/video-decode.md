@@ -44,7 +44,7 @@ See [Video device acquisition](video.md#video-device-model) and [video feature a
 
 ### Decode queries
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:protocol -->For the queries in the table, `FeatureSupportDataSize` must equal `sizeof` the named payload, excluding any pointed-to arrays. The caller initializes the input fields before the call. On success, the output fields describe that request. For the profile and format lists, the caller must allocate the result array and supply the exact count from the corresponding count query. The runtime returns `E_INVALIDARG` for a mismatch rather than truncating the list.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:protocol --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:protocol -->For the queries in the table, `FeatureSupportDataSize` must equal `sizeof` the named payload, excluding any pointed-to arrays. The caller must initialize the input fields before the call. On success, the output fields describe that request. For the profile and format lists, the caller must allocate the result array and supply the exact count from the corresponding count query. The runtime returns `E_INVALIDARG` for a mismatch rather than truncating the list.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:protocol --></ins>
 
 <ins><!-- d3d12-review-inline:begin:video-decode:N-cfs-protocol:1:authored:migration-7991d37ade124624-0 -->Queries use a zero-based `NodeIndex`. Creation descriptions use `NodeMask`: zero for a single node or one bit identifying the selected node on a multi-node device.<!-- d3d12-review-inline:end:video-decode:N-cfs-protocol:1:authored:migration-7991d37ade124624-0 --></ins>
 
@@ -70,7 +70,7 @@ See also [protected decode support](video.md#d3d12-feature-data-video-decode-pro
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODE_PROFILE_COUNT
 
-<ins><!-- d3d12-review-inline:begin:video-decode:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_DECODE_PROFILE_COUNT-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_DECODE_PROFILE_COUNT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-decode:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_DECODE_PROFILE_COUNT-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODE_PROFILE_COUNT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 #### Declaration
 
@@ -103,7 +103,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_DECODE_PROFILE_COUNT
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODE_PROFILES
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_PROFILES -->Query: `D3D12_FEATURE_VIDEO_DECODE_PROFILES` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_PROFILES --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODE_PROFILES` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 #### Declaration
 
@@ -218,7 +218,7 @@ The coded frames are not interlaced, often referred to as "progressive".
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODE_FORMAT_COUNT
 
-<ins><!-- d3d12-review-inline:begin:video-decode:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_DECODE_FORMAT_COUNT-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_DECODE_FORMAT_COUNT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-decode:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_DECODE_FORMAT_COUNT-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODE_FORMAT_COUNT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 #### Declaration
 
@@ -256,7 +256,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_DECODE_FORMAT_COUNT
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODE_FORMATS
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_FORMATS -->Query: `D3D12_FEATURE_VIDEO_DECODE_FORMATS` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_FORMATS --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODE_FORMATS` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 #### Declaration
 
@@ -292,7 +292,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_DECODE_FORMATS
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODE_SUPPORT
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_SUPPORT -->Query: `D3D12_FEATURE_VIDEO_DECODE_SUPPORT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_SUPPORT --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODE_SUPPORT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 #### Declaration
 
@@ -344,11 +344,11 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_DECODE_SUPPORT
 
 `SupportFlags`
 
-[out] A combination of values from the [D3D12_VIDEO_DECODE_SUPPORT_FLAGS](#d3d12-video-decode-support-flags) enumeration indicating the support for video decoding. This value is populated by the call to <ins><!-- d3d12-review-inline:begin:video-decode:P-feature_data_video_decode_support-members:16 -->**ID3D12VideoDevice::CheckFeatureSupport**<!-- d3d12-review-inline:end:video-decode:P-feature_data_video_decode_support-members:16 --></ins>.
+[out] A combination of values from the [D3D12_VIDEO_DECODE_SUPPORT_FLAGS](#d3d12-video-decode-support-flags) enumeration indicating the support for video decoding.
 
 `ConfigurationFlags`
 
-[out] A combination of values from the [D3D12_VIDEO_DECODE_CONFIGURATION_FLAGS](#d3d12-video-decode-configuration-flags) enumeration describing the video decode configuration. This value is populated by the call to <ins><!-- d3d12-review-inline:begin:video-decode:P-feature_data_video_decode_support-members:18 -->**ID3D12VideoDevice::CheckFeatureSupport**<!-- d3d12-review-inline:end:video-decode:P-feature_data_video_decode_support-members:18 --></ins>.
+[out] A combination of values from the [D3D12_VIDEO_DECODE_CONFIGURATION_FLAGS](#d3d12-video-decode-configuration-flags) enumeration describing the video decode configuration.
 
 `DecodeTier`
 
@@ -643,15 +643,15 @@ Gets the [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessio
 
 <ins><!-- d3d12-review-inline:begin:video-decode:AB-id3d12videodecoder1-getprotectedresourcesession-contract:2:authored:migration-b0397b7ea2d90e3c-0 -->`riid`
 
-Selects an interface on the associated protected resource session.
+[in] Selects an interface on the associated protected resource session.
 
 `ppProtectedSession`
 
-Receives that interface with a caller-owned COM reference.<!-- d3d12-review-inline:end:video-decode:AB-id3d12videodecoder1-getprotectedresourcesession-contract:2:authored:migration-b0397b7ea2d90e3c-0 --></ins>
+[out, optional] If supplied, receives a caller-owned reference to that interface on success.<!-- d3d12-review-inline:end:video-decode:AB-id3d12videodecoder1-getprotectedresourcesession-contract:2:authored:migration-b0397b7ea2d90e3c-0 --></ins>
 
 #### Return values
 
-<ins><!-- d3d12-review-inline:begin:video-decode:AB-id3d12videodecoder1-getprotectedresourcesession-contract:4:authored:migration-6a3f927b8176d169-0 -->If no session is associated with the object, the method sets `*ppProtectedSession` to null and returns `DXGI_ERROR_NOT_FOUND`. Otherwise, it queries the session for `riid` and returns the resulting `HRESULT`, including `E_NOINTERFACE` for an unsupported interface.<!-- d3d12-review-inline:end:video-decode:AB-id3d12videodecoder1-getprotectedresourcesession-contract:4:authored:migration-6a3f927b8176d169-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:AB-id3d12videodecoder1-getprotectedresourcesession-contract:4:authored:migration-6a3f927b8176d169-0 -->If no session is associated with the object, the method writes null to the supplied output and returns `DXGI_ERROR_NOT_FOUND`. Otherwise, it queries the session for `riid` and returns the resulting `HRESULT`, including `E_NOINTERFACE` for an unsupported interface.<!-- d3d12-review-inline:end:video-decode:AB-id3d12videodecoder1-getprotectedresourcesession-contract:4:authored:migration-6a3f927b8176d169-0 --></ins>
 
 <a id="d3d12-video-decoder-heap-desc"></a>
 
@@ -719,7 +719,7 @@ The *BitRate* and *FrameRate* parameters may also be set to zero. Drivers make w
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODER_HEAP_SIZE
 
-<ins><!-- d3d12-review-inline:begin:video-decode:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_DECODER_HEAP_SIZE-selector:0:authored:reference-normalization -->Query: `D3D12_FEATURE_VIDEO_DECODER_HEAP_SIZE` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-decode:feature-query-layout-D3D12_FEATURE_DATA_VIDEO_DECODER_HEAP_SIZE-selector:0:authored:reference-normalization --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODER_HEAP_SIZE` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 #### Declaration
 
@@ -752,7 +752,7 @@ typedef struct D3D12_FEATURE_DATA_VIDEO_DECODER_HEAP_SIZE
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODER_HEAP_SIZE1
 
-<ins><!-- d3d12-review-inline:begin:video-decode:protection-fixes:0:authored:query -->Query: `D3D12_FEATURE_VIDEO_DECODER_HEAP_SIZE1` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support). The common members have the meanings and directions defined by [D3D12_FEATURE_DATA_VIDEO_DECODER_HEAP_SIZE](#d3d12-feature-data-video-decoder-heap-size).<!-- d3d12-review-inline:end:video-decode:protection-fixes:0:authored:query --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODER_HEAP_SIZE1` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support). <ins><!-- d3d12-review-inline:begin:video-decode:protection-fixes:0:authored:query -->The common members have the meanings and directions defined by [D3D12_FEATURE_DATA_VIDEO_DECODER_HEAP_SIZE](#d3d12-feature-data-video-decoder-heap-size).<!-- d3d12-review-inline:end:video-decode:protection-fixes:0:authored:query --></ins>
 
 #### Declaration
 
@@ -893,15 +893,15 @@ Gets the [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessio
 
 <ins><!-- d3d12-review-inline:begin:video-decode:AB-id3d12videodecoderheap1-getprotectedresourcesession-contract:2:authored:migration-170b8a969556fe0c-0 -->`riid`
 
-Selects an interface on the associated protected resource session.
+[in] Selects an interface on the associated protected resource session.
 
 `ppProtectedSession`
 
-Receives that interface with a caller-owned COM reference.<!-- d3d12-review-inline:end:video-decode:AB-id3d12videodecoderheap1-getprotectedresourcesession-contract:2:authored:migration-170b8a969556fe0c-0 --></ins>
+[out, optional] If supplied, receives a caller-owned reference to that interface on success.<!-- d3d12-review-inline:end:video-decode:AB-id3d12videodecoderheap1-getprotectedresourcesession-contract:2:authored:migration-170b8a969556fe0c-0 --></ins>
 
 #### Return values
 
-<ins><!-- d3d12-review-inline:begin:video-decode:AB-id3d12videodecoderheap1-getprotectedresourcesession-contract:4:authored:migration-4545e9fb7c0e3453-0 -->If no session is associated with the object, the method sets `*ppProtectedSession` to null and returns `DXGI_ERROR_NOT_FOUND`. Otherwise, it queries the session for `riid` and returns the resulting `HRESULT`, including `E_NOINTERFACE` for an unsupported interface.<!-- d3d12-review-inline:end:video-decode:AB-id3d12videodecoderheap1-getprotectedresourcesession-contract:4:authored:migration-4545e9fb7c0e3453-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:video-decode:AB-id3d12videodecoderheap1-getprotectedresourcesession-contract:4:authored:migration-4545e9fb7c0e3453-0 -->See the [return values for `ID3D12VideoDecoder1::GetProtectedResourceSession`](#api-id3d12videodecoder1-getprotectedresourcesession).<!-- d3d12-review-inline:end:video-decode:AB-id3d12videodecoderheap1-getprotectedresourcesession-contract:4:authored:migration-4545e9fb7c0e3453-0 --></ins>
 
 <a id="decode-list-lifecycle"></a>
 
@@ -1287,7 +1287,7 @@ An [ID3D12VideoDecoderHeap](#decode-objects) representing a pointer to the heap 
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODE_CONVERSION_SUPPORT
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_CONVERSION_SUPPORT -->Query: `D3D12_FEATURE_VIDEO_DECODE_CONVERSION_SUPPORT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_CONVERSION_SUPPORT --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODE_CONVERSION_SUPPORT` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 #### Declaration
 
@@ -1543,7 +1543,7 @@ An optional [D3D12_VIDEO_DECODE_CONVERSION_ARGUMENTS](#d3d12-video-decode-conver
 
 ### D3D12_FEATURE_DATA_VIDEO_DECODE_HISTOGRAM
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_HISTOGRAM -->Query: `D3D12_FEATURE_VIDEO_DECODE_HISTOGRAM` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:D3D12_FEATURE_VIDEO_DECODE_HISTOGRAM --></ins>
+Query: `D3D12_FEATURE_VIDEO_DECODE_HISTOGRAM` with [`ID3D12VideoDevice::CheckFeatureSupport`](video.md#video-check-feature-support).
 
 #### Declaration
 
@@ -1948,10 +1948,6 @@ typedef struct D3D12DDI_VIDEO_DECODE_CONFIGURATION_0020
     GUID BitstreamEncryption;
     D3D12DDI_VIDEO_CODED_INTERLACE_TYPE_0020 InterlaceType;
 } D3D12DDI_VIDEO_DECODE_CONFIGURATION_0020;
-```
-
-```cpp
-DEFINE_GUID(D3D12DDI_VIDEO_DECODE_BITSTREAM_ENCRYPTION_NONE, 0x1b81beD0, 0xa0c7, 0x11d3, 0xb9, 0x84, 0x00, 0xc0, 0x4f, 0x2e, 0x73, 0xc5);
 ```
 
 <ins><!-- d3d12-review-inline:begin:video-decode:protection-fixes:5:authored:legacy -->The earlier `_0033` size payload embeds the heap description and has no protection input. The [current size payload](#ddi-capability-payloads) takes `Protected` rather than the session handle used for [private object sizing and heap creation](#current-driver-declarations-and-table-members).<!-- d3d12-review-inline:end:video-decode:protection-fixes:5:authored:legacy --></ins>

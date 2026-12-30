@@ -90,7 +90,7 @@ typedef struct D3D12_FEATURE_DATA_ASYNC_COMMANDS
 
 [`Impl`](#d3d12_async_commands_impl)
 
-Output. Identifies the implementation selected for this device.
+[out] Identifies the implementation selected for this device.
 
 <a id="async-runtime-fallback"></a>
 
@@ -279,11 +279,11 @@ const UINT D3D12_TEXTURE_DATA_PITCH_ALIGNMENT = 256;
 const UINT D3D12_TEXTURE_DATA_PLACEMENT_ALIGNMENT = 512;
 ```
 
-`D3D12_FEATURE_DATA_D3D12_OPTIONS13.UnrestrictedBufferTextureCopyPitchSupported` selects the relaxed buffer/texture copy alignment contract.
+[`D3D12_FEATURE_DATA_D3D12_OPTIONS13.UnrestrictedBufferTextureCopyPitchSupported`](devices-and-capabilities.md#d3d12_feature_data_d3d12_options13) selects the relaxed buffer/texture copy alignment contract.
 
 With this feature, both offset and row pitch must be aligned only to the whole unit size of the texture's format. For example, copy operations targeting a texture with format `DXGI_FORMAT_R32G32B32A32_FLOAT` must have offset and row pitch aligned to 16 bytes, the size of one texel.
 
-Otherwise the 256-byte row pitch and 512-byte placed footprint offset alignments apply. In both cases the footprint must fit the buffer, and the pitch must cover each complete row. The public OPTIONS13 capability structure is available with Windows 11 version 22H2 or DirectX Agility SDK 1.6 or later.
+Otherwise the 256-byte row pitch and 512-byte placed footprint offset alignments apply. In both cases the footprint must fit the buffer, and the pitch must cover each complete row.
 
 `GetCopyableFootprints` returns row counts separately from unpadded row sizes. Within a footprint, the address of row `y` of depth slice `z` is the buffer base plus `Offset + z * slicePitch + y * RowPitch`. The slice pitch is the row pitch times the number of rows in a slice. Row padding is not additional texel data. See [resource write boundaries](resources.md#hardware-memory-access).
 
@@ -2930,27 +2930,27 @@ typedef struct D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_DEST_INFO
 
 `DestSize`
 
-Input/output. The size query writes the required number of bytes. For conversion, this field specifies the destination size in bytes. The storage required for an optimized layout can vary by implementation. Use the query result to allocate destination storage, then pass the updated description in the `DestInfo` member of the [conversion description](#matrix-conversion-info).
+[in, out] The size query writes the required number of bytes. For conversion, this field specifies the destination size in bytes. The storage required for an optimized layout can vary by implementation. Use the query result to allocate destination storage, then pass the updated description in the `DestInfo` member of the [conversion description](#matrix-conversion-info).
 
 [`DestLayout`](#matrix-layout)
 
-Input. Layout of the destination matrix.
+[in] Layout of the destination matrix.
 
 `DestStride`
 
-Input. Stride in bytes between successive rows for row-major layout or columns for column-major layout.
+[in] Stride in bytes between successive rows for row-major layout or columns for column-major layout.
 
 `NumRows`
 
-Input. Number of rows in the matrix.
+[in] Number of rows in the matrix.
 
 `NumColumns`
 
-Input. Number of columns in the matrix.
+[in] Number of columns in the matrix.
 
 [`DestDataType`](devices-and-capabilities.md#d3d12_feature_data_linear_algebra_matrix_operation_support)
 
-Input. Element type of the destination matrix.
+[in] Element type of the destination matrix.
 
 <a id="getlinearalgebramatrixconversiondestinationinfo"></a>
 
@@ -2971,7 +2971,7 @@ The method writes the required destination size in bytes to `DestSize`. If the [
 
 [`pDesc`](#matrix-dest-info)
 
-Input/output. Pointer to the destination description.
+[in, out] Pointer to the destination description.
 
 #### Return values
 
@@ -2997,19 +2997,19 @@ typedef struct D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_SRC_INFO
 
 `SrcSize`
 
-Input. Length of the source data in bytes.
+[in] Length of the source data in bytes.
 
 [`SrcDataType`](devices-and-capabilities.md#d3d12_feature_data_linear_algebra_matrix_operation_support)
 
-Input. Element type of the source matrix.
+[in] Element type of the source matrix.
 
 [`SrcLayout`](#matrix-layout)
 
-Input. Layout of the source matrix.
+[in] Layout of the source matrix.
 
 `SrcStride`
 
-Input. Stride in bytes between successive rows for row-major layout or columns for column-major layout.
+[in] Stride in bytes between successive rows for row-major layout or columns for column-major layout.
 
 <a id="matrix-conversion-data"></a>
 
@@ -3029,11 +3029,11 @@ typedef struct D3D12_LINEAR_ALGEBRA_MATRIX_CONVERSION_DATA
 
 `DestVA`
 
-Input/output. GPU virtual address of the destination matrix.
+[in, out] GPU virtual address of the destination matrix.
 
 `SrcVA`
 
-Input. GPU virtual address of the source matrix.
+[in] GPU virtual address of the source matrix.
 
 <a id="matrix-conversion-info"></a>
 
@@ -3085,11 +3085,11 @@ Record conversions on a [direct or compute command list](execution.md#list-types
 
 [`pDesc`](#matrix-conversion-info)
 
-Input. Pointer to an array of `DescCount` conversion descriptions.
+[in] Pointer to an array of `DescCount` conversion descriptions.
 
 `DescCount`
 
-Input. Number of descriptions in the array.
+[in] Number of descriptions in the array.
 
 #### Return values
 
