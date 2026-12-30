@@ -1574,11 +1574,11 @@ Adds a collection of barriers into a graphics command list recording.
 
 `NumBarrierGroups`
 
-Number of barrier groups pointed to by `pBarrierGroups`.
+[in] Number of barrier groups pointed to by `pBarrierGroups`.
 
 [`pBarrierGroups`](#d3d12_barrier_group)
 
-Pointer to an array of `D3D12_BARRIER_GROUP` objects.
+[in] Pointer to an array of `D3D12_BARRIER_GROUP` objects.
 
 <a id="decode-enhanced-barrier"></a>
 
@@ -1600,11 +1600,11 @@ Adds a collection of barriers into a video decode command list recording.
 
 `NumBarrierGroups`
 
-Number of barrier groups pointed to by `pBarrierGroups`.
+[in] Number of barrier groups pointed to by `pBarrierGroups`.
 
 [`pBarrierGroups`](#d3d12_barrier_group)
 
-Pointer to an array of `D3D12_BARRIER_GROUP` objects.
+[in] Pointer to an array of `D3D12_BARRIER_GROUP` objects.
 
 <a id="process-enhanced-barrier"></a>
 
@@ -1626,11 +1626,11 @@ Adds a collection of barriers into a video process command list recording.
 
 `NumBarrierGroups`
 
-Number of barrier groups pointed to by `pBarrierGroups`.
+[in] Number of barrier groups pointed to by `pBarrierGroups`.
 
 [`pBarrierGroups`](#d3d12_barrier_group)
 
-Pointer to an array of `D3D12_BARRIER_GROUP` objects.
+[in] Pointer to an array of `D3D12_BARRIER_GROUP` objects.
 
 <a id="encode-enhanced-barrier"></a>
 
@@ -1652,11 +1652,11 @@ Adds a collection of barriers into a video encode command list recording.
 
 `NumBarrierGroups`
 
-Number of barrier groups pointed to by `pBarrierGroups`.
+[in] Number of barrier groups pointed to by `pBarrierGroups`.
 
 [`pBarrierGroups`](#d3d12_barrier_group)
 
-Pointer to an array of `D3D12_BARRIER_GROUP` objects.
+[in] Pointer to an array of `D3D12_BARRIER_GROUP` objects.
 
 <a id="fence-barrier-commands"></a>
 
@@ -1756,19 +1756,19 @@ void SignalBarrier(
 
 `NumBarrierGroups`
 
-Number of barrier groups pointed to by `pBarrierGroups`.
+[in] Number of barrier groups pointed to by `pBarrierGroups`.
 
 [`pBarrierGroups`](#d3d12_barrier_group)
 
-Pointer to an array of `D3D12_BARRIER_GROUP` objects.
+[in] Pointer to an array of `D3D12_BARRIER_GROUP` objects.
 
 `pFence`
 
-Fence to signal upon completion of barriers.
+[in] Fence to signal upon completion of barriers.
 
 `FenceValue`
 
-Fence value to signal.
+[in] Fence value to signal.
 
 <a id="wait-barrier"></a>
 
@@ -1796,23 +1796,23 @@ void WaitBarrier(
 
 `NumBarrierGroups`
 
-Number of barrier groups pointed to by `pBarrierGroups`.
+[in] Number of barrier groups pointed to by `pBarrierGroups`.
 
 [`pBarrierGroups`](#d3d12_barrier_group)
 
-Pointer to an array of `D3D12_BARRIER_GROUP` objects.
+[in] Pointer to an array of `D3D12_BARRIER_GROUP` objects.
 
 `NumFences`
 
-Number of fence/value pairs.
+[in] Number of fence/value pairs.
 
 `ppFences`
 
-Pointer to an array of `ID3D12Fence` pointers of size `NumFences`.
+[in] Pointer to an array of `ID3D12Fence` pointers of size `NumFences`.
 
 `pFenceValues`
 
-Array of `NumFences` values. Each `ppFences[i]` must reach or exceed `pFenceValues[i]`.
+[in] Array of `NumFences` values. Each `ppFences[i]` must reach or exceed `pFenceValues[i]`.
 
 <a id="legacy-barriers"></a>
 
@@ -2257,11 +2257,11 @@ Notifies the driver that it needs to synchronize multiple accesses to resources.
 
 `NumBarriers`
 
-The number of submitted barrier descriptions.
+[in] The number of submitted barrier descriptions.
 
 [`pBarriers`](#d3d12_resource_barrier)
 
-Pointer to an array of barrier descriptions.
+[in] Pointer to an array of barrier descriptions.
 
 <a id="decode-resource-barrier"></a>
 
@@ -2283,11 +2283,11 @@ Notifies the driver that it needs to synchronize multiple accesses to resources.
 
 `NumBarriers`
 
-The number of submitted barrier descriptions.
+[in] The number of submitted barrier descriptions.
 
 [`pBarriers`](#d3d12_resource_barrier)
 
-Pointer to an array of barrier descriptions.
+[in] Pointer to an array of barrier descriptions.
 
 <a id="process-resource-barrier"></a>
 
@@ -2309,11 +2309,11 @@ Notifies the driver that it needs to synchronize multiple accesses to resources.
 
 `NumBarriers`
 
-The number of submitted barrier descriptions.
+[in] The number of submitted barrier descriptions.
 
 [`pBarriers`](#d3d12_resource_barrier)
 
-Pointer to an array of barrier descriptions.
+[in] Pointer to an array of barrier descriptions.
 
 <a id="encode-resource-barrier"></a>
 
@@ -2335,11 +2335,11 @@ Notifies the driver that it needs to synchronize multiple accesses to resources.
 
 `NumBarriers`
 
-The number of submitted barrier descriptions.
+[in] The number of submitted barrier descriptions.
 
 [`pBarriers`](#d3d12_resource_barrier)
 
-Pointer to an array of barrier descriptions.
+[in] Pointer to an array of barrier descriptions.
 
 ## Operation-specific contracts
 
@@ -2395,7 +2395,7 @@ Command list processing does not proceed further until all records in the `Dispa
 
 <ins><!-- d3d12-review-inline:begin:synchronization:S-graph-backing-queues:0:modified:source-d4f1646bf4dcc9b7-0-0 -->It<!-- d3d12-review-inline:end:synchronization:S-graph-backing-queues:0:modified:source-d4f1646bf4dcc9b7-0-0 --></ins> is invalid for command lists that reference the same work graph backing memory to be submitted to multiple device queues such that they might run in parallel.  Behavior is undefined in this case.
 
-<ins><!-- d3d12-review-inline:begin:synchronization:S-operation-contributors:0:authored:migration-d28128e03eea61c8-0 -->See [backing memory](state-objects.md#backing-memory), [work graph initialization](state-objects.md#d3d12_set_work_graph_flags), [graph dispatch inputs](work-graphs.md#dispatch-inputs), and [record completion and UAV handoff](work-graphs.md#producer---consumer-dataflow-through-uavs).<!-- d3d12-review-inline:end:synchronization:S-operation-contributors:0:authored:migration-d28128e03eea61c8-0 --></ins>
+<ins><!-- d3d12-review-inline:begin:synchronization:S-operation-contributors:0:authored:migration-d28128e03eea61c8-0 -->See [backing memory](work-graphs.md#backing-memory), [work graph initialization](state-objects.md#d3d12_set_work_graph_flags), [graph dispatch inputs](work-graphs.md#dispatch-inputs), and [record completion and UAV handoff](work-graphs.md#producer---consumer-dataflow-through-uavs).<!-- d3d12-review-inline:end:synchronization:S-operation-contributors:0:authored:migration-d28128e03eea61c8-0 --></ins>
 
 ### Video operations
 
@@ -2831,11 +2831,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_BARRIER_0094 )(
 
 `hDrvCommandList`
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:2745 -->Driver command list for the operation.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:2745 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:authored:2745 -->Driver command list for the operation.<!-- d3d12-review-inline:end:synchronization:destination:0:authored:2745 --></ins>
 
 `NumBarriers`
 
-<ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:2749 -->Number of flat driver barrier records in `pBarriers`, not the number of API barrier groups.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:2749 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:synchronization:destination:0:modified:2749 -->Number of flat driver barrier records in `pBarriers`, not the number of API barrier groups.<!-- d3d12-review-inline:end:synchronization:destination:0:modified:2749 --></ins>
 
 `pBarriers`
 
@@ -2943,11 +2943,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_RESOURCEBARRIER_0022 )(
 
 <ins><!-- d3d12-review-inline:begin:synchronization:ddi-parameters-PFND3D12DDI_RESOURCEBARRIER_0022:0:authored:reference-completion -->`hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `Count`
 
-Number of entries to process.
+[in] Number of entries to process.
 
 `pArgs`
 

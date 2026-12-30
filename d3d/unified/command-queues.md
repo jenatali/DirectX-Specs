@@ -162,15 +162,15 @@ Creates a command queue.
 
 `pDesc`
 
-Specifies a **D3D12_COMMAND_QUEUE_DESC** that describes the command queue.
+[in] Specifies a **D3D12_COMMAND_QUEUE_DESC** that describes the command queue.
 
 `riid`
 
-The globally unique identifier (GUID) for the command queue interface.
+[in] The globally unique identifier (GUID) for the command queue interface.
 
 `ppCommandQueue`
 
-A pointer to a memory block that receives a pointer to the `ID3D12CommandQueue` interface for the command queue.
+[out] A pointer to a memory block that receives a pointer to the `ID3D12CommandQueue` interface for the command queue.
 
 ### Return values
 
@@ -203,20 +203,20 @@ instead of the zero creator GUID.
 
 `pDesc`
 
-Specifies a **D3D12_COMMAND_QUEUE_DESC** that describes the command queue.
+[in] Specifies a **D3D12_COMMAND_QUEUE_DESC** that describes the command queue.
 
 `CreatorID`
 
-The component's creator GUID restricts eligible scheduling group peers as
+[in] The component's creator GUID restricts eligible scheduling group peers as
 defined in [Creator IDs and grouping](#creator-ids).
 
 `riid`
 
-The globally unique identifier (GUID) for the command queue interface.
+[in] The globally unique identifier (GUID) for the command queue interface.
 
 `ppCommandQueue`
 
-A pointer to a memory block that receives a pointer to the `ID3D12CommandQueue` interface for the command queue.
+[out] A pointer to a memory block that receives a pointer to the `ID3D12CommandQueue` interface for the command queue.
 
 ### Return values
 
@@ -352,7 +352,7 @@ Sets a [`Priority`](#dynamic-priority-values) for this queue for the current pro
 
 `Priority`
 
-One of the two declared `D3D12_COMMAND_QUEUE_PROCESS_PRIORITY`
+[in] One of the two declared `D3D12_COMMAND_QUEUE_PROCESS_PRIORITY`
 values. It is not a `D3D12_COMMAND_QUEUE_PRIORITY` creation value or an
 arbitrary OS priority integer.
 
@@ -387,7 +387,7 @@ the queue's context owner.
 
 `pOutValue`
 
-A required writable pointer that receives the cached
+[out] A required writable pointer that receives the cached
 `D3D12_COMMAND_QUEUE_PROCESS_PRIORITY`.
 
 ### Return values
@@ -414,7 +414,7 @@ Sets a global [`Priority`](#dynamic-priority-values) for this queue. On `S_OK`, 
 
 `Priority`
 
-A declared `D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY` value.
+[in] A declared `D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY` value.
 Unnamed integers, including numeric gaps between declared values, are invalid.
 These D3D12 enum values are not OS priority encodings.
 
@@ -449,7 +449,7 @@ the queue's context owner.
 
 `pOutValue`
 
-A required writable pointer that receives the cached
+[out] A required writable pointer that receives the cached
 `D3D12_COMMAND_QUEUE_GLOBAL_PRIORITY`.
 
 ### Return values
@@ -504,7 +504,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALCPRIVATESCHEDULINGGROUPSIZE_0050 )( D3
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -535,7 +535,7 @@ group's lifetime.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -543,11 +543,11 @@ Driver device receiving the call.
 
 `hSchedulingGroup`
 
-Driver scheduling group handle.
+[in] Driver scheduling group handle.
 
 `hRTSchedulingGroup`
 
-Runtime scheduling group handle.
+[in] Runtime scheduling group handle.
 
 <a id="scheduling-group-destruction"></a>
 
@@ -565,11 +565,11 @@ DestroySchedulingGroup is called after successful creation and after member queu
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hSchedulingGroup`
 
-Driver scheduling group handle.
+[in] Driver scheduling group handle.
 
 <a id="queue-creation-descriptions"></a>
 
@@ -633,7 +633,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALCPRIVATECOMMANDQUEUESIZE_0050 )( D3D12
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -664,7 +664,7 @@ queue to use the same context or hardware queue submission path.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -672,11 +672,11 @@ Driver device receiving the call.
 
 `hCommandQueue`
 
-Driver command queue for the operation.
+[in] Driver command queue for the operation.
 
 `hRTCommandQueue`
 
-Runtime command queue handle.
+[in] Runtime command queue handle.
 
 <a id="queue-destruction-ddi"></a>
 
@@ -694,11 +694,11 @@ DestroyCommandQueue releases driver-owned queue state before the runtime tears d
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hCommandQueue`
 
-Driver command queue for the operation.
+[in] Driver command queue for the operation.
 
 <a id="context-creation-callbacks"></a>
 

@@ -300,7 +300,7 @@ During capture, the runtime calls [StorePipelineStateDesc1](#id3d12stateobjectda
 
 `Enable`
 
-Set to `TRUE` to request capture or `FALSE` to disable this request. The initial value is `FALSE`.
+[in] Set to `TRUE` to request capture or `FALSE` to disable this request. The initial value is `FALSE`.
 
 `pDatabaseFile`
 
@@ -462,7 +462,7 @@ Creates or opens a state object database with explicit journal and timeout setti
 
 `pDatabaseFile`
 
-The null-terminated path of the database file. A writable open can create the file. A read-only open requires an existing database.
+[in] The null-terminated path of the database file. A writable open can create the file. A read-only open requires an existing database.
 
 [`pDesc`](#d3d12_state_object_database_desc)
 
@@ -474,7 +474,7 @@ The null-terminated path of the database file. A writable open can create the fi
 
 `riid`
 
-The interface identifier requested for the database, such as `IID_ID3D12StateObjectDatabase1`.
+[in] The interface identifier requested for the database, such as `IID_ID3D12StateObjectDatabase1`.
 
 `ppvStateObjectDatabase`
 
@@ -865,7 +865,7 @@ The database calls this function when it needs a live root signature and lookup 
 
 `SerializedRootSignatureSize`
 
-Size of the serialized root signature in bytes.
+[in] Size of the serialized root signature in bytes.
 
 `ppRootSignature`
 
@@ -1031,7 +1031,7 @@ Stores one pipeline state description and its [group mappings](#keys-and-version
 
 `NumGroupKeys`
 
-The number of elements in each array. Both arrays are required when this count is nonzero.
+[in] The number of elements in each array. Both arrays are required when this count is nonzero.
 
 [`pDesc`](pipeline-state.md#d3d12-pipeline-state-stream-desc)
 
@@ -1101,7 +1101,7 @@ typedef void(__stdcall* D3D12PipelineStateFunc1) (
 
 `NumGroupKeys`
 
-The number of elements in each array.
+[in] The number of elements in each array.
 
 [`pPipelineStateKey`](#d3d12_database_pipeline_state_key)
 
@@ -1148,7 +1148,7 @@ Looks up a pipeline state description by group or content key. By default the ca
 
 [`Flags`](#d3d12_find_pipeline_state_desc_flags)
 
-Selects which results to retrieve. The two flag bits can be combined.
+[in] Selects which results to retrieve. The two flag bits can be combined.
 
 [`CallbackFunc`](#d3d12pipelinestatefunc1)
 
@@ -1343,7 +1343,7 @@ Stores one state object description and its [group mappings](#keys-and-versions)
 
 `NumGroupKeys`
 
-The number of elements in each array. Both arrays are required when this count is nonzero.
+[in] The number of elements in each array. Both arrays are required when this count is nonzero.
 
 [`pDesc`](state-objects.md#d3d12_state_object_desc)
 
@@ -1468,7 +1468,7 @@ typedef void(__stdcall* D3D12StateObjectFunc1) (
 
 `NumGroupKeys`
 
-The number of elements in each array.
+[in] The number of elements in each array.
 
 [`pStateObjectKey`](#d3d12_database_state_object_key)
 
@@ -1524,7 +1524,7 @@ Looks up a state object description by group or content key. By default the call
 
 [`Flags`](#d3d12_find_state_object_desc_flags)
 
-Selects which results to retrieve. The two flag bits can be combined.
+[in] Selects which results to retrieve. The two flag bits can be combined.
 
 [`CallbackFunc`](#d3d12stateobjectfunc1)
 
@@ -1640,7 +1640,7 @@ typedef BOOL(__stdcall* D3D12EnumeratePipelineStateFunc) (
 
 `NumGroupKeys`
 
-The number of elements in each array.
+[in] The number of elements in each array.
 
 [`pPipelineStateKey`](#d3d12_database_pipeline_state_key)
 
@@ -1740,7 +1740,7 @@ typedef BOOL(__stdcall* D3D12EnumerateStateObjectFunc) (
 
 `NumGroupKeys`
 
-The number of elements in each array.
+[in] The number of elements in each array.
 
 [`pStateObjectKey`](#d3d12_database_state_object_key)
 
@@ -1811,7 +1811,7 @@ Receives the direct dependencies of the selected state object.
 
 `NumExistingCollections`
 
-Number of distinct existing collections referenced by the description.
+[in] Number of distinct existing collections referenced by the description.
 
 [`pExistingCollections`](#d3d12_database_state_object_key)
 
@@ -1953,7 +1953,7 @@ Starts an outer transaction or establishes a savepoint in the current transactio
 
 [`Type`](#d3d12_transaction_type)
 
-Selects the transaction mode. Use `D3D12_TRANSACTION_TYPE_SAVEPOINT` only when a transaction is active. No other mode can be nested.
+[in] Selects the transaction mode. Use `D3D12_TRANSACTION_TYPE_SAVEPOINT` only when a transaction is active. No other mode can be nested.
 
 #### Return values
 
@@ -2066,11 +2066,11 @@ Checkpoints the write-ahead log, if present, then requests the specified journal
 
 [`CheckpointMode`](#d3d12_checkpoint_mode)
 
-Selects how the checkpoint handles concurrent access and the log file.
+[in] Selects how the checkpoint handles concurrent access and the log file.
 
 [`JournalMode`](#d3d12_journal_mode)
 
-The mode to request after checkpointing. Use `D3D12_JOURNAL_MODE_DEFAULT` to keep the current mode.
+[in] The mode to request after checkpointing. Use `D3D12_JOURNAL_MODE_DEFAULT` to keep the current mode.
 
 [`pPreviousJournalMode`](#d3d12_journal_mode)
 

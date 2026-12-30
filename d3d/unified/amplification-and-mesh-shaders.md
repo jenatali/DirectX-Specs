@@ -229,15 +229,15 @@ The dispatch grid is the AS grid when AS is active, otherwise it is the MS grid.
 
 `ThreadGroupCountX`
 
-Number of groups in the X dimension of the dispatch grid.
+[in] Number of groups in the X dimension of the dispatch grid.
 
 `ThreadGroupCountY`
 
-Number of groups in the Y dimension of the dispatch grid.
+[in] Number of groups in the Y dimension of the dispatch grid.
 
 `ThreadGroupCountZ`
 
-Number of groups in the Z dimension of the dispatch grid.
+[in] Number of groups in the Z dimension of the dispatch grid.
 
 ### Return values
 
@@ -1053,17 +1053,17 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DISPATCH_MESH_0114 )(D3D12DDI_API_HCOMMANDL
 
 `hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 `ThreadGroupCountX`
 
-Number of thread groups in the X dimension.
+[in] Number of thread groups in the X dimension.
 
 `ThreadGroupCountY`
 
-Number of thread groups in the Y dimension.
+[in] Number of thread groups in the Y dimension.
 
 `ThreadGroupCountZ`
 
-Number of thread groups in the Z dimension.
+[in] Number of thread groups in the Z dimension.
 

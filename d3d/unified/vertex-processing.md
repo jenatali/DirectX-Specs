@@ -189,19 +189,19 @@ Draws non-indexed, instanced primitives.
 
 `VertexCountPerInstance`
 
-How many vertices to read sequentially from Buffer(s) marked as Vertex Data (same set repeated for each Instance).
+[in] How many vertices to read sequentially from Buffer(s) marked as Vertex Data (same set repeated for each Instance).
 
 `InstanceCount`
 
-How many Instances to render.
+[in] How many Instances to render.
 
 `StartVertexLocation`
 
-Which Vertex to start at in each Buffer marked as Vertex Data (for each Instance).
+[in] Which Vertex to start at in each Buffer marked as Vertex Data (for each Instance).
 
 `StartInstanceLocation`
 
-Which Instance to start sequentially fetching from in each Buffer marked as Instance Data.
+[in] Which Instance to start sequentially fetching from in each Buffer marked as Instance Data.
 
 #### Return values
 
@@ -231,23 +231,23 @@ Draws indexed, instanced primitives.
 
 `IndexCountPerInstance`
 
-How many indices to read sequentially from the Index Buffer (same set repeated for each Instance).
+[in] How many indices to read sequentially from the Index Buffer (same set repeated for each Instance).
 
 `InstanceCount`
 
-How many Instances to render.
+[in] How many Instances to render.
 
 `StartIndexLocation`
 
-Which Index to start at in the Index Buffer (for each Instance).
+[in] Which Index to start at in the Index Buffer (for each Instance).
 
 `BaseVertexLocation`
 
-Which Vertex in each buffer marked as Vertex Data to consider as Index "0". Note that this value is signed. A negative BaseVertexLocation allows, for example, the first vertex to be referenced by an index value > 0.
+[in] Which Vertex in each buffer marked as Vertex Data to consider as Index "0". Note that this value is signed. A negative BaseVertexLocation allows, for example, the first vertex to be referenced by an index value > 0.
 
 `StartInstanceLocation`
 
-Which Instance to start sequentially fetching from in each Buffer marked as Instance Data.
+[in] Which Instance to start sequentially fetching from in each Buffer marked as Instance Data.
 
 #### Return values
 
@@ -1200,7 +1200,7 @@ the distinct bundle input/output behavior.<!-- d3d12-review-inline:end:geometry:
 
 `Mask`
 
-If bit *i* starting from the LSB is set, view instance *i* is enabled.
+[in] If bit *i* starting from the LSB is set, view instance *i* is enabled.
 
 #### Return values
 
@@ -1324,7 +1324,7 @@ void IASetIndexBufferStripCutValue(
 
 `IBStripCutValue`
 
-<ins><!-- d3d12-review-inline:begin:geometry:N-dynamic-cut-parameter:1:authored:migration-068a1a587895ac6f-0 -->The [strip cut value](#strip-cuts) to set.<!-- d3d12-review-inline:end:geometry:N-dynamic-cut-parameter:1:authored:migration-068a1a587895ac6f-0 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:geometry:N-dynamic-cut-parameter:1:authored:migration-068a1a587895ac6f-0 -->The [strip cut value](#strip-cuts) to set.<!-- d3d12-review-inline:end:geometry:N-dynamic-cut-parameter:1:authored:migration-068a1a587895ac6f-0 --></ins>
 
 #### Return values
 

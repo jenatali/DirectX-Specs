@@ -36,6 +36,8 @@ A shader signature describes the values a shader receives or produces. Linking t
 
 For each input a shader consumes from the preceding stage, that stage must provide an output with compatible semantics, type and components. The two signatures need not be identical, except for hull to domain linkage. [Mesh shader outputs](amplification-and-mesh-shaders.md#signature-linkage) link to pixel shader inputs by semantic rather than by packed location.
 
+For additional linkage requirements when combining partial graphics programs, see [Pre-rasterization shaders partial program](state-objects.md#pre-rasterization-shaders-partial-program) and [Pixel shader partial program](state-objects.md#pixel-shader-partial-program).
+
 <a id="descriptions"></a>
 
 <a id="aggregate-descriptions"></a>
@@ -1142,7 +1144,7 @@ Creates a graphics pipeline state object.
 
 `riid`
 
-The globally unique identifier (**GUID**) for the pipeline state interface ([ID3D12PipelineState](#ordinary-pipeline-state)).
+[in] The globally unique identifier (**GUID**) for the pipeline state interface ([ID3D12PipelineState](#ordinary-pipeline-state)).
 
 `ppPipelineState`
 
@@ -1178,7 +1180,7 @@ Creates a compute pipeline state object.
 
 `riid`
 
-The globally unique identifier (**GUID**) for the pipeline state interface ([ID3D12PipelineState](#ordinary-pipeline-state)).
+[in] The globally unique identifier (**GUID**) for the pipeline state interface ([ID3D12PipelineState](#ordinary-pipeline-state)).
 
 `ppPipelineState`
 
@@ -1210,11 +1212,11 @@ Creates a pipeline state object from a pipeline state stream description.
 
 `pDesc`
 
-The address of a [`D3D12_PIPELINE_STATE_STREAM_DESC`](#d3d12-pipeline-state-stream-desc) structure that describes the pipeline state.
+[in] The address of a [`D3D12_PIPELINE_STATE_STREAM_DESC`](#d3d12-pipeline-state-stream-desc) structure that describes the pipeline state.
 
 `riid`
 
-The globally unique identifier (**GUID**) for the pipeline state interface ([ID3D12PipelineState](#ordinary-pipeline-state)).
+[in] The globally unique identifier (**GUID**) for the pipeline state interface ([ID3D12PipelineState](#ordinary-pipeline-state)).
 
 `ppPipelineState`
 
@@ -1247,11 +1249,11 @@ Retrieves the root signature associated with the PSO.
 
 `riid`
 
-Selects an interface.
+[in] Selects an interface.
 
 `ppvRootSignature`
 
-The application must supply a non-null output pointer. On success, the method writes a caller-owned reference to the requested interface through this pointer.
+[out] The application must supply a non-null output pointer. On success, the method writes a caller-owned reference to the requested interface through this pointer.
 
 #### Return values
 
@@ -2096,7 +2098,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALCPRIVATEBLENDSTATESIZE_0010 )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pDesc`](#driver-type-d3d12ddi-blend-desc-0010)
 
@@ -2117,7 +2119,7 @@ typedef SIZE_T(APIENTRY* PFND3D12DDI_CALCPRIVATEDEPTHSTENCILSTATESIZE_0095)(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pDesc`](#driver-type-d3d12ddi-depth-stencil-desc-0095)
 
@@ -2138,7 +2140,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALCPRIVATEELEMENTLAYOUTSIZE_0010 )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pArgs`](#driver-type-d3d12ddiarg-createelementlayout-0010)
 
@@ -2159,7 +2161,7 @@ typedef SIZE_T(APIENTRY* PFND3D12DDI_CALCPRIVATERASTERIZERSTATESIZE_0102)(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pDesc`](#driver-type-d3d12ddi-rasterizer-desc-0102)
 
@@ -2180,7 +2182,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALC_PRIVATE_GEOMETRY_SHADER_WITH_STREAM_
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pArgs`](#driver-type-d3d12ddiarg-create-geometry-shader-with-stream-output-0026)
 
@@ -2201,7 +2203,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALC_PRIVATE_SHADER_SIZE_0026 )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pArgs`](#driver-type-d3d12ddiarg-create-shader-0026)
 
@@ -2221,7 +2223,7 @@ typedef SIZE_T(APIENTRY* PFND3D12DDI_CALC_PRIVATE_PIPELINE_STATE_SIZE_0119)(D3D1
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pArgs`](#driver-pso-creation)
 
@@ -2244,7 +2246,7 @@ typedef VOID ( APIENTRY* PFND3D12DDI_CREATEBLENDSTATE_0010 )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pDesc`](#driver-type-d3d12ddi-blend-desc-0010)
 
@@ -2252,7 +2254,7 @@ Driver device receiving the call.
 
 `hBlendState`
 
-Driver blend state handle.
+[in] Driver blend state handle.
 
 <a id="ddi-pfnd3d12ddi-createdepthstencilstate-0095"></a>
 
@@ -2270,7 +2272,7 @@ typedef VOID(APIENTRY* PFND3D12DDI_CREATEDEPTHSTENCILSTATE_0095)(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pDesc`](#driver-type-d3d12ddi-depth-stencil-desc-0095)
 
@@ -2278,7 +2280,7 @@ Driver device receiving the call.
 
 `hDepthStencilState`
 
-Driver depth/stencil state handle.
+[in] Driver depth/stencil state handle.
 
 <a id="ddi-pfnd3d12ddi-createelementlayout-0010"></a>
 
@@ -2295,7 +2297,7 @@ typedef VOID ( APIENTRY* PFND3D12DDI_CREATEELEMENTLAYOUT_0010 )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pArgs`](#driver-type-d3d12ddiarg-createelementlayout-0010)
 
@@ -2303,7 +2305,7 @@ Driver device receiving the call.
 
 `hElementLayout`
 
-Driver input layout handle.
+[in] Driver input layout handle.
 
 <a id="ddi-pfnd3d12ddi-createrasterizerstate-0102"></a>
 
@@ -2320,7 +2322,7 @@ typedef VOID(APIENTRY* PFND3D12DDI_CREATERASTERIZERSTATE_0102)(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pDesc`](#driver-type-d3d12ddi-rasterizer-desc-0102)
 
@@ -2328,7 +2330,7 @@ Driver device receiving the call.
 
 `hRasterizerState`
 
-Driver rasterizer state handle.
+[in] Driver rasterizer state handle.
 
 <a id="ddi-pfnd3d12ddi-create-geometry-shader-with-stream-output-0026"></a>
 
@@ -2345,7 +2347,7 @@ typedef VOID ( APIENTRY* PFND3D12DDI_CREATE_GEOMETRY_SHADER_WITH_STREAM_OUTPUT_0
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pArgs`](#driver-type-d3d12ddiarg-create-geometry-shader-with-stream-output-0026)
 
@@ -2353,7 +2355,7 @@ Driver device receiving the call.
 
 `hShader`
 
-Driver shader handle.
+[in] Driver shader handle.
 
 <a id="ddi-pfnd3d12ddi-create-shader-0026"></a>
 
@@ -2370,7 +2372,7 @@ typedef VOID ( APIENTRY* PFND3D12DDI_CREATE_SHADER_0026 )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pArgs`](#driver-type-d3d12ddiarg-create-shader-0026)
 
@@ -2378,7 +2380,7 @@ Driver device receiving the call.
 
 `hShader`
 
-Driver shader handle.
+[in] Driver shader handle.
 
 <a id="ddi-pfnd3d12ddi-create-pipeline-state-0119"></a>
 
@@ -2394,7 +2396,7 @@ typedef HRESULT(APIENTRY* PFND3D12DDI_CREATE_PIPELINE_STATE_0119) (D3D12DDI_HDEV
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`pArgs`](#driver-pso-creation)
 
@@ -2402,11 +2404,11 @@ Driver device receiving the call.
 
 `hPipelineState`
 
-Driver pipeline state handle.
+[in] Driver pipeline state handle.
 
 [`hRTPipelineState`](runtime-cache-discovery.md#compiled-value-lookup)
 
-Runtime pipeline state handle.
+[in] Runtime pipeline state handle.
 
 <a id="driver-pso-selection"></a>
 
@@ -2445,11 +2447,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_SET_PIPELINE_STATE_0114 )(D3D12DDI_API_HCOM
 
 `hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 `hApiPipelineState`
 
-Runtime API pipeline state handle.
+[in] Runtime API pipeline state handle.
 
 ### Object destruction DDIs
 
@@ -2468,11 +2470,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYBLENDSTATE )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hBlendState`
 
-Driver blend state handle.
+[in] Driver blend state handle.
 
 <a id="ddi-pfnd3d12ddi-destroydepthstencilstate"></a>
 
@@ -2489,11 +2491,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYDEPTHSTENCILSTATE )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hDepthStencilState`
 
-Driver depth/stencil state handle.
+[in] Driver depth/stencil state handle.
 
 <a id="ddi-pfnd3d12ddi-destroyelementlayout"></a>
 
@@ -2510,11 +2512,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYELEMENTLAYOUT )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hElementLayout`
 
-Driver input layout handle.
+[in] Driver input layout handle.
 
 <a id="ddi-pfnd3d12ddi-destroyrasterizerstate"></a>
 
@@ -2531,11 +2533,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYRASTERIZERSTATE )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hRasterizerState`
 
-Driver rasterizer state handle.
+[in] Driver rasterizer state handle.
 
 <a id="ddi-pfnd3d12ddi-destroyshader"></a>
 
@@ -2552,11 +2554,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYSHADER )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hShader`
 
-Driver shader handle.
+[in] Driver shader handle.
 
 <a id="ddi-pfnd3d12ddi-destroy-pipeline-state"></a>
 
@@ -2572,8 +2574,8 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROY_PIPELINE_STATE ) ( D3D12DDI_HDEVICE
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hPipelineState`
 
-Driver pipeline state handle.
+[in] Driver pipeline state handle.

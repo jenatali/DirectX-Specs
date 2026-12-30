@@ -1100,6 +1100,8 @@ For a thread vector-matrix product the runtime checks the vector and matrix inte
 
 If the runtime detects invalid linear algebra metadata or an unsupported linear algebra requirement during PSO creation, the creation method returns `E_INVALIDARG`.
 
+During [state object creation and incremental addition](state-objects.md#creation), the runtime also validates linear algebra requirements in library exports and their resolved dependencies. Checks that depend on the thread count are deferred until it is known. Unsupported operations or invalid metadata detected during validation cause the method to return `E_INVALIDARG`.
+
 <a id="resource-access"></a>
 
 ## Resource selection and memory access boundaries

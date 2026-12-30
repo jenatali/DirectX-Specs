@@ -1135,27 +1135,27 @@ Creates a video processor instance.
 
 `NodeMask`
 
-The node mask specifying the physical adapter on which the video processor will be used. For single GPU operation, set this to zero. If there are multiple GPU nodes, set a bit to identify the node, i.e. the device's physical adapter, <ins><!-- d3d12-review-inline:begin:video-process:P-create-processor-parameters:1:modified:source-2538d79c459cef5a-0-0 -->on which the video processor will be used<!-- d3d12-review-inline:end:video-process:P-create-processor-parameters:1:modified:source-2538d79c459cef5a-0-0 --></ins>. Each bit in the mask corresponds to a single node. Only 1 bit may be set.
+[in] The node mask specifying the physical adapter on which the video processor will be used. For single GPU operation, set this to zero. If there are multiple GPU nodes, set a bit to identify the node, i.e. the device's physical adapter, <ins><!-- d3d12-review-inline:begin:video-process:P-create-processor-parameters:1:modified:source-2538d79c459cef5a-0-0 -->on which the video processor will be used<!-- d3d12-review-inline:end:video-process:P-create-processor-parameters:1:modified:source-2538d79c459cef5a-0-0 --></ins>. Each bit in the mask corresponds to a single node. Only 1 bit may be set.
 
 `pOutputStreamDesc`
 
-A pointer to a [D3D12_VIDEO_PROCESS_OUTPUT_STREAM_DESC](#d3d12-video-process-output-stream-desc) structure describing the output stream.
+[in] A pointer to a [D3D12_VIDEO_PROCESS_OUTPUT_STREAM_DESC](#d3d12-video-process-output-stream-desc) structure describing the output stream.
 
 `NumInputStreamDescs`
 
-The number of input streams provided in the *pInputStreamDescs* parameter.
+[in] The number of input streams provided in the *pInputStreamDescs* parameter.
 
 `pInputStreamDescs`
 
-A pointer to a list of [D3D12_VIDEO_PROCESS_INPUT_STREAM_DESC](#d3d12-video-process-input-stream-desc) structures describing the input streams. The number of structures provided should match the value specified in the *NumInputStreamDescs* parameter.
+[in] A pointer to a list of [D3D12_VIDEO_PROCESS_INPUT_STREAM_DESC](#d3d12-video-process-input-stream-desc) structures describing the input streams. The number of structures provided should match the value specified in the *NumInputStreamDescs* parameter.
 
 `riid`
 
-The globally unique identifier (GUID) for the video processor interface.
+[in] The globally unique identifier (GUID) for the video processor interface.
 
 `ppVideoProcessor`
 
-A pointer to a memory block that receives a pointer to the [ID3D12VideoProcessor](#process-objects) interface.
+[out] A pointer to a memory block that receives a pointer to the [ID3D12VideoProcessor](#process-objects) interface.
 
 #### Return values
 
@@ -1196,7 +1196,7 @@ Creates a video processor instance with support for protected resources.
 
 `NodeMask`
 
-<ins><!-- d3d12-review-inline:begin:video-processing:five621:0:authored:NodeMask -->Selects the node as in [`CreateVideoProcessor`](#create-video-processor).<!-- d3d12-review-inline:end:video-processing:five621:0:authored:NodeMask --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-processing:five621:0:authored:NodeMask -->Selects the node as in [`CreateVideoProcessor`](#create-video-processor).<!-- d3d12-review-inline:end:video-processing:five621:0:authored:NodeMask --></ins>
 
 `pOutputStreamDesc`
 
@@ -1204,7 +1204,7 @@ Creates a video processor instance with support for protected resources.
 
 `NumInputStreamDescs`
 
-<ins><!-- d3d12-review-inline:begin:video-processing:five621:2:authored:NumInputStreamDescs -->The number of input streams.<!-- d3d12-review-inline:end:video-processing:five621:2:authored:NumInputStreamDescs --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-processing:five621:2:authored:NumInputStreamDescs -->The number of input streams.<!-- d3d12-review-inline:end:video-processing:five621:2:authored:NumInputStreamDescs --></ins>
 
 `pInputStreamDescs`
 
@@ -1257,7 +1257,7 @@ HRESULT CreateVideoProcessor2(
 
 `NodeMask`
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:1:authored:creation -->Selects the processing node.<!-- d3d12-review-inline:end:video-processing:retailvideo621:1:authored:creation --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:1:authored:creation -->Selects the processing node.<!-- d3d12-review-inline:end:video-processing:retailvideo621:1:authored:creation --></ins>
 
 [`pOutputStreamDesc`](#d3d12-video-process-output-stream-desc)
 
@@ -1265,7 +1265,7 @@ HRESULT CreateVideoProcessor2(
 
 `NumInputStreamDescs`
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:3:authored:creation -->Number of input stream descriptions.<!-- d3d12-review-inline:end:video-processing:retailvideo621:3:authored:creation --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:3:authored:creation -->Number of input stream descriptions.<!-- d3d12-review-inline:end:video-processing:retailvideo621:3:authored:creation --></ins>
 
 [`pInputStreamDescs`](#d3d12-video-process-input-stream-desc1)
 
@@ -1338,11 +1338,11 @@ HRESULT GetInputStreamDescs(
 
 `NumInputStreamDescs`
 
-<ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:12:modified:revision -->Must equal the count returned by [GetNumInputStreamDescs](#video-processor-get-num-input-stream-descs).<!-- d3d12-review-inline:end:video-processing:destination-20261218:12:modified:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:12:modified:revision -->Must equal the count returned by [GetNumInputStreamDescs](#video-processor-get-num-input-stream-descs).<!-- d3d12-review-inline:end:video-processing:destination-20261218:12:modified:revision --></ins>
 
 `pInputStreamDescs`
 
-<ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:13:modified:revision -->A writable array of `NumInputStreamDescs` [input stream descriptions](#d3d12-video-process-input-stream-desc).<!-- d3d12-review-inline:end:video-processing:destination-20261218:13:modified:revision --></ins>
+[out] <ins><!-- d3d12-review-inline:begin:video-processing:destination-20261218:13:modified:revision -->A writable array of `NumInputStreamDescs` [input stream descriptions](#d3d12-video-process-input-stream-desc).<!-- d3d12-review-inline:end:video-processing:destination-20261218:13:modified:revision --></ins>
 
 #### Return values
 
@@ -1370,7 +1370,7 @@ HRESULT GetInputStreamDescs1(
 
 `NumInputStreamDescs`
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:10:authored:reflection -->Must equal the count returned by [GetNumInputStreamDescs](#video-processor-get-num-input-stream-descs).<!-- d3d12-review-inline:end:video-processing:retailvideo621:10:authored:reflection --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:10:authored:reflection -->Must equal the count returned by [GetNumInputStreamDescs](#video-processor-get-num-input-stream-descs).<!-- d3d12-review-inline:end:video-processing:retailvideo621:10:authored:reflection --></ins>
 
 [`pInputStreamDescs`](#d3d12-video-process-input-stream-desc1)
 
@@ -1510,7 +1510,7 @@ Resets a command list back to its initial state as if a new command list was jus
 
 `pAllocator`
 
-A pointer to the [ID3D12CommandAllocator](execution.md#command-storage) object that the device creates command lists from.
+[in] A pointer to the [ID3D12CommandAllocator](execution.md#command-storage) object that the device creates command lists from.
 
 #### Return values
 
@@ -1544,7 +1544,7 @@ bindings. See [Protected video](video.md#protected-video-support), [Protection s
 
 `pProtectedResourceSession`
 
-After calling **SetProtectedResourceSession** with a valid session, protected resources of the same type can refer to that session. After calling **SetProtectedResourceSession** with **NULL**, no protected resources can be accessed.
+[in, optional] After calling **SetProtectedResourceSession** with a valid session, protected resources of the same type can refer to that session. After calling **SetProtectedResourceSession** with **NULL**, no protected resources can be accessed.
 
 ## Processing arguments and calls
 
@@ -2102,19 +2102,19 @@ Records a video processing operation to the command list, operating on one or mo
 
 `pVideoProcessor`
 
-A pointer to an [ID3D12VideoProcessor](#process-objects) interface representing a video processor instance.
+[in] A pointer to an [ID3D12VideoProcessor](#process-objects) interface representing a video processor instance.
 
 `pOutputArguments`
 
-A [D3D12_VIDEO_PROCESS_OUTPUT_STREAM_ARGUMENTS](#d3d12-video-process-output-stream-arguments) structure specifying the output surface and output arguments.
+[in] A [D3D12_VIDEO_PROCESS_OUTPUT_STREAM_ARGUMENTS](#d3d12-video-process-output-stream-arguments) structure specifying the output surface and output arguments.
 
 `NumInputStreams`
 
-The count of input streams.
+[in] The count of input streams.
 
 `pInputArguments`
 
-A pointer to an array of [D3D12_VIDEO_PROCESS_INPUT_STREAM_ARGUMENTS](#d3d12-video-process-input-stream-arguments) structures specifying the input parameters.
+[in] A pointer to an array of [D3D12_VIDEO_PROCESS_INPUT_STREAM_ARGUMENTS](#d3d12-video-process-input-stream-arguments) structures specifying the input parameters.
 
 #### Return values
 
@@ -2145,19 +2145,19 @@ Records a video processing operation to the command list, operating on one or mo
 
 `pVideoProcessor`
 
-A pointer to an [ID3D12VideoProcessor](#process-objects) interface representing a video processor instance.
+[in] A pointer to an [ID3D12VideoProcessor](#process-objects) interface representing a video processor instance.
 
 `pOutputArguments`
 
-A [D3D12_VIDEO_PROCESS_OUTPUT_STREAM_ARGUMENTS](#d3d12-video-process-output-stream-arguments) structure specifying the output surface and output arguments.
+[in] A [D3D12_VIDEO_PROCESS_OUTPUT_STREAM_ARGUMENTS](#d3d12-video-process-output-stream-arguments) structure specifying the output surface and output arguments.
 
 `NumInputStreams`
 
-The count of input streams.
+[in] The count of input streams.
 
 `pInputArguments`
 
-A pointer to an array of [D3D12_VIDEO_PROCESS_INPUT_STREAM_ARGUMENTS1](#d3d12-video-process-input-stream-arguments1) structures specifying the input parameters.
+[in] A pointer to an array of [D3D12_VIDEO_PROCESS_INPUT_STREAM_ARGUMENTS1](#d3d12-video-process-input-stream-arguments1) structures specifying the input parameters.
 
 #### Return values
 
@@ -2195,7 +2195,7 @@ void ProcessFrames2(
 
 `NumInputStreams`
 
-<ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:18:authored:frames -->Number of input streams configured on the processor.<!-- d3d12-review-inline:end:video-processing:retailvideo621:18:authored:frames --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-processing:retailvideo621:18:authored:frames -->Number of input streams configured on the processor.<!-- d3d12-review-inline:end:video-processing:retailvideo621:18:authored:frames --></ins>
 
 [`pInputArguments`](#d3d12-video-process-input-stream-arguments2)
 
@@ -2747,7 +2747,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALCPRIVATEVIDEOPROCESSORSIZE_0106 )( D3D
 
 <ins><!-- d3d12-review-inline:begin:video-processing:ddi-parameters-PFND3D12DDI_CALCPRIVATEVIDEOPROCESSORSIZE_0106:0:authored:reference-completion -->`hDrvDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -2775,7 +2775,7 @@ typedef HRESULT ( APIENTRY* PFND3D12DDI_CREATEVIDEOPROCESSOR_0106 )( D3D12DDI_HD
 
 <ins><!-- d3d12-review-inline:begin:video-processing:ddi-parameters-PFND3D12DDI_CREATEVIDEOPROCESSOR_0106:0:authored:reference-completion -->`hDrvDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -2783,7 +2783,7 @@ Driver device receiving the call.
 
 `hDrvVideoProcessor`
 
-Driver video processor handle.<!-- d3d12-review-inline:end:video-processing:ddi-parameters-PFND3D12DDI_CREATEVIDEOPROCESSOR_0106:0:authored:reference-completion --></ins>
+[in] Driver video processor handle.<!-- d3d12-review-inline:end:video-processing:ddi-parameters-PFND3D12DDI_CREATEVIDEOPROCESSOR_0106:0:authored:reference-completion --></ins>
 
 <a id="pfnd3d12ddi-destroyvideoprocessor-0021"></a>
 
@@ -2801,11 +2801,11 @@ The *pfnDestroyVideoProcessor* function destroys a video processor.
 
 <ins><!-- d3d12-review-inline:begin:video-processing:ddi-parameters-PFND3D12DDI_DESTROYVIDEOPROCESSOR_0021:0:authored:reference-completion -->`hDrvDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hDrvVideoProcessor`
 
-Driver video processor handle.<!-- d3d12-review-inline:end:video-processing:ddi-parameters-PFND3D12DDI_DESTROYVIDEOPROCESSOR_0021:0:authored:reference-completion --></ins>
+[in] Driver video processor handle.<!-- d3d12-review-inline:end:video-processing:ddi-parameters-PFND3D12DDI_DESTROYVIDEOPROCESSOR_0021:0:authored:reference-completion --></ins>
 
 ##### Return values
 
@@ -3018,23 +3018,23 @@ typedef VOID ( APIENTRY* PFND3D12DDI_VIDEO_PROCESS_FRAME_0106) (
 
 `hDrvCommandList`
 
-The command list used to record this process frames command.
+[in] The command list used to record this process frames command.
 
 `hDrvVideoProcessor`
 
-The video processor instance to use for this video process call. The video processor holds state for a video processing session, including required intermediate memory, cached processing data, or other temporary working space.
+[in] The video processor instance to use for this video process call. The video processor holds state for a video processing session, including required intermediate memory, cached processing data, or other temporary working space.
 
 `pOutputParameters`
 
-The output arguments for the video process. The available parameters are in the <ins><!-- d3d12-review-inline:begin:video-processing:focused-review:3079:modified:part0 -->[D3D12DDIARG_VIDEO_PROCESS_OUTPUT_STREAM_ARGUMENTS_0032](#d3d12ddiarg-video-process-output-stream-arguments-0032)<!-- d3d12-review-inline:end:video-processing:focused-review:3079:modified:part0 --></ins> structure.
+[in] The output arguments for the video process. The available parameters are in the <ins><!-- d3d12-review-inline:begin:video-processing:focused-review:3079:modified:part0 -->[D3D12DDIARG_VIDEO_PROCESS_OUTPUT_STREAM_ARGUMENTS_0032](#d3d12ddiarg-video-process-output-stream-arguments-0032)<!-- d3d12-review-inline:end:video-processing:focused-review:3079:modified:part0 --></ins> structure.
 
 `pInputStreamParameters`
 
-<ins><!-- d3d12-review-inline:begin:video-process:P-ddi-process-Parameters:7 -->An array of `NumInputStreams` [D3D12DDIARG_VIDEO_PROCESS_INPUT_STREAM_ARGUMENTS_0106](#process-input-arguments) structures. The runtime supplies `FieldType` for each input from the creation description for `ProcessFrames` and from the per-call arguments for `ProcessFrames1` and `ProcessFrames2`.<!-- d3d12-review-inline:end:video-process:P-ddi-process-Parameters:7 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-process:P-ddi-process-Parameters:7 -->An array of `NumInputStreams` [D3D12DDIARG_VIDEO_PROCESS_INPUT_STREAM_ARGUMENTS_0106](#process-input-arguments) structures. The runtime supplies `FieldType` for each input from the creation description for `ProcessFrames` and from the per-call arguments for `ProcessFrames1` and `ProcessFrames2`.<!-- d3d12-review-inline:end:video-process:P-ddi-process-Parameters:7 --></ins>
 
 `NumInputStreams`
 
-The count of input streams.
+[in] The count of input streams.
 
 ##### Return values
 

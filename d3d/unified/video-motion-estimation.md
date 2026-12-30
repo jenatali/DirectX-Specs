@@ -387,19 +387,19 @@ Creates an [ID3D12VideoMotionEstimator](#motion-objects), which maintains contex
 
 `pDesc`
 
-<ins><!-- d3d12-review-inline:begin:video-motion:A1-parameters:1 -->A [D3D12_VIDEO_MOTION_ESTIMATOR_DESC](#d3d12-video-motion-estimator-desc) describing the parameters used for motion estimation.<!-- d3d12-review-inline:end:video-motion:A1-parameters:1 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion:A1-parameters:1 -->A [D3D12_VIDEO_MOTION_ESTIMATOR_DESC](#d3d12-video-motion-estimator-desc) describing the parameters used for motion estimation.<!-- d3d12-review-inline:end:video-motion:A1-parameters:1 --></ins>
 
 `pProtectedResourceSession`
 
-A [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessions) for managing access to protected resources.
+[in, optional] A [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessions) for managing access to protected resources.
 
 `riid`
 
-The globally unique identifier (GUID) for the `ID3D12VideoMotionEstimator` interface.
+[in] The globally unique identifier (GUID) for the `ID3D12VideoMotionEstimator` interface.
 
 `ppVideoMotionEstimator`
 
-A pointer to a memory block that receives a pointer to the `ID3D12VideoMotionEstimator` interface.
+[out] A pointer to a memory block that receives a pointer to the `ID3D12VideoMotionEstimator` interface.
 
 #### Return values
 
@@ -428,19 +428,19 @@ Allocates a heap that contains motion vectors for video motion estimation.
 
 `pDesc`
 
-<ins><!-- d3d12-review-inline:begin:video-motion:A2-parameters:1 -->A pointer to a [D3D12_VIDEO_MOTION_VECTOR_HEAP_DESC](#d3d12-video-motion-vector-heap-desc) describing the format of the heap.<!-- d3d12-review-inline:end:video-motion:A2-parameters:1 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion:A2-parameters:1 -->A pointer to a [D3D12_VIDEO_MOTION_VECTOR_HEAP_DESC](#d3d12-video-motion-vector-heap-desc) describing the format of the heap.<!-- d3d12-review-inline:end:video-motion:A2-parameters:1 --></ins>
 
 `pProtectedResourceSession`
 
-A [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessions) for managing access to protected resources.
+[in, optional] A [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessions) for managing access to protected resources.
 
 `riid`
 
-The globally unique identifier (GUID) for the `ID3D12VideoMotionVectorHeap` interface.
+[in] The globally unique identifier (GUID) for the `ID3D12VideoMotionVectorHeap` interface.
 
 `ppVideoMotionVectorHeap`
 
-A pointer to a memory block that receives a pointer to the `ID3D12VideoMotionVectorHeap` interface.
+[out] A pointer to a memory block that receives a pointer to the `ID3D12VideoMotionVectorHeap` interface.
 
 #### Return values
 
@@ -485,7 +485,7 @@ Gets the [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessio
 
 `riid`
 
-The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` interface.
+[in] The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` interface.
 
 `ppProtectedSession`
 
@@ -534,7 +534,7 @@ Gets the [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessio
 
 `riid`
 
-The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` interface.
+[in] The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` interface.
 
 `ppProtectedSession`
 
@@ -587,17 +587,17 @@ void EstimateMotion(
 
 `pMotionEstimator`
 
-An [ID3D12VideoMotionEstimator](#motion-objects) representing the video motion estimator context object.
+[in] An [ID3D12VideoMotionEstimator](#motion-objects) representing the video motion estimator context object.
 
 <ins><!-- d3d12-review-inline:begin:video-motion-estimation:requirements-20261218:0:modified:estimator -->The estimator and output heap must agree on input format, block size and precision. Their node selections must be compatible with the command list. The runtime diagnoses incompatible nodes without recording an error for the node mismatch alone.<!-- d3d12-review-inline:end:video-motion-estimation:requirements-20261218:0:modified:estimator --></ins>
 
 `pOutputArguments`
 
-A [D3D12_VIDEO_MOTION_ESTIMATOR_OUTPUT](#d3d12-video-motion-estimator-output) structure representing the video motion estimation output arguments.
+[in] A [D3D12_VIDEO_MOTION_ESTIMATOR_OUTPUT](#d3d12-video-motion-estimator-output) structure representing the video motion estimation output arguments.
 
 `pInputArguments`
 
-A [D3D12_VIDEO_MOTION_ESTIMATOR_INPUT](#d3d12-video-motion-estimator-input) structure representing the video motion estimation input arguments.
+[in] A [D3D12_VIDEO_MOTION_ESTIMATOR_INPUT](#d3d12-video-motion-estimator-input) structure representing the video motion estimation input arguments.
 
 <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:26:modified:revision -->The current and reference pictures must be non-reserved 2D textures with one mip level and the input format specified by the estimator and output heap. The subresource indices must select plane 0 of the chosen array slices. The pictures must have the same dimensions and fit the creation ranges of the estimator and output heap.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:26:modified:revision --></ins>
 
@@ -684,13 +684,13 @@ Translates the motion vector output of the [EstimateMotion](#motion-estimate) me
 
 `pOutputArguments`
 
-A [D3D12_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_OUTPUT](#d3d12-resolve-video-motion-vector-heap-output) structure <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:28:modified:revision -->identifying the destination texture and origin<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:28:modified:revision --></ins>.
+[in] A [D3D12_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_OUTPUT](#d3d12-resolve-video-motion-vector-heap-output) structure <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:28:modified:revision -->identifying the destination texture and origin<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:28:modified:revision --></ins>.
 
 <ins><!-- d3d12-review-inline:begin:video-motion-estimation:protection-fixes:4:modified:resolve -->The destination must be a non-reserved 2D texture with one mip level. The runtime checks the destination subresource. If the command list has a protected session, both the source heap and the destination texture must be protected. Otherwise both must be unprotected. The runtime records `E_INVALIDARG` for a mismatch.<!-- d3d12-review-inline:end:video-motion-estimation:protection-fixes:4:modified:resolve --></ins>
 
 `pInputArguments`
 
-A [D3D12_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_INPUT](#d3d12-resolve-video-motion-vector-heap-input) structure <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:29:modified:revision -->identifying the source heap and picture dimensions<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:29:modified:revision --></ins>.
+[in] A [D3D12_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_INPUT](#d3d12-resolve-video-motion-vector-heap-input) structure <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:29:modified:revision -->identifying the source heap and picture dimensions<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:29:modified:revision --></ins>.
 
 <ins><!-- d3d12-review-inline:begin:video-motion-estimation:requirements-20261218:0:modified:resolve-input -->The heap must contain the motion search result for the specified picture dimensions. The runtime checks `PixelWidth` and `PixelHeight` against the heap’s size range.<!-- d3d12-review-inline:end:video-motion-estimation:requirements-20261218:0:modified:resolve-input --></ins>
 
@@ -1036,7 +1036,7 @@ The D3D12 runtime allocates memory for storing the driver's CPU object represent
 
 `hDrvDevice`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:55:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:55:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:55:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:55:authored:revision --></ins>
 
 `pArgs`
 
@@ -1052,7 +1052,7 @@ typedef HRESULT ( APIENTRY* PFND3D12DDI_CREATEVIDEOMOTIONESTIMATOR_0060 )( D3D12
 
 `hDrvDevice`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:57:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:57:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:57:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:57:authored:revision --></ins>
 
 `pArgs`
 
@@ -1060,7 +1060,7 @@ typedef HRESULT ( APIENTRY* PFND3D12DDI_CREATEVIDEOMOTIONESTIMATOR_0060 )( D3D12
 
 `hDrvMotionEstimator`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:59:authored:revision -->Driver motion estimator handle.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:59:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:59:authored:revision -->Driver motion estimator handle.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:59:authored:revision --></ins>
 
 #### Destroy the Motion Estimator
 
@@ -1074,11 +1074,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYVIDEOMOTIONESTIMATOR_0053 )( D3D12DD
 
 `hDrvDevice`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:60:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:60:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:60:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:60:authored:revision --></ins>
 
 `hDrvMotionEstimator`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:61:authored:revision -->Driver motion estimator handle.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:61:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:61:authored:revision -->Driver motion estimator handle.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:61:authored:revision --></ins>
 
 ### Motion Estimation Output Object
 
@@ -1126,7 +1126,7 @@ The D3D12 runtime allocates memory for storing the driver's CPU object represent
 
 `hDrvDevice`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:62:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:62:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:62:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:62:authored:revision --></ins>
 
 `pArgs`
 
@@ -1142,7 +1142,7 @@ typedef HRESULT ( APIENTRY* PFND3D12DDI_CREATEVIDEOMOTIONVECTORHEAP_0060 )( D3D1
 
 `hDrvDevice`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:64:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:64:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:64:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:64:authored:revision --></ins>
 
 `pArgs`
 
@@ -1150,7 +1150,7 @@ typedef HRESULT ( APIENTRY* PFND3D12DDI_CREATEVIDEOMOTIONVECTORHEAP_0060 )( D3D1
 
 `hDrvMotionEstimator`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:66:authored:revision -->Driver motion vector heap handle.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:66:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:66:authored:revision -->Driver motion vector heap handle.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:66:authored:revision --></ins>
 
 #### Destroy the Motion Vector Heap
 
@@ -1164,11 +1164,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYVIDEOMOTIONVECTORHEAP_0053 )( D3D12D
 
 `hDrvDevice`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:67:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:67:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:67:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:67:authored:revision --></ins>
 
 `hDrvMotionEstimator`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:68:authored:revision -->Driver motion vector heap handle.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:68:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:68:authored:revision -->Driver motion vector heap handle.<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:68:authored:revision --></ins>
 
 ### Motion Estimation Operation
 
@@ -1211,19 +1211,19 @@ typedef VOID ( APIENTRY* PFND3D12DDI_ESTIMATE_MOTION_0053 )(
 
 `hDrvCommandList`
 
-Driver handle for a video encode command list.
+[in] Driver handle for a video encode command list.
 
 `hDrvMotionEstimator`
 
-Handle to the motion estimator context object. <ins><!-- d3d12-review-inline:begin:video-motion:R-498:1:modified:migration-3cb1cb41736fe831-0 -->See [driver object lifetime and allocation](#motion-driver-objects)<!-- d3d12-review-inline:end:video-motion:R-498:1:modified:migration-3cb1cb41736fe831-0 --></ins>.
+[in] Handle to the motion estimator context object. <ins><!-- d3d12-review-inline:begin:video-motion:R-498:1:modified:migration-3cb1cb41736fe831-0 -->See [driver object lifetime and allocation](#motion-driver-objects)<!-- d3d12-review-inline:end:video-motion:R-498:1:modified:migration-3cb1cb41736fe831-0 --></ins>.
 
 `pOutputArguments`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:71:modified:revision -->The driver arguments for the [API output](#d3d12-video-motion-estimator-output).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:71:modified:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:71:modified:revision -->The driver arguments for the [API output](#d3d12-video-motion-estimator-output).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:71:modified:revision --></ins>
 
 `pInputArguments`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:72:modified:revision -->The driver arguments for the [API input](#d3d12-video-motion-estimator-input).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:72:modified:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:72:modified:revision -->The driver arguments for the [API input](#d3d12-video-motion-estimator-input).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:72:modified:revision --></ins>
 
 ### Resolving hardware-dependent output
 
@@ -1264,12 +1264,12 @@ typedef VOID ( APIENTRY* PFND3D12DDI_RESOLVE_VIDEO_MOTION_VECTOR_HEAP_0060 )(
 
 `hDrvCommandList`
 
-<ins><!-- d3d12-review-inline:begin:video-motion:R-570:1:modified:migration-892cf5dada411eed-0 -->The video encode command list used<!-- d3d12-review-inline:end:video-motion:R-570:1:modified:migration-892cf5dada411eed-0 --></ins> to record the resolve operation.
+[in] <ins><!-- d3d12-review-inline:begin:video-motion:R-570:1:modified:migration-892cf5dada411eed-0 -->The video encode command list used<!-- d3d12-review-inline:end:video-motion:R-570:1:modified:migration-892cf5dada411eed-0 --></ins> to record the resolve operation.
 
 `pOutputArguments`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:73:modified:revision -->The driver arguments for the [API output](#d3d12-resolve-video-motion-vector-heap-output).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:73:modified:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:73:modified:revision -->The driver arguments for the [API output](#d3d12-resolve-video-motion-vector-heap-output).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:73:modified:revision --></ins>
 
 `pInputArguments`
 
-<ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:74:modified:revision -->The driver arguments for the [API input](#d3d12-resolve-video-motion-vector-heap-input).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:74:modified:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-motion-estimation:destination-20261218:74:modified:revision -->The driver arguments for the [API input](#d3d12-resolve-video-motion-vector-heap-input).<!-- d3d12-review-inline:end:video-motion-estimation:destination-20261218:74:modified:revision --></ins>

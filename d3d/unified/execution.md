@@ -104,19 +104,19 @@ it at a time. See [allocator storage and reuse](#command-storage),
 
 `type`
 
-Specifies the command list type for the allocator: DIRECT, BUNDLE,
+[in] Specifies the command list type for the allocator: DIRECT, BUNDLE,
 COMPUTE, COPY, VIDEO_DECODE, VIDEO_PROCESS or VIDEO_ENCODE. The type must be
 supported by the device. Video types require the corresponding video support.
 The allocator type must match the type of the command list that records to it.
 
 `riid`
 
-Identifies the requested interface on the command allocator, normally
+[in] Identifies the requested interface on the command allocator, normally
 `ID3D12CommandAllocator`.
 
 `ppCommandAllocator`
 
-A required output pointer that receives the requested
+[out] A required output pointer that receives the requested
 interface on the created allocator.
 
 #### Return values
@@ -343,11 +343,11 @@ Applications can destroy command lists before previous executions have completed
 
 `pAllocator`
 
-The application must supply a [command allocator](#command-storage) of the same type as the command list. The allocator must not be associated with another command list that is recording.
+[in] The application must supply a [command allocator](#command-storage) of the same type as the command list. The allocator must not be associated with another command list that is recording.
 
 `pInitialState`
 
-A pointer to the [`ID3D12PipelineState`](pipeline-state.md#ordinary-pipeline-state) object that contains the initial pipeline state for the command list. This is optional and can be NULL. If NULL, the runtime sets a dummy initial pipeline state so that drivers don't have to deal with undefined state.
+[in, optional] A pointer to the [`ID3D12PipelineState`](pipeline-state.md#ordinary-pipeline-state) object that contains the initial pipeline state for the command list. This is optional and can be NULL. If NULL, the runtime sets a dummy initial pipeline state so that drivers don't have to deal with undefined state.
 
 If `pInitialState` is NULL, the runtime selects its default graphics state for direct lists and bundles, or its default compute state for compute lists. This default does not supply an application shader program. The application must establish the pipeline state required by a draw or dispatch. Copy command lists have no pipeline state and do not use `pInitialState`.
 
@@ -428,7 +428,7 @@ See [ClearState effects](command-list-state.md#clear-state).
 
 `pPipelineState`
 
-Supplies the graphics/compute PSO to select. Null selects the
+[in, optional] Supplies the graphics/compute PSO to select. Null selects the
 appropriate default state, not an application shader program.
 
 #### Return values
@@ -462,7 +462,7 @@ must be compatible with the device/node and operation. See
 
 `pProtectedResourceSession`
 
-An optional session interface. Null disables protected access for subsequent work. The command list does not retain a reference.
+[in, optional] An optional session interface. Null disables protected access for subsequent work. The command list does not retain a reference.
 
 #### Return values
 
@@ -494,7 +494,7 @@ The debug layer reports destroyed resources referenced by the bundle. It checks 
 
 `pCommandList`
 
-Specifies the [ID3D12GraphicsCommandList](#executebundle) that determines the bundle to be executed.
+[in] Specifies the [ID3D12GraphicsCommandList](#executebundle) that determines the bundle to be executed.
 
 #### Return values
 
@@ -684,13 +684,13 @@ void ExecuteCommandLists(
 
 `NumCommandLists`
 
-The number of command lists to be executed.
+[in] The number of command lists to be executed.
 
 <a id="validation"></a>
 
 `ppCommandLists`
 
-An array of [command lists](#recording-lifecycle). Each list must have a successfully closed recording, match the queue type and have a compatible node mask. The application must not submit a bundle directly or reset a recording’s allocator between [Close](#close) and submission. For a list created closed by `CreateCommandList1`, the application must first call `Reset` and successfully close the recording. An empty recording is valid.
+[in] An array of [command lists](#recording-lifecycle). Each list must have a successfully closed recording, match the queue type and have a compatible node mask. The application must not submit a bundle directly or reset a recording’s allocator between [Close](#close) and submission. For a list created closed by `CreateCommandList1`, the application must first call `Reset` and successfully close the recording. An empty recording is valid.
 
 If the runtime detects a violation of these requirements, it drops the entire submission and removes the device.
 
@@ -840,15 +840,15 @@ HRESULT CreateFence(
 
 `InitialValue`
 
-The initial value for the fence.
+[in] The initial value for the fence.
 
 `Flags`
 
-A combination of [D3D12_FENCE_FLAGS](#fence-flags)-typed values that are combined by using a bitwise OR operation. The resulting value specifies options for the fence.
+[in] A combination of [D3D12_FENCE_FLAGS](#fence-flags)-typed values that are combined by using a bitwise OR operation. The resulting value specifies options for the fence.
 
 `riid`
 
-The globally unique identifier (**GUID**) for the fence interface ([ID3D12Fence](#completion)). The **REFIID**, or **GUID**, of the interface to the fence can be obtained by using the `__uuidof()` macro. For example, `__uuidof(ID3D12Fence)` will get the **GUID** of the interface to a fence.
+[in] The globally unique identifier (**GUID**) for the fence interface ([ID3D12Fence](#completion)). The **REFIID**, or **GUID**, of the interface to the fence can be obtained by using the `__uuidof()` macro. For example, `__uuidof(ID3D12Fence)` will get the **GUID** of the interface to a fence.
 
 `ppFence`
 
@@ -910,11 +910,11 @@ Retrieves the fence for the protected session. From the fence, you can retrieve 
 
 `riid`
 
-Requests an interface on the status fence.
+[in] Requests an interface on the status fence.
 
 `ppFence`
 
-Receives a caller-owned COM reference, which the caller releases.
+[out, optional] Receives a caller-owned COM reference, which the caller releases.
 
 ##### Return values
 
@@ -943,11 +943,11 @@ Use this method to set a fence value on the queue timeline. Use [ID3D12Fence::Si
 
 `pFence`
 
-A pointer to the [ID3D12Fence](#completion) object.
+[in] A pointer to the [ID3D12Fence](#completion) object.
 
 `Value`
 
-The value to set the fence to.
+[in] The value to set the fence to.
 
 #### Return values
 
@@ -980,11 +980,11 @@ Command list scoped fences cannot be used with queue `Wait`.
 
 `pFence`
 
-A pointer to the [ID3D12Fence](#completion) object.
+[in] A pointer to the [ID3D12Fence](#completion) object.
 
 `Value`
 
-The value that the command queue is waiting for the fence to reach or exceed.
+[in] The value that the command queue is waiting for the fence to reach or exceed.
 
 #### Return values
 
@@ -1014,7 +1014,7 @@ CPU signaling does not wait for GPU work. The application must not signal a [rea
 
 `Value`
 
-The value to set the fence to.
+[in] The value to set the fence to.
 
 #### Return values
 
@@ -1067,11 +1067,11 @@ This method can be safely called from multiple threads at one time.
 
 `Value`
 
-The fence value when the event is to be signaled.
+[in] The fence value when the event is to be signaled.
 
 `hEvent`
 
-A handle to the event object.
+[in] A handle to the event object.
 
 ##### Return values
 
@@ -1115,15 +1115,15 @@ The runtime does not retain either array after the call returns.
 
 `NumFences`
 
-Specifies the number of fences to be included.
+[in] Specifies the number of fences to be included.
 
 `Flags`
 
-Specifies one of the [D3D12_MULTIPLE_FENCE_WAIT_FLAGS](#multiple-fence-flags) that determines how to proceed.
+[in] Specifies one of the [D3D12_MULTIPLE_FENCE_WAIT_FLAGS](#multiple-fence-flags) that determines how to proceed.
 
 `hEvent`
 
-A handle to the event object.
+[in] A handle to the event object.
 
 <a id="multiple-fence-flags"></a>
 
@@ -1260,15 +1260,15 @@ The driver reports whether it needs further measurements through `pbFurtherMeasu
 
 `Mode`
 
-Selects the [background processing mode](#background-processing-modes).
+[in] Selects the [background processing mode](#background-processing-modes).
 
 `MeasurementsAction`
 
-Selects the [action for previous measurements](#measurement-actions).
+[in] Selects the [action for previous measurements](#measurement-actions).
 
 `hEventToSignalUponCompletion`
 
-Optional event signaled when the commit's background tasks finish. Must be null unless the action is `COMMIT_RESULTS` or `COMMIT_RESULTS_HIGH_PRIORITY`.
+[in, optional] Event signaled when the commit's background tasks finish. Must be null unless the action is `COMMIT_RESULTS` or `COMMIT_RESULTS_HIGH_PRIORITY`.
 
 `pbFurtherMeasurementsDesired`
 
@@ -1459,9 +1459,9 @@ typedef VOID ( APIENTRY* PFND3D12DDI_RESET_COMMAND_POOL_0040 ) ( D3D12DDI_HDEVIC
 
 | Parameter | Applies to | Description |
 | --- | --- | --- |
-| `hDevice` | All | Driver device receiving the call. |
+| `hDevice` | All | [in] Driver device receiving the call. |
 | `pArgs` | `PFND3D12DDI_CALC_PRIVATE_COMMAND_POOL_SIZE_0040`, `PFND3D12DDI_CREATE_COMMAND_POOL_0040` | [in] Command pool creation description. |
-| `hCommandPool` | `PFND3D12DDI_CREATE_COMMAND_POOL_0040`, `PFND3D12DDI_DESTROY_COMMAND_POOL_0040`, `PFND3D12DDI_RESET_COMMAND_POOL_0040` | Driver command pool handle. |
+| `hCommandPool` | `PFND3D12DDI_CREATE_COMMAND_POOL_0040`, `PFND3D12DDI_DESTROY_COMMAND_POOL_0040`, `PFND3D12DDI_RESET_COMMAND_POOL_0040` | [in] Driver command pool handle. |
 
 
 <a id="command-recorders"></a>
@@ -1498,10 +1498,10 @@ typedef VOID ( APIENTRY* PFND3D12DDI_COMMAND_RECORDER_SET_COMMAND_POOL_AS_TARGET
 
 | Parameter | Applies to | Description |
 | --- | --- | --- |
-| `hDevice` | All | Driver device receiving the call. |
+| `hDevice` | All | [in] Driver device receiving the call. |
 | `pArgs` | `PFND3D12DDI_CALC_PRIVATE_COMMAND_RECORDER_SIZE_0040`, `PFND3D12DDI_CREATE_COMMAND_RECORDER_0040` | [in] Command recorder creation description. |
-| `hCommandRecorder` | `PFND3D12DDI_CREATE_COMMAND_RECORDER_0040`, `PFND3D12DDI_DESTROY_COMMAND_RECORDER_0040`, `PFND3D12DDI_COMMAND_RECORDER_SET_COMMAND_POOL_AS_TARGET_0040` | Driver command recorder handle. |
-| `hCommandPool` | `PFND3D12DDI_COMMAND_RECORDER_SET_COMMAND_POOL_AS_TARGET_0040` | Driver command pool handle. |
+| `hCommandRecorder` | `PFND3D12DDI_CREATE_COMMAND_RECORDER_0040`, `PFND3D12DDI_DESTROY_COMMAND_RECORDER_0040`, `PFND3D12DDI_COMMAND_RECORDER_SET_COMMAND_POOL_AS_TARGET_0040` | [in] Driver command recorder handle. |
+| `hCommandPool` | `PFND3D12DDI_COMMAND_RECORDER_SET_COMMAND_POOL_AS_TARGET_0040` | [in] Driver command pool handle. |
 
 
 <a id="command-lists"></a>
@@ -1547,10 +1547,10 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYCOMMANDLIST ) ( D3D12DDI_HDEVICE hDe
 
 | Parameter | Applies to | Description |
 | --- | --- | --- |
-| `hDevice` | `PFND3D12DDI_CALC_PRIVATE_COMMAND_LIST_SIZE_0040`, `PFND3D12DDI_CREATE_COMMAND_LIST_0040`, `PFND3D12DDI_DESTROYCOMMANDLIST` | Driver device receiving the call. |
+| `hDevice` | `PFND3D12DDI_CALC_PRIVATE_COMMAND_LIST_SIZE_0040`, `PFND3D12DDI_CREATE_COMMAND_LIST_0040`, `PFND3D12DDI_DESTROYCOMMANDLIST` | [in] Driver device receiving the call. |
 | `pArgs` | `PFND3D12DDI_CALC_PRIVATE_COMMAND_LIST_SIZE_0040`, `PFND3D12DDI_CREATE_COMMAND_LIST_0040` | [in] Command list creation description. |
-| `hCommandList` | `PFND3D12DDI_CREATE_COMMAND_LIST_0040`, `PFND3D12DDI_RESETCOMMANDLIST_0040`, `PFND3D12DDI_CLOSECOMMANDLIST`, `PFND3D12DDI_DESTROYCOMMANDLIST` | Driver command list for the operation. |
-| `hRTCommandList` | `PFND3D12DDI_CREATE_COMMAND_LIST_0040` | Runtime command list handle. |
+| `hCommandList` | `PFND3D12DDI_CREATE_COMMAND_LIST_0040`, `PFND3D12DDI_RESETCOMMANDLIST_0040`, `PFND3D12DDI_CLOSECOMMANDLIST`, `PFND3D12DDI_DESTROYCOMMANDLIST` | [in] Driver command list for the operation. |
+| `hRTCommandList` | `PFND3D12DDI_CREATE_COMMAND_LIST_0040` | [in] Runtime command list handle. |
 | `pArgs` | `PFND3D12DDI_RESETCOMMANDLIST_0040` | [in] Command list reset description. |
 
 
@@ -1599,11 +1599,11 @@ The runtime preserves `E_OUTOFMEMORY` unless the device has already been removed
 
 `hRTCommandList`
 
-Runtime command list handle.
+[in] Runtime command list handle.
 
 `Error`
 
-Failure code reported to the runtime.
+[in] Failure code reported to the runtime.
 
 <a id="work-command-handles"></a>
 <a id="current-work-command-handle-representations"></a>
@@ -1660,11 +1660,11 @@ For [`SetProtectedResourceSession`](#api-id3d12graphicscommandlist3-setprotected
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `hProtectedResourceSession`
 
-Driver protected resource session handle.
+[in] Driver protected resource session handle.
 
 <a id="bundle-driver"></a>
 
@@ -1683,11 +1683,11 @@ The driver chooses how to implement the bundle, for example by CPU expansion or 
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `hBundle`
 
-Driver command list handle of the bundle to execute.
+[in] Driver command list handle of the bundle to execute.
 
 <a id="execute-command-lists-ddi"></a>
 
@@ -1719,11 +1719,11 @@ If the driver cannot resolve an execution failure during the submission attempt,
 
 `hCommandQueue`
 
-Driver command queue for the operation.
+[in] Driver command queue for the operation.
 
 `Count`
 
-Number of entries in `pCommandLists`.
+[in] Number of entries in `pCommandLists`.
 
 `pCommandLists`
 
@@ -1946,11 +1946,11 @@ Blt is deprecated and unused.
 
 | Parameter | Applies to | Description |
 | --- | --- | --- |
-| `hCommandList` | `PFND3D12DDI_BLT`, `PFND3D12DDI_PRESENT_0051` | Driver command list for the operation. |
+| `hCommandList` | `PFND3D12DDI_BLT`, `PFND3D12DDI_PRESENT_0051` | [in] Driver command list for the operation. |
 | `pArgs` | `PFND3D12DDI_BLT` | [in] Presentation blit description. |
-| `hDevice` | `PFND3D12DDI_GET_PRESENT_PRIVATE_DRIVER_DATA_SIZE` | Driver device receiving the call. |
+| `hDevice` | `PFND3D12DDI_GET_PRESENT_PRIVATE_DRIVER_DATA_SIZE` | [in] Driver device receiving the call. |
 | `pArgs` | `PFND3D12DDI_GET_PRESENT_PRIVATE_DRIVER_DATA_SIZE`, `PFND3D12DDI_PRESENT_0051` | [in] Presentation inputs. |
-| `hCommandQueue` | `PFND3D12DDI_PRESENT_0051` | Driver command queue for the operation. |
+| `hCommandQueue` | `PFND3D12DDI_PRESENT_0051` | [in] Driver command queue for the operation. |
 | `pPresent` | `PFND3D12DDI_PRESENT_0051` | [out] Receives the driver's presentation result description. |
 | `pPresentContexts` | `PFND3D12DDI_PRESENT_0051` | [out, optional] Receives the contexts used for presentation. |
 | `pPresentHwQueues` | `PFND3D12DDI_PRESENT_0051` | [out, optional] Receives the hardware queues used for presentation. |
@@ -2113,7 +2113,7 @@ failed native open attempt, without another size query or reallocation.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -2176,9 +2176,9 @@ The runtime calls `DestroyFence` before releasing its ownership of the OS object
 
 | Parameter | Applies to | Description |
 | --- | --- | --- |
-| `hDevice` | All | Driver device receiving the call. |
-| `hFence` | All | Driver fence handle. |
-| `hRTFence` | `PFND3D12DDI_CREATEFENCE_0116` | Runtime fence handle. |
+| `hDevice` | All | [in] Driver device receiving the call. |
+| `hFence` | All | [in] Driver fence handle. |
+| `hRTFence` | `PFND3D12DDI_CREATEFENCE_0116` | [in] Runtime fence handle. |
 | `pArgs` | `PFND3D12DDI_CREATEFENCE_0116` | [in] Fence creation description. |
 
 
@@ -2239,8 +2239,8 @@ The runtime releases adopted OS objects when creation is abandoned and before re
 
 | Parameter | Applies to | Description |
 | --- | --- | --- |
-| `hRTDevice` | All | Runtime device callback context. |
-| `hRTFence` | All | Runtime fence handle. |
+| `hRTDevice` | All | [in] Runtime device callback context. |
+| `hRTFence` | All | [in] Runtime fence handle. |
 | `pArgs` | `PFND3D12DDI_CREATENATIVEFENCE_CB_0112` | [in, out] Native fence creation inputs and returned OS fence information. |
 | `pArgs` | `PFND3D12DDI_OPENNATIVEFENCE_CB_0116` | [in, out] Shared fence NT handle, private data and returned OS fence information. |
 
@@ -2300,11 +2300,11 @@ On the broadcast path, `PhysicalAdapterMask` selects physical adapters rather th
 
 `hCommandQueue`
 
-Driver command queue for the operation.
+[in] Driver command queue for the operation.
 
 `pArgs`
 
-Fence handle and value for the queue operation.
+[in, out] Fence handle and value for the queue operation.
 
 
 <a id="queue-fence-failures"></a>
@@ -2552,7 +2552,7 @@ The runtime waits for the driver to finish all work in progress before calling `
 
 `pContext`
 
-Context supplied to the callback.
+[in, out, optional] Context supplied to the callback.
 
 #### PFND3D12DDI_SET_BACKGROUND_PROCESSING_MODE_0063
 
@@ -2560,15 +2560,15 @@ Context supplied to the callback.
 
 `hRTDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `Mode`
 
-Background processing mode.
+[in] Background processing mode.
 
 `MeasurementsAction`
 
-Action to take on previously collected optimization measurements.
+[in] Action to take on previously collected optimization measurements.
 
 `pbFurtherMeasurementsDesired`
 
@@ -2580,7 +2580,7 @@ Action to take on previously collected optimization measurements.
 
 `hRTDevice`
 
-Runtime device callback context.
+[in] Runtime device callback context.
 
 `pfnCallback`
 

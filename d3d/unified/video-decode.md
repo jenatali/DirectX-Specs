@@ -536,7 +536,7 @@ Creates a video decoder instance that contains the resolution-independent driver
 
 `pDesc`
 
-A pointer to a [D3D12_VIDEO_DECODER_DESC](#d3d12-video-decoder-desc) structure describing the decode profile and bitstream encryption for the decoder.
+[in] A pointer to a [D3D12_VIDEO_DECODER_DESC](#d3d12-video-decoder-desc) structure describing the decode profile and bitstream encryption for the decoder.
 
 `riid`
 
@@ -796,7 +796,7 @@ Allocates a video decoder heap that contains the resolution-dependent driver res
 
 `pVideoDecoderHeapDesc`
 
-A pointer to a [D3D12_VIDEO_DECODER_HEAP_DESC](#d3d12-video-decoder-heap-desc) describing the decoding configuration.
+[in] A pointer to a [D3D12_VIDEO_DECODER_HEAP_DESC](#d3d12-video-decoder-heap-desc) describing the decoding configuration.
 
 `riid`
 
@@ -1012,7 +1012,7 @@ Resets a command list back to its initial state as if a new command list was jus
 
 `pAllocator`
 
-A pointer to the [ID3D12CommandAllocator](execution.md#command-storage) object that the device creates command lists from.
+[in] A pointer to the [ID3D12CommandAllocator](execution.md#command-storage) object that the device creates command lists from.
 
 <ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:authored:allocator -->`pAllocator` must have the video decode type and must be available for recording with this list.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:authored:allocator --></ins>
 
@@ -1833,15 +1833,15 @@ See [Frame arguments and resources](#decode-frame-resources).
 
 `pDecoder`
 
-A pointer to an [ID3D12VideoDecoder](#decode-objects) interface representing a decoder instance.
+[in] A pointer to an [ID3D12VideoDecoder](#decode-objects) interface representing a decoder instance.
 
 `pOutputArguments`
 
-A [D3D12_VIDEO_DECODE_OUTPUT_STREAM_ARGUMENTS](#d3d12-video-decode-output-stream-arguments) structure specifying the output surface and output arguments.
+[in] A [D3D12_VIDEO_DECODE_OUTPUT_STREAM_ARGUMENTS](#d3d12-video-decode-output-stream-arguments) structure specifying the output surface and output arguments.
 
 `pInputArguments`
 
-A [D3D12_VIDEO_DECODE_INPUT_STREAM_ARGUMENTS](#d3d12-video-decode-input-stream-arguments) structure specifying the input bitstream, reference frames, and other input parameters.
+[in] A [D3D12_VIDEO_DECODE_INPUT_STREAM_ARGUMENTS](#d3d12-video-decode-input-stream-arguments) structure specifying the input bitstream, reference frames, and other input parameters.
 
 #### Return values
 
@@ -1877,15 +1877,15 @@ See [Frame arguments and resources](#decode-frame-resources).
 
 `pDecoder`
 
-A pointer to an [ID3D12VideoDecoder](#decode-objects) interface representing a decoder instance.
+[in] A pointer to an [ID3D12VideoDecoder](#decode-objects) interface representing a decoder instance.
 
 `pOutputArguments`
 
-A [D3D12_VIDEO_DECODE_OUTPUT_STREAM_ARGUMENTS1](#d3d12-video-decode-output-stream-arguments1) structure specifying the output surface and output arguments.
+[in] A [D3D12_VIDEO_DECODE_OUTPUT_STREAM_ARGUMENTS1](#d3d12-video-decode-output-stream-arguments1) structure specifying the output surface and output arguments.
 
 `pInputArguments`
 
-A [D3D12_VIDEO_DECODE_INPUT_STREAM_ARGUMENTS](#d3d12-video-decode-input-stream-arguments) structure specifying the input bitstream, reference frames, and other input parameters.
+[in] A [D3D12_VIDEO_DECODE_INPUT_STREAM_ARGUMENTS](#d3d12-video-decode-input-stream-arguments) structure specifying the input bitstream, reference frames, and other input parameters.
 
 #### Return values
 
@@ -2210,7 +2210,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALCPRIVATEVIDEODECODERSIZE_0072 )( D3D12
 
 `hDrvDevice`
 
-The hardware device being processed.
+[in] The hardware device being processed.
 
 `pArgs`
 
@@ -2232,7 +2232,7 @@ typedef HRESULT ( APIENTRY* PFND3D12DDI_CREATEVIDEODECODER_0072 )( D3D12DDI_HDEV
 
 `hDrvDevice`
 
-The hardware device being processed.
+[in] The hardware device being processed.
 
 `pArgs`
 
@@ -2240,7 +2240,7 @@ The hardware device being processed.
 
 `hDrvVideoDecoder`
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:handle-2207 -->Driver video decoder handle.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:handle-2207 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:handle-2207 -->Driver video decoder handle.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:handle-2207 --></ins>
 
 ### PFND3D12DDI_DESTROYVIDEODECODER_0021
 
@@ -2254,11 +2254,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYVIDEODECODER_0021 )( D3D12DDI_HDEVIC
 
 <ins><!-- d3d12-review-inline:begin:video-decode:ddi-parameters-PFND3D12DDI_DESTROYVIDEODECODER_0021:0:authored:reference-completion -->`hDrvDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hDrvVideoDecoder`
 
-Driver video decoder handle.<!-- d3d12-review-inline:end:video-decode:ddi-parameters-PFND3D12DDI_DESTROYVIDEODECODER_0021:0:authored:reference-completion --></ins>
+[in] Driver video decoder handle.<!-- d3d12-review-inline:end:video-decode:ddi-parameters-PFND3D12DDI_DESTROYVIDEODECODER_0021:0:authored:reference-completion --></ins>
 
 <a id="pfnd3d12ddi_calcprivatevideodecoderheapsize_0072"></a>
 
@@ -2274,7 +2274,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALCPRIVATEVIDEODECODERHEAPSIZE_0072 )( D
 
 `hDrvDevice`
 
-The hardware device being processed.
+[in] The hardware device being processed.
 
 `pArgs`
 
@@ -2298,7 +2298,7 @@ typedef HRESULT ( APIENTRY* PFND3D12DDI_CREATEVIDEODECODERHEAP_0072 )( D3D12DDI_
 
 `hDrvDevice`
 
-The hardware device being processed.
+[in] The hardware device being processed.
 
 `pArgs`
 
@@ -2306,7 +2306,7 @@ The hardware device being processed.
 
 `hDrvVideoDecoderHeap`
 
-<ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:handle-2247 -->Driver video decoder heap handle.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:handle-2247 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:video-decode:destination-20261218:0:modified:handle-2247 -->Driver video decoder heap handle.<!-- d3d12-review-inline:end:video-decode:destination-20261218:0:modified:handle-2247 --></ins>
 
 ### PFND3D12DDI_DESTROYVIDEODECODERHEAP_0032
 
@@ -2318,11 +2318,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROYVIDEODECODERHEAP_0032 )( D3D12DDI_HD
 
 <ins><!-- d3d12-review-inline:begin:video-decode:ddi-parameters-PFND3D12DDI_DESTROYVIDEODECODERHEAP_0032:0:authored:reference-completion -->`hDrvDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hDrvVideoDecoderHeap`
 
-Driver video decoder heap handle.<!-- d3d12-review-inline:end:video-decode:ddi-parameters-PFND3D12DDI_DESTROYVIDEODECODERHEAP_0032:0:authored:reference-completion --></ins>
+[in] Driver video decoder heap handle.<!-- d3d12-review-inline:end:video-decode:ddi-parameters-PFND3D12DDI_DESTROYVIDEODECODERHEAP_0032:0:authored:reference-completion --></ins>
 
 <a id="decode-driver-frame-layouts"></a>
 
@@ -2461,19 +2461,19 @@ typedef VOID ( APIENTRY* PFND3D12DDI_VIDEO_DECODE_FRAME_0041_1 )(
 
 `hDrvCommandList`
 
-A handle to the driver's data for the command list. The driver uses this region of memory to store internal data structures that are related to its command list.
+[in] A handle to the driver's data for the command list. The driver uses this region of memory to store internal data structures that are related to its command list.
 
 `hDrvDecoder`
 
-The video decoder that contains internal state for this decode session. Examples include motion vectors, internal temporary allocations, etc. <ins><!-- d3d12-review-inline:begin:video-decode:E-decoder-creation-route:0:modified:opus-application -->See [Decoder creation](#decoder-creation).<!-- d3d12-review-inline:end:video-decode:E-decoder-creation-route:0:modified:opus-application --></ins>
+[in] The video decoder that contains internal state for this decode session. Examples include motion vectors, internal temporary allocations, etc. <ins><!-- d3d12-review-inline:begin:video-decode:E-decoder-creation-route:0:modified:opus-application -->See [Decoder creation](#decoder-creation).<!-- d3d12-review-inline:end:video-decode:E-decoder-creation-route:0:modified:opus-application --></ins>
 
 `pOutputStreamParameters`
 
-Specifies the output surface and output parameters. See [D3D12DDI_VIDEO_DECODE_OUTPUT_STREAM_ARGUMENTS](#decode-driver-frame-layouts).
+[in] Specifies the output surface and output parameters. See [D3D12DDI_VIDEO_DECODE_OUTPUT_STREAM_ARGUMENTS](#decode-driver-frame-layouts).
 
 `pInputStreamParameters`
 
-Specifies the input bit stream, parameters, reference frames, and other input parameters for the decode operation. See [D3D12DDI_VIDEO_DECODE_INPUT_STREAM_ARGUMENTS](#decode-driver-frame-layouts).
+[in] Specifies the input bit stream, parameters, reference frames, and other input parameters for the decode operation. See [D3D12DDI_VIDEO_DECODE_INPUT_STREAM_ARGUMENTS](#decode-driver-frame-layouts).
 
 <a id="return-values-17"></a>
 

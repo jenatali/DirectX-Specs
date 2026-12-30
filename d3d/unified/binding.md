@@ -442,7 +442,7 @@ Creates a descriptor heap object.
 
 `riid`
 
-The globally unique identifier (**GUID**) for the descriptor heap interface. An input parameter.
+[in] The globally unique identifier (**GUID**) for the descriptor heap interface. An input parameter.
 
 `ppvHeap`
 
@@ -1581,7 +1581,7 @@ Creates an unordered access view.
 
 `pResource`
 
-A pointer to the [ID3D12Resource](resources.md#resource-storage) object that represents the unordered access.
+[in, optional] A pointer to the [ID3D12Resource](resources.md#resource-storage) object that represents the unordered access.
 
 At least one of *pResource* or *pDesc* must be provided.
 
@@ -1589,11 +1589,11 @@ A null *pResource* is used to initialize a [null descriptor](#null-descriptors),
 
 `pCounterResource`
 
-The buffer resource supplying the counter, if any. When supplied, the UAV must be a [structured buffer view](#buffer-view-kinds) and cannot be a [null descriptor](#null-descriptors). The counter offset and resource requirements are defined under [`CounterOffsetInBytes`](#uav-counter-offset).
+[in, optional] The buffer resource supplying the counter, if any. When supplied, the UAV must be a [structured buffer view](#buffer-view-kinds) and cannot be a [null descriptor](#null-descriptors). The counter offset and resource requirements are defined under [`CounterOffsetInBytes`](#uav-counter-offset).
 
 `pDesc`
 
-A pointer to a [`D3D12_UNORDERED_ACCESS_VIEW_DESC`](#d3d12-unordered-access-view-desc) structure that describes the unordered-access view.
+[in, optional] A pointer to a [`D3D12_UNORDERED_ACCESS_VIEW_DESC`](#d3d12-unordered-access-view-desc) structure that describes the unordered-access view.
 
 A null *pDesc* is used to initialize a default descriptor, if possible. This behavior inherits the resource format and dimension (if not typeless) and for textures UAVs target the first mip and all array slices. Buffer UAVs require an explicit description; their resource description does not supply a typed view format or structure stride. Not all texture resources support null description initialization.
 
@@ -1657,15 +1657,15 @@ A feedback map cannot be bound as a typical UAV; it is not eligible for the gene
 
 `pTargetedResource`
 
-The targeted resource, such as a texture, to create a descriptor for.
+[in, optional] The targeted resource, such as a texture, to create a descriptor for.
 
 `pFeedbackResource`
 
-The feedback resource, such as a texture, to create a descriptor for.
+[in, optional] The feedback resource, such as a texture, to create a descriptor for.
 
 `DestDescriptor`
 
-The CPU descriptor handle.
+[in] The CPU descriptor handle.
 
 #### Return values
 
@@ -2560,11 +2560,11 @@ Creates a sampler at `DestDescriptor` from `pDesc`, using `D3D12_SAMPLER_DESC2` 
 
 `pDesc`
 
-Points to the sampler description. Its fields and flags follow the [sampler contract](#samplers).
+[in] Points to the sampler description. Its fields and flags follow the [sampler contract](#samplers).
 
 `DestDescriptor`
 
-Selects a slot in a sampler heap as defined by the [common destination requirements](#descriptor-creation).
+[in] Selects a slot in a sampler heap as defined by the [common destination requirements](#descriptor-creation).
 
 #### Return values
 
@@ -3830,7 +3830,7 @@ The serialized blob contains the versioned root signature definition. Shader blo
 
 `riid`
 
-The globally unique identifier (**GUID**) for the root signature interface. An input parameter.
+[in] The globally unique identifier (**GUID**) for the root signature interface. An input parameter.
 
 `ppvRootSignature`
 
@@ -3932,11 +3932,11 @@ Copies a serialized root signature DXBC container into CPU storage. This need no
 
 `pData`
 
-The required output buffer.
+[out] The required output buffer.
 
 `Size`
 
-Its capacity in bytes, obtained from GetSerializedSize.
+[in] Its capacity in bytes, obtained from GetSerializedSize.
 
 #### Return values
 
@@ -4096,15 +4096,15 @@ The method uses the [configuration's SDK runtime](devices-and-capabilities.md#id
 
 `Size`
 
-The size of the library in bytes.
+[in] The size of the library in bytes.
 
 `RootSignatureSubobjectName`
 
-The name of the root signature subobject in the library. The comparison is case-sensitive.
+[in] The name of the root signature subobject in the library. The comparison is case-sensitive.
 
 `riid`
 
-The identifier of the requested deserializer interface.
+[in] The identifier of the requested deserializer interface.
 
 `ppvDeserializer`
 
@@ -4152,7 +4152,7 @@ Converts root signature description structures to a requested version.
 
 `convertToVersion`
 
-Specifies the required [`D3D_ROOT_SIGNATURE_VERSION`](#d3d-root-signature-version).
+[in] Specifies the required [`D3D_ROOT_SIGNATURE_VERSION`](#d3d-root-signature-version).
 
 `ppDesc`
 
@@ -4245,11 +4245,11 @@ Replaces the complete set of current shader-visible heaps with `NumDescriptorHea
 
 `NumDescriptorHeaps`
 
-Number of entries in `ppDescriptorHeaps`.
+[in] Number of entries in `ppDescriptorHeaps`.
 
 `ppDescriptorHeaps`
 
-The descriptor heap array. Each entry must be a non-null shader-visible heap of a distinct bindable type. Note [Bundle heap matching](command-list-state.md#bundle-bindings) requirements.
+[in] The descriptor heap array. Each entry must be a non-null shader-visible heap of a distinct bindable type. Note [Bundle heap matching](command-list-state.md#bundle-bindings) requirements.
 
 #### Return values
 
@@ -4274,7 +4274,7 @@ Sets `pRootSignature` as the graphics root signature. Changing it invalidates pr
 
 `pRootSignature`
 
-The root signature to select for the named graphics/compute bind set, or null to unset it. The [recording state rules](#recording-state) define invalidation and inheritance.
+[in, optional] The root signature to select for the named graphics/compute bind set, or null to unset it. The [recording state rules](#recording-state) define invalidation and inheritance.
 
 #### Return values
 
@@ -4300,11 +4300,11 @@ Sets the descriptor table parameter at `RootParameterIndex` to `BaseDescriptor`,
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `BaseDescriptor`
 
-Identifies the beginning of the table relative to which its declared descriptor range offsets are applied. It must belong to the matching current shader-visible heap.
+[in] Identifies the beginning of the table relative to which its declared descriptor range offsets are applied. It must belong to the matching current shader-visible heap.
 
 #### Return values
 
@@ -4331,15 +4331,15 @@ Writes the 32-bit `SrcData` value to `DestOffsetIn32BitValues` within the root c
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `SrcData`
 
-Supplies one 32-bit value.
+[in] Supplies one 32-bit value.
 
 `DestOffsetIn32BitValues`
 
-Its destination DWORD offset within that parameter.
+[in] Its destination DWORD offset within that parameter.
 
 #### Return values
 
@@ -4367,19 +4367,19 @@ Copies `Num32BitValuesToSet` 32-bit values from `pSrcData` into the root constan
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `Num32BitValuesToSet`
 
-Number of 32-bit values supplied by `pSrcData`.
+[in] Number of 32-bit values supplied by `pSrcData`.
 
 `pSrcData`
 
-Supplies `Num32BitValuesToSet` 32-bit values.
+[in] Supplies `Num32BitValuesToSet` 32-bit values.
 
 `DestOffsetIn32BitValues`
 
-Starting DWORD offset within that parameter.
+[in] Starting DWORD offset within that parameter.
 
 #### Return values
 
@@ -4405,11 +4405,11 @@ Sets `BufferLocation` as the GPU virtual address for the CBV root descriptor par
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `BufferLocation`
 
-Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
+[in] Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
 
 #### Return values
 
@@ -4435,11 +4435,11 @@ Sets `BufferLocation` as the GPU virtual address for the SRV root descriptor par
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `BufferLocation`
 
-Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
+[in] Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
 
 #### Return values
 
@@ -4465,11 +4465,11 @@ Sets `BufferLocation` as the GPU virtual address for the UAV root descriptor par
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `BufferLocation`
 
-Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
+[in] Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
 
 #### Return values
 
@@ -4494,7 +4494,7 @@ Sets `pRootSignature` as the compute root signature. Changing it invalidates pri
 
 `pRootSignature`
 
-The root signature to select for the named graphics/compute bind set, or null to unset it. The [recording state rules](#recording-state) define invalidation and inheritance.
+[in, optional] The root signature to select for the named graphics/compute bind set, or null to unset it. The [recording state rules](#recording-state) define invalidation and inheritance.
 
 #### Return values
 
@@ -4520,11 +4520,11 @@ Sets the descriptor table parameter at `RootParameterIndex` to `BaseDescriptor`,
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `BaseDescriptor`
 
-Identifies the beginning of the table relative to which its declared descriptor range offsets are applied. It must belong to the matching current shader-visible heap.
+[in] Identifies the beginning of the table relative to which its declared descriptor range offsets are applied. It must belong to the matching current shader-visible heap.
 
 #### Return values
 
@@ -4551,15 +4551,15 @@ Writes the 32-bit `SrcData` value to `DestOffsetIn32BitValues` within the root c
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `SrcData`
 
-Supplies one 32-bit value.
+[in] Supplies one 32-bit value.
 
 `DestOffsetIn32BitValues`
 
-Its destination DWORD offset within that parameter.
+[in] Its destination DWORD offset within that parameter.
 
 #### Return values
 
@@ -4587,19 +4587,19 @@ Copies `Num32BitValuesToSet` 32-bit values from `pSrcData` into the root constan
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `Num32BitValuesToSet`
 
-Number of 32-bit values supplied by `pSrcData`.
+[in] Number of 32-bit values supplied by `pSrcData`.
 
 `pSrcData`
 
-Supplies `Num32BitValuesToSet` 32-bit values.
+[in] Supplies `Num32BitValuesToSet` 32-bit values.
 
 `DestOffsetIn32BitValues`
 
-Starting DWORD offset within that parameter.
+[in] Starting DWORD offset within that parameter.
 
 #### Return values
 
@@ -4625,11 +4625,11 @@ Sets `BufferLocation` as the GPU virtual address for the CBV root descriptor par
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `BufferLocation`
 
-Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
+[in] Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
 
 #### Return values
 
@@ -4655,11 +4655,11 @@ Sets `BufferLocation` as the GPU virtual address for the SRV root descriptor par
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `BufferLocation`
 
-Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
+[in] Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
 
 #### Return values
 
@@ -4685,11 +4685,11 @@ Sets `BufferLocation` as the GPU virtual address for the UAV root descriptor par
 
 `RootParameterIndex`
 
-Follows the [setter parameter contract](#root-setter-parameters).
+[in] Follows the [setter parameter contract](#root-setter-parameters).
 
 `BufferLocation`
 
-Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
+[in] Supplies the resource data's GPU virtual address, subject to the [root descriptor address requirements](#root-descriptors).
 
 #### Return values
 
@@ -4838,7 +4838,7 @@ The runtime may cache or translate the driver heap start handles before exposing
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -4852,7 +4852,7 @@ Driver device receiving the call.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -4860,7 +4860,7 @@ Driver device receiving the call.
 
 `hDescriptorHeap`
 
-Driver descriptor heap handle.
+[in] Driver descriptor heap handle.
 
 
 
@@ -4870,11 +4870,11 @@ Driver descriptor heap handle.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hDescriptorHeap`
 
-Driver descriptor heap handle.
+[in] Driver descriptor heap handle.
 
 
 
@@ -4884,11 +4884,11 @@ Driver descriptor heap handle.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `DescriptorHeapType`
 
-Descriptor heap type being queried.
+[in] Descriptor heap type being queried.
 
 
 
@@ -4898,11 +4898,11 @@ Descriptor heap type being queried.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hDescriptorHeap`
 
-Driver descriptor heap handle.
+[in] Driver descriptor heap handle.
 
 
 
@@ -4912,11 +4912,11 @@ Driver descriptor heap handle.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hDescriptorHeap`
 
-Driver descriptor heap handle.
+[in] Driver descriptor heap handle.
 
 
 
@@ -4957,35 +4957,35 @@ The runtime may translate handles and route shadowed descriptors before invoking
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `NumDestDescriptorRanges`
 
-Number of destination descriptor ranges.
+[in] Number of destination descriptor ranges.
 
 `pDestDescriptorRangeStarts`
 
-First CPU descriptor handle for each destination range.
+[in] First CPU descriptor handle for each destination range.
 
 `pDestDescriptorRangeSizes`
 
-Descriptor count for each destination range.
+[in, optional] Descriptor count for each destination range.
 
 `NumSrcDescriptorRanges`
 
-Number of source descriptor ranges.
+[in] Number of source descriptor ranges.
 
 `pSrcDescriptorRangeStarts`
 
-First CPU descriptor handle for each source range.
+[in] First CPU descriptor handle for each source range.
 
 `pSrcDescriptorRangeSizes`
 
-Descriptor count for each source range.
+[in, optional] Descriptor count for each source range.
 
 `DescriptorHeapsType`
 
-Type of the descriptor heaps participating in the copy.
+[in] Type of the descriptor heaps participating in the copy.
 
 
 
@@ -4995,23 +4995,23 @@ Type of the descriptor heaps participating in the copy.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `NumDescriptors`
 
-Number of descriptors to copy.
+[in] Number of descriptors to copy.
 
 `DestDescriptorRangeStart`
 
-CPU descriptor handle of the first destination descriptor.
+[in] CPU descriptor handle of the first destination descriptor.
 
 `SrcDescriptorRangeStart`
 
-CPU descriptor handle of the first source descriptor.
+[in] CPU descriptor handle of the first source descriptor.
 
 `DescriptorHeapsType`
 
-Type of the descriptor heaps participating in the copy.
+[in] Type of the descriptor heaps participating in the copy.
 
 
 
@@ -5066,7 +5066,7 @@ CreateSampler uses the extended driver representation with no additional flags. 
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pDesc`
 
@@ -5084,7 +5084,7 @@ Driver device receiving the call.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -5245,15 +5245,15 @@ typedef VOID ( APIENTRY* PFND3D12DDI_CREATE_SAMPLER_FEEDBACK_UNORDERED_ACCESS_VI
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
-Shader resource view creation description.
+[in] Shader resource view creation description.
 
 `DestDescriptor`
 
-CPU descriptor handle of the destination descriptor.
+[in] CPU descriptor handle of the destination descriptor.
 
 
 
@@ -5263,15 +5263,15 @@ CPU descriptor handle of the destination descriptor.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
-Unordered access view creation description.
+[in] Unordered access view creation description.
 
 `DestDescriptor`
 
-CPU descriptor handle of the destination descriptor.
+[in] CPU descriptor handle of the destination descriptor.
 
 
 
@@ -5281,15 +5281,15 @@ CPU descriptor handle of the destination descriptor.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
-Render target view creation description.
+[in] Render target view creation description.
 
 `DestDescriptor`
 
-CPU descriptor handle of the destination descriptor.
+[in] CPU descriptor handle of the destination descriptor.
 
 
 
@@ -5299,15 +5299,15 @@ CPU descriptor handle of the destination descriptor.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
-Depth/stencil view creation description.
+[in] Depth/stencil view creation description.
 
 `DestDescriptor`
 
-CPU descriptor handle of the destination descriptor.
+[in] CPU descriptor handle of the destination descriptor.
 
 
 
@@ -5572,7 +5572,7 @@ Before driver creation, the runtime deserializes and validates the root signatur
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -5586,7 +5586,7 @@ Driver device receiving the call.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -5594,7 +5594,7 @@ Driver device receiving the call.
 
 `hRootSignature`
 
-Driver root signature handle.
+[in] Driver root signature handle.
 
 
 
@@ -5604,11 +5604,11 @@ Driver root signature handle.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hRootSignature`
 
-Driver root signature handle.
+[in] Driver root signature handle.
 
 
 
@@ -5635,11 +5635,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_SET_DESCRIPTOR_HEAPS_0003 )(
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `NumDescriptorHeaps`
 
-Number of handles in `pDescriptorHeaps`.
+[in] Number of handles in `pDescriptorHeaps`.
 
 `pDescriptorHeaps`
 
@@ -5702,7 +5702,7 @@ typedef VOID ( APIENTRY* PFND3D12DDI_SET_ROOT_BUFFER_VIEW_0114 )(D3D12DDI_API_HC
 
 `hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 `hApiRootSignature`
 
@@ -5716,7 +5716,7 @@ Runtime API command list handle.
 
 `hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 `RootParameterIndex`
 
@@ -5734,19 +5734,19 @@ Runtime API command list handle.
 
 `hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 `RootParameterIndex`
 
-Index of the root parameter being set.
+[in] Index of the root parameter being set.
 
 `SrcData`
 
-Single 32-bit root constant value.
+[in] Single 32-bit root constant value.
 
 `DestOffsetIn32BitValues`
 
-Destination offset within the root parameter, in 32-bit values.
+[in] Destination offset within the root parameter, in 32-bit values.
 
 
 
@@ -5756,23 +5756,23 @@ Destination offset within the root parameter, in 32-bit values.
 
 `hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 `RootParameterIndex`
 
-Index of the root parameter being set.
+[in] Index of the root parameter being set.
 
 `Num32BitValuesToSet`
 
-Number of 32-bit values supplied by `pSrcData`.
+[in] Number of 32-bit values supplied by `pSrcData`.
 
 `pSrcData`
 
-Source array of `Num32BitValuesToSet` 32-bit root constant values.
+[in] Source array of `Num32BitValuesToSet` 32-bit root constant values.
 
 `DestOffsetIn32BitValues`
 
-Destination offset within the root parameter, in 32-bit values.
+[in] Destination offset within the root parameter, in 32-bit values.
 
 
 
@@ -5782,11 +5782,11 @@ Destination offset within the root parameter, in 32-bit values.
 
 `hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 `RootParameterIndex`
 
-Index of the root parameter being set.
+[in] Index of the root parameter being set.
 
 `BufferLocation`
 
@@ -5822,5 +5822,5 @@ Driver zero-initialization prevents cross-recording leakage. It does not establi
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 

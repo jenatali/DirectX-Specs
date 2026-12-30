@@ -504,7 +504,7 @@ Opening a session does not [select it for object creation](runtime-cache-discove
 
 `riid`
 
-The requested interface identifier, such as `IID_ID3D12ShaderCacheSession1`.
+[in] The requested interface identifier, such as `IID_ID3D12ShaderCacheSession1`.
 
 `ppvSession`
 
@@ -789,7 +789,7 @@ On input, `ValueSize` specifies the size in bytes of the buffer pointed to by `p
 
 `NumTypedValues`
 
-To check if a key exists without retrieving any values, pass `NumTypedValues` as 0 with `pTypedValues` set to null.
+[in] To check if a key exists without retrieving any values, pass `NumTypedValues` as 0 with `pTypedValues` set to null.
 
 `pCallbackFunc`
 
@@ -836,9 +836,11 @@ Stores typed values under a key in a writable session.
 
 `NumTypedValues`
 
-The nonzero number of values.
+[in] The nonzero number of values.
 
 `Flags`
+
+[in] Flags that control how the values are stored:
 
 | Flag | Meaning |
 | --- | --- |
@@ -895,11 +897,11 @@ Trims a writable cache to a byte limit.
 
 `SizeBytes`
 
-The requested size. Zero requests compaction without changing the maximum.
+[in] The requested size. Zero requests compaction without changing the maximum.
 
 `Flags`
 
-With `NONE`, a nonzero size sets the maximum. `KEEP_MAXIMUM_SIZE` preserves the existing maximum.
+[in] With `NONE`, a nonzero size sets the maximum. `KEEP_MAXIMUM_SIZE` preserves the existing maximum.
 
 #### Return values
 
@@ -975,6 +977,8 @@ propagate as `HRESULT` values.
 The [pipeline state stream](pipeline-state.md#stream-tags) and
 [state object](state-objects.md#createstateobject) `PSDB` subobjects
 select one session for the entire creation operation.
+
+For [`CreateStateObject`](state-objects.md#createstateobject) and [`AddToStateObject`](state-objects.md#addtostateobject), the application may specify at most one non-null session per call. The `PSDB` subobject cannot be associated with individual exports or listed in a generic program.
 
 ### D3D12_SHADER_CACHE_SESSION_SUBOBJECT_DESC
 

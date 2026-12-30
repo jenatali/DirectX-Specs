@@ -85,15 +85,15 @@ Gets information about the features that are supported by the current video driv
 
 `FeatureVideo`
 
-A member of the [D3D12_FEATURE_VIDEO](https://learn.microsoft.com/en-us/windows/win32/api/d3d12video/ne-d3d12video-d3d12_feature_video) enumeration that specifies the feature to query for support.
+[in] A member of the [D3D12_FEATURE_VIDEO](https://learn.microsoft.com/en-us/windows/win32/api/d3d12video/ne-d3d12video-d3d12_feature_video) enumeration that specifies the feature to query for support.
 
 `pFeatureSupportData`
 
-A structure that contains data that describes the configuration details of the feature for which support is requested and, upon the completion of the call, is populated with details about the level of support available. For information on the structure that is associated with each type of feature support request, see the field descriptions for [D3D12_FEATURE_VIDEO](https://learn.microsoft.com/en-us/windows/win32/api/d3d12video/ne-d3d12video-d3d12_feature_video).
+[in, out] A structure that contains data that describes the configuration details of the feature for which support is requested and, upon the completion of the call, is populated with details about the level of support available. For information on the structure that is associated with each type of feature support request, see the field descriptions for [D3D12_FEATURE_VIDEO](https://learn.microsoft.com/en-us/windows/win32/api/d3d12video/ne-d3d12video-d3d12_feature_video).
 
 `FeatureSupportDataSize`
 
-The size of the structure passed to the *pFeatureSupportData* parameter.
+[in] The size of the structure passed to the *pFeatureSupportData* parameter.
 
 #### Return values
 
@@ -507,7 +507,7 @@ Resets a command list back to its initial state as if a new command list was jus
 
 `pAllocator`
 
-A pointer to the [ID3D12CommandAllocator](execution.md#command-storage) object that the device creates command lists from.
+[in] A pointer to the [ID3D12CommandAllocator](execution.md#command-storage) object that the device creates command lists from.
 
 #### Return values
 
@@ -550,7 +550,7 @@ Specifies whether or not protected resources can be accessed by subsequent comma
 
 `pProtectedResourceSession`
 
-After calling `SetProtectedResourceSession` with a valid session, protected resources of the same type can refer to that session. After calling `SetProtectedResourceSession` with `NULL`, no protected resources can be accessed.
+[in, optional] After calling `SetProtectedResourceSession` with a valid session, protected resources of the same type can refer to that session. After calling `SetProtectedResourceSession` with `NULL`, no protected resources can be accessed.
 
 <ins><!-- d3d12-review-inline:begin:video-encoding:AB-id3d12videoencodecommandlist-setprotectedresourcesession-contract:0:authored:migration-0f298097fb45e592-0 -->See [Protected video](#protected-video-support), [Protection state](command-list-state.md#protection), and [Predication policies](counters-queries-and-predication.md#predication-operation-matrix).<!-- d3d12-review-inline:end:video-encoding:AB-id3d12videoencodecommandlist-setprotectedresourcesession-contract:0:authored:migration-0f298097fb45e592-0 --></ins>
 

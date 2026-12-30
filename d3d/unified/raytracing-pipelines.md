@@ -1912,7 +1912,7 @@ them.
 
 `pExportName`
 
-Shader entrypoint in the state object for which to retrieve stack size. For hit groups, an individual shader within the hit group must be specified as follows: "hitGroupName::shaderType", where hitGroupName is the entrypoint name for the hit group and shaderType is one of: intersection, closesthit or anyhit (all case sensitive). E.g. "myTreeLeafHitGroup::anyhit"
+[in] Shader entrypoint in the state object for which to retrieve stack size. For hit groups, an individual shader within the hit group must be specified as follows: "hitGroupName::shaderType", where hitGroupName is the entrypoint name for the hit group and shaderType is one of: intersection, closesthit or anyhit (all case sensitive). E.g. "myTreeLeafHitGroup::anyhit"
 
 ### Return values
 
@@ -1980,7 +1980,7 @@ The runtime drops calls to state objects other than raytracing pipelines
 
 `PipelineStackSizeInBytes`
 
-Stack size in bytes to use during pipeline execution for each shader thread (of which there can be many thousands in flight on the GPU).
+[in] Stack size in bytes to use during pipeline execution for each shader thread (of which there can be many thousands in flight on the GPU).
 
 If `PipelineStackSizeInBytes` is greater than or equal to `UINT32_MAX`, the runtime drops the call and the debug layer reports an error. The previous stack size (or the default) remains in effect.
 
@@ -2010,7 +2010,7 @@ If any grid dimension is 0, no threads are launched.
 
 [`pDesc`](#d3d12_dispatch_rays_desc)
 
-Description of the ray dispatch.
+[in] Description of the ray dispatch.
 
 <a id="dispatchrays-return-values"></a>
 
@@ -3316,7 +3316,7 @@ The driver consumes the dispatch description during recording and copies any val
 
 `hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 `pArgs`
 

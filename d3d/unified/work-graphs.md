@@ -395,7 +395,7 @@ attribute                        |required|description
 
 ## Work graph construction
 
-<ins><!-- d3d12-review-inline:begin:work-graphs:architecture:0:authored:construction -->A [work graph subobject](state-objects.md#d3d12_state_subobject_type) defines a named program in an [executable state object](state-objects.md#d3d12_state_object_type). To [extend a graph](state-objects.md#executable-additions), pass `AddToStateObject` a graph definition with the same program name and only the new nodes.<!-- d3d12-review-inline:end:work-graphs:architecture:0:authored:construction --></ins>
+<ins><!-- d3d12-review-inline:begin:work-graphs:architecture:0:authored:construction -->A [work graph subobject](state-objects.md#d3d12_state_subobject_type) defines a named program in an [executable state object](state-objects.md#d3d12_state_object_type). To [extend a graph](#graph-additions), pass `AddToStateObject` a graph definition with the same program name and only the new nodes.<!-- d3d12-review-inline:end:work-graphs:architecture:0:authored:construction --></ins>
 
 <a id="d3d12_node_id"></a>
 
@@ -708,6 +708,25 @@ A node whose input is shared to other node(s) can't get its input both from othe
 No more than 256 nodes can share an input.
 
 If nodes share an input, this incurs an extra cost on the producing node's [node output limits](#node-output-limits).
+
+<a id="graph-additions"></a>
+
+### Work graph additions
+
+Adding nodes to an existing work graph in a state object is accomplished by passing a new work graph definition to [`AddToStateObject`](state-objects.md#executable-additions), whose name matches the existing one, with just the new nodes listed in it.  If the program name is unique in the state object, that means an entirely new work graph is being added (perhaps reusing some existing/new shaders), and later additions can be done to that as well.
+
+Ways additions can fit onto an existing graph:
+
+- Filling holes in output node array ranges of the graph, where [`[AllowSparseNodes]`](#node-output-attributes) or [`[UnboundedSparseNodes]`](#node-output-attributes) is specified on the output array.
+- Adding new entrypoint nodes.  The entrypoint indices of existing nodes, as reported by [GetEntrypointIndex()](#getentrypointindex), remain unchanged. New entrypoints will have entrypoint index values that continue past existing entrypoints.
+- Any of the above additions can be a graph of nodes in itself, like adding a subgraph to the overall graph.
+- New nodes can output to existing nodes in the graph, as long as the graph addition doesn't cause the maximum depth from an entrypoint of any existing node to increase.
+- NodeIDs of new nodes must not exist in any previous version of the graph.
+- The total graph with additions must fit within all existing rules about graph structure, such as described in [Graph, input and output budgets](#graph-validation).
+
+<ins><!-- d3d12-review-inline:begin:state-objects:destination:1836:modified:edit-51 -->New nodes must not share the input of an existing node. Nodes in the addition may share input with one another.<!-- d3d12-review-inline:end:state-objects:destination:1836:modified:edit-51 --></ins>
+
+Additions made to a work graph mean that a new program identifier must be [retrieved](state-objects.md#getprogramidentifier) for it.  Similarly work graph backing store memory requirements must be [retrieved](#getworkgraphmemoryrequirements) for the updated work graph. To use the new work graph version, the new identifier must be [set](state-objects.md#setprogram) on the command list with backing memory that has been initialized at first use.  This backing store allocation and initialization is the one part of making an addition to a work graph whose CPU cost is proportional to the size of the overall work graph, as opposed to being proportional to the size of the addition.
 
 <a id="graph-validation"></a>
 
@@ -2099,11 +2118,13 @@ void main( GroupNodeInputRecords<MY_STRUCT> inputRecord,
 
 ## Graph, node and entrypoint reflection
 
+<ins><!-- d3d12-review-inline:begin:state-objects:N-graph-metadata-ownership:0:authored:migration-58ccbe3a8da7bc21-0 -->`ID3D12WorkGraphProperties` derives from `IUnknown` and is exposed by the state object.<!-- d3d12-review-inline:end:state-objects:N-graph-metadata-ownership:0:authored:migration-58ccbe3a8da7bc21-0 --></ins>
+
 <ins><!-- d3d12-review-inline:begin:work-graphs:N-reflection-context:0:authored:migration-1417e6d69985ed00-0 -->`DispatchGraph` selects graph entries by entrypoint index. Node indices enumerate all nodes in the graph. A [`D3D12_NODE_ID`](#d3d12_node_id) identifies a node by name and array index.<!-- d3d12-review-inline:end:work-graphs:N-reflection-context:0:authored:migration-1417e6d69985ed00-0 --></ins>
 
-<ins><!-- d3d12-review-inline:begin:work-graphs:destination-20261218:28:modified:revision -->Use [GetWorkGraphIndex](#getworkgraphindex) to obtain `WorkGraphIndex`. [D3D12_WORK_GRAPH_DESC](#d3d12_work_graph_desc) describes node population order, including automatic population. Use [GetEntrypointIndex](#getentrypointindex) to look up an entrypoint index. [Extending a graph](state-objects.md#executable-additions) preserves existing entrypoint indices and assigns new ones after them.<!-- d3d12-review-inline:end:work-graphs:destination-20261218:28:modified:revision --></ins>
+<ins><!-- d3d12-review-inline:begin:work-graphs:destination-20261218:28:modified:revision -->Use [GetWorkGraphIndex](#getworkgraphindex) to obtain `WorkGraphIndex`. [D3D12_WORK_GRAPH_DESC](#d3d12_work_graph_desc) describes node population order, including automatic population. Use [GetEntrypointIndex](#getentrypointindex) to look up an entrypoint index. [Extending a graph](#graph-additions) preserves existing entrypoint indices and assigns new ones after them.<!-- d3d12-review-inline:end:work-graphs:destination-20261218:28:modified:revision --></ins>
 
-The data these [`ID3D12WorkGraphProperties`](state-objects.md#graph-metadata) methods return are stable given the same state object created at different times or on different devices.  The exception is [GetWorkGraphMemoryRequirements](#getworkgraphmemoryrequirements), which is a query that is fielded by the [driver](state-objects.md#pfnd3d12ddi_get_work_graph_memory_requirements_0108), whose results can therefore vary.
+The data these `ID3D12WorkGraphProperties` methods return are stable given the same state object created at different times or on different devices.  The exception is [GetWorkGraphMemoryRequirements](#getworkgraphmemoryrequirements), which is a query that is fielded by the [driver](state-objects.md#pfnd3d12ddi_get_work_graph_memory_requirements_0108), whose results can therefore vary.
 
 <a id="getnumworkgraphs"></a>
 
@@ -2137,7 +2158,7 @@ This method is the inverse of [GetWorkGraphIndex](#getworkgraphindex).
 
 `WorkGraphIndex`
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:2043:modified:edit-54 -->Index of the work graph in the state object, in the range `[0... NumWorkGraphs-1]`.<!-- d3d12-review-inline:end:state-objects:destination:2043:modified:edit-54 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:state-objects:destination:2043:modified:edit-54 -->Index of the work graph in the state object, in the range `[0... NumWorkGraphs-1]`.<!-- d3d12-review-inline:end:state-objects:destination:2043:modified:edit-54 --></ins>
 
 #### Return values
 
@@ -2163,7 +2184,7 @@ This method is the inverse of [GetProgramName](#getprogramname).
 
 `pProgramName`
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:2063:modified:edit-56 -->Name of the work graph in [D3D12_WORK_GRAPH_DESC](#d3d12_work_graph_desc).<!-- d3d12-review-inline:end:state-objects:destination:2063:modified:edit-56 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:state-objects:destination:2063:modified:edit-56 -->Name of the work graph in [D3D12_WORK_GRAPH_DESC](#d3d12_work_graph_desc).<!-- d3d12-review-inline:end:state-objects:destination:2063:modified:edit-56 --></ins>
 
 #### Return values
 
@@ -2249,11 +2270,11 @@ For the auto-assignment rules, see `[NodeLocalRootArgumentsTableIndex(index)]` u
 
 `WorkGraphIndex`
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:2083:modified:edit-57 -->Index of the work graph in the state object, in the range `[0... NumWorkGraphs-1]`.<!-- d3d12-review-inline:end:state-objects:destination:2083:modified:edit-57 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:state-objects:destination:2083:modified:edit-57 -->Index of the work graph in the state object, in the range `[0... NumWorkGraphs-1]`.<!-- d3d12-review-inline:end:state-objects:destination:2083:modified:edit-57 --></ins>
 
 `NodeIndex`
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:2083:modified:edit-58 -->Index of the node in the work graph, in the range `[0... NumNodes-1]`.<!-- d3d12-review-inline:end:state-objects:destination:2083:modified:edit-58 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:state-objects:destination:2083:modified:edit-58 -->Index of the node in the work graph, in the range `[0... NumNodes-1]`.<!-- d3d12-review-inline:end:state-objects:destination:2083:modified:edit-58 --></ins>
 
 #### Return values
 
@@ -2405,11 +2426,11 @@ Fills out `pWorkGraphMemoryRequirements` (see [backing memory size requirements]
 
 `WorkGraphIndex`
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:2108:modified:edit-61 -->Index of the work graph in the state object, in the range `[0... NumWorkGraphs-1]`.<!-- d3d12-review-inline:end:state-objects:destination:2108:modified:edit-61 --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:state-objects:destination:2108:modified:edit-61 -->Index of the work graph in the state object, in the range `[0... NumWorkGraphs-1]`.<!-- d3d12-review-inline:end:state-objects:destination:2108:modified:edit-61 --></ins>
 
 [`pWorkGraphMemoryRequirements`](#d3d12_work_graph_memory_requirements)
 
-<ins><!-- d3d12-review-inline:begin:state-objects:destination:2110:modified:edit-62 -->Receives the size requirements. A valid graph can have a zero minimum if it needs no backing memory.<!-- d3d12-review-inline:end:state-objects:destination:2110:modified:edit-62 --></ins>
+[out] <ins><!-- d3d12-review-inline:begin:state-objects:destination:2110:modified:edit-62 -->Receives the size requirements. A valid graph can have a zero minimum if it needs no backing memory.<!-- d3d12-review-inline:end:state-objects:destination:2110:modified:edit-62 --></ins>
 
 The output is also zeroed out if `WorkGraphIndex` is invalid (debug layer will report the error).
 
@@ -2653,7 +2674,7 @@ void DispatchGraph(const D3D12_DISPATCH_GRAPH_DESC* pDesc);
 
 `pDesc`
 
-<ins><!-- d3d12-review-inline:begin:work-graphs:requirements-20261218:0:modified:dispatch-input -->`pDesc` must point to a valid [D3D12_DISPATCH_GRAPH_DESC](#d3d12_dispatch_graph_desc) and must not be null.<!-- d3d12-review-inline:end:work-graphs:requirements-20261218:0:modified:dispatch-input --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:work-graphs:requirements-20261218:0:modified:dispatch-input -->`pDesc` must point to a valid [D3D12_DISPATCH_GRAPH_DESC](#d3d12_dispatch_graph_desc) and must not be null.<!-- d3d12-review-inline:end:work-graphs:requirements-20261218:0:modified:dispatch-input --></ins>
 
 #### Execution context
 
@@ -3233,7 +3254,7 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DISPATCH_GRAPH_0114 )(D3D12DDI_API_HCOMMAND
 
 <ins><!-- d3d12-review-inline:begin:work-graphs:ddi-parameters-PFND3D12DDI_DISPATCH_GRAPH_0114:0:authored:reference-completion -->`hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 [`pDesc`](#d3d12ddi_dispatch_graph_desc_0108)
 

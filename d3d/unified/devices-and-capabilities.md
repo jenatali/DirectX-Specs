@@ -79,7 +79,7 @@ Creates a device that represents the display adapter.
 
 [`MinimumFeatureLevel`](#d3d-feature-level)
 
-The minimum [D3D_FEATURE_LEVEL](#d3d-feature-level) required for successful device creation.
+[in] The minimum [D3D_FEATURE_LEVEL](#d3d-feature-level) required for successful device creation.
 
 `riid`
 
@@ -204,7 +204,7 @@ Retrieves the interface specified by `riid` from the class specified by `rclsid`
 
 [`rclsid`](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-oaut/bbde795f-5398-42d8-9f59-3613da03c318)
 
-The CLSID of the object class from which to retrieve the interface. The following class identifiers are defined:
+[in] The CLSID of the object class from which to retrieve the interface. The following class identifiers are defined:
 
 
 
@@ -227,11 +227,11 @@ The CLSID of the object class from which to retrieve the interface. The followin
 
 `riid`
 
-The IID of the requested interface.
+[in] The IID of the requested interface.
 
 `ppvDebug`
 
-Receives a pointer to the requested interface.
+[out, optional] Receives a pointer to the requested interface.
 
 #### Return values
 
@@ -259,11 +259,11 @@ Configures the SDK version to use.
 
 `SDKVersion`
 
-The SDK version to set.
+[in] The SDK version to set.
 
 `SDKPath`
 
-A NULL-terminated string that provides the relative path to `d3d12core.dll` at the specified *SDKVersion*. The path is relative to the process exe of the caller. If `d3d12core.dll` isn't found, or isn't of the specified *SDKVersion*, then D3D12 device creation fails.
+[in] A NULL-terminated string that provides the relative path to `d3d12core.dll` at the specified *SDKVersion*. The path is relative to the process exe of the caller. If `d3d12core.dll` isn't found, or isn't of the specified *SDKVersion*, then D3D12 device creation fails.
 
 #### Return values
 
@@ -305,7 +305,7 @@ Enables a list of experimental features.
 
 `NumFeatures`
 
-The number of experimental features to enable.
+[in] The number of experimental features to enable.
 
 `pIIDs`
 
@@ -359,7 +359,7 @@ Controls whether devices subsequently created with this configuration may use th
 
 `Enable`
 
-A nonzero value permits fallback. `FALSE` disables permission.
+[in] A nonzero value permits fallback. `FALSE` disables permission.
 
 ##### Return values
 
@@ -414,19 +414,19 @@ Equivalent to calling `D3D12GetInterface` with the `CLSID_D3D12DeviceFactory` CL
 
 `SDKVersion`
 
-Selects the requested SDK.
+[in] Selects the requested SDK.
 
 `SDKPath`
 
-The null-terminated narrow string path to its runtime; unlike `SetSDKVersion`, this path is not constrained to be relative to the executable.
+[in] The null-terminated narrow string path to its runtime; unlike `SetSDKVersion`, this path is not constrained to be relative to the executable.
 
 `riid`
 
-Requests the factory interface, normally `ID3D12DeviceFactory`.
+[in] Requests the factory interface, normally `ID3D12DeviceFactory`.
 
 `ppvFactory`
 
-Receives it. This selection applies to the new factory rather than to global configuration.
+[out] Receives it. This selection applies to the new factory rather than to global configuration.
 
 #### Return values
 
@@ -470,15 +470,15 @@ The method accepts the [class identifiers listed for `D3D12GetInterface`](#d3d12
 
 `clsid`
 
-Identifies the [object class](#d3d12getinterface).
+[in] Identifies the [object class](#d3d12getinterface).
 
 `iid`
 
-Identifies the requested interface.
+[in] Identifies the requested interface.
 
 `ppv`
 
-Receives the requested interface.
+[out] Receives the requested interface.
 
 #### Return values
 
@@ -506,19 +506,19 @@ See [experimental feature mechanism](#experimental-features).
 
 `NumFeatures`
 
-Number of IIDs in `pIIDs`.
+[in] Number of IIDs in `pIIDs`.
 
 `pIIDs`
 
-Feature IIDs, in configuration order.
+[in] Feature IIDs, in configuration order.
 
 `pConfigurationStructs`
 
-Feature-specific configuration, in the same order as `pIIDs`.
+[in, optional] Feature-specific configuration, in the same order as `pIIDs`.
 
 `pConfigurationStructSizes`
 
-Feature-specific configuration sizes, in the same order as `pIIDs`.
+[in, optional] Feature-specific configuration sizes, in the same order as `pIIDs`.
 
 #### Return values
 
@@ -596,7 +596,7 @@ Sets the flags that will affect the behavior of a future call to `CreateDevice`.
 
 `flags`
 
-Supplies the complete factory flag value used for future `CreateDevice` calls. The initial value is `D3D12_DEVICE_FACTORY_FLAG_NONE`.
+[in] Supplies the complete factory flag value used for future `CreateDevice` calls. The initial value is `D3D12_DEVICE_FACTORY_FLAG_NONE`.
 
 #### Return values
 
@@ -639,19 +639,19 @@ Creates a device under the independent-device and singleton-reuse policy selecte
 
 `adapter`
 
-Selects the adapter; null selects the default adapter.
+[in, optional] Selects the adapter; null selects the default adapter.
 
 `FeatureLevel`
 
-The minimum required feature level.
+[in] The minimum required feature level.
 
 `riid`
 
-Identifies the device interface.
+[in] Identifies the device interface.
 
 `ppvDevice`
 
-Receives that interface. A null output is the support-only creation test.
+[out, optional] Receives that interface. A null output is the support-only creation test.
 
 #### Return values
 
@@ -761,11 +761,11 @@ Copies the enabled experimental feature GUIDs for the device's creation snapshot
 
 `pGuids`
 
-Caller-provided output storage.
+[out] Caller-provided output storage.
 
 `NumGuids`
 
-Its capacity in GUIDs, not bytes. `GetDesc().NumEnabledExperimentalFeatures` supplies the required count. This is not a null pointer size discovery overload.
+[in] Its capacity in GUIDs, not bytes. `GetDesc().NumEnabledExperimentalFeatures` supplies the required count. This is not a null pointer size discovery overload.
 
 #### Return values
 
@@ -937,11 +937,11 @@ Gets a pointer to the device that created this interface.
 
 ##### `riid`
 
-The IID of the device interface to retrieve.
+[in] The IID of the device interface to retrieve.
 
 ##### `ppvDevice`
 
-A pointer to a memory block that receives a pointer to the `ID3D12Device` interface for the device.
+[out, optional] A pointer to a memory block that receives a pointer to the `ID3D12Device` interface for the device.
 
 #### Return values
 
@@ -981,15 +981,15 @@ Gets application-defined data from a device object.
 
 ##### `guid`
 
-The `GUID` that is associated with the data.
+[in] The `GUID` that is associated with the data.
 
 ##### `pDataSize`
 
-A pointer to a variable that on input contains the size, in bytes, of the buffer that `pData` points to, and on output contains the size, in bytes, of the amount of data that `GetPrivateData` retrieved.
+[in, out] A pointer to a variable that on input contains the size, in bytes, of the buffer that `pData` points to, and on output contains the size, in bytes, of the amount of data that `GetPrivateData` retrieved.
 
 ##### `pData`
 
-A pointer to a memory block that receives the data from the device object if `pDataSize` points to a value that specifies a buffer large enough to hold the data.
+[out, optional] A pointer to a memory block that receives the data from the device object if `pDataSize` points to a value that specifies a buffer large enough to hold the data.
 
 #### Return values
 
@@ -1025,15 +1025,15 @@ Sets application-defined data to an object and associates that data with a `GUID
 
 ##### `guid`
 
-The `GUID` to associate with the data.
+[in] The `GUID` to associate with the data.
 
 ##### `DataSize`
 
-The size in bytes of the data.
+[in] The size in bytes of the data.
 
 ##### `pData`
 
-A pointer to a memory block that contains the data to be stored with this device object. If `pData` is `NULL`, `DataSize` must also be 0, and any data that was previously associated with the `GUID` specified in `guid` will be destroyed.
+[in, optional] A pointer to a memory block that contains the data to be stored with this device object. If `pData` is `NULL`, `DataSize` must also be 0, and any data that was previously associated with the `GUID` specified in `guid` will be destroyed.
 
 #### Return values
 
@@ -1062,11 +1062,11 @@ Associates an [IUnknown](https://learn.microsoft.com/en-us/windows/win32/api/unk
 
 ##### `guid`
 
-The **GUID** to associate with the interface.
+[in] The **GUID** to associate with the interface.
 
 ##### `pData`
 
-A pointer to the [IUnknown](https://learn.microsoft.com/en-us/windows/win32/api/unknwn/nn-unknwn-iunknown)-derived interface to be associated with the device object. Its reference count is incremented when set, and decremented when either the [ID3D12Object](#object-private-data) is destroyed, or when the data is overwritten by calling [SetPrivateData](#id3d12object-setprivatedata) or **SetPrivateDataInterface** with the same **GUID**.
+[in, optional] A pointer to the [IUnknown](https://learn.microsoft.com/en-us/windows/win32/api/unknwn/nn-unknwn-iunknown)-derived interface to be associated with the device object. Its reference count is incremented when set, and decremented when either the [ID3D12Object](#object-private-data) is destroyed, or when the data is overwritten by calling [SetPrivateData](#id3d12object-setprivatedata) or **SetPrivateDataInterface** with the same **GUID**.
 
 #### Return values
 
@@ -1129,15 +1129,15 @@ Registers a user-defined callback to be invoked on destruction of the object fro
 
 ##### `callbackFn`
 
-A user-defined callback to be invoked when the object is destroyed.
+[in] A user-defined callback to be invoked when the object is destroyed.
 
 ##### `pData`
 
-The data to pass to *callbackFn* when invoked
+[in] The data to pass to *callbackFn* when invoked
 
 ##### `pCallbackID`
 
-Pointer to receive a **UINT** that can be passed to [UnregisterDestructionCallback](#id3ddestructionnotifier-unregisterdestructioncallback) to unregister the callback.
+[out] Pointer to receive a **UINT** that can be passed to [UnregisterDestructionCallback](#id3ddestructionnotifier-unregisterdestructioncallback) to unregister the callback.
 
 Supply a writable `pCallbackID` when the registration must be cancellable.
 The returned ID identifies the registration on this object and is valid
@@ -1167,7 +1167,7 @@ Unregisters a callback that was registered with [RegisterDestructionCallback](#i
 
 ##### `callbackID`
 
-The **UINT** that was created by the *pCallbackID* argument to **[ID3DDestructionNotifier::RegisterDestructionCallback](#id3ddestructionnotifier-registerdestructioncallback)**.
+[in] The **UINT** that was created by the *pCallbackID* argument to **[ID3DDestructionNotifier::RegisterDestructionCallback](#id3ddestructionnotifier-registerdestructioncallback)**.
 
 #### Return values
 
@@ -1212,15 +1212,15 @@ A tracker monitors objects associated with it when they are created, including [
 
 `pOwner`
 
-Supplies the lifetime callback object retained by the tracker.
+[in] Supplies the lifetime callback object retained by the tracker.
 
 `riid`
 
-Selects the tracker interface.
+[in] Selects the tracker interface.
 
 `ppvTracker`
 
-Receives its COM reference.
+[out] Receives its COM reference.
 
 ##### Return values
 
@@ -1250,6 +1250,8 @@ The runtime does not guarantee an initial notification or a dedicated callback t
 
 `NewState`
 
+[in] The new lifetime state:
+
 * `D3D12_LIFETIME_STATE_IN_USE`: At least one observed reference or use exists.
 * `D3D12_LIFETIME_STATE_NOT_IN_USE`: No observed references or uses remain at this transition.
 
@@ -1277,7 +1279,7 @@ ownership association. Outstanding runtime and GPU uses still govern physical cl
 
 `pObject`
 
-The device child owned by this tracker.
+[in] The device child owned by this tracker.
 
 
 ##### Return values
@@ -1444,7 +1446,7 @@ Gets information about the features that are supported by the current graphics d
 
 [`Feature`](#d3d12_feature)
 
-A constant from the [D3D12_FEATURE](#d3d12_feature) enumeration describing the feature(s) that you want to query for support.
+[in] A constant from the [D3D12_FEATURE](#d3d12_feature) enumeration describing the feature(s) that you want to query for support.
 
 `pFeatureSupportData`
 
@@ -1452,7 +1454,7 @@ A constant from the [D3D12_FEATURE](#d3d12_feature) enumeration describing the f
 
 `FeatureSupportDataSize`
 
-The size of the structure pointed to by the *pFeatureSupportData* parameter.
+[in] The size of the structure pointed to by the *pFeatureSupportData* parameter.
 
 #### Return values
 
@@ -1488,7 +1490,7 @@ Both methods report the same values for every tier in this specification.
 
 [`Feature`](#d3d12_feature)
 
-Selects the feature and its [query structure](#selector-catalog).
+[in] Selects the feature and its [query structure](#selector-catalog).
 
 `pFeatureSupportData`
 
@@ -1496,11 +1498,11 @@ Selects the feature and its [query structure](#selector-catalog).
 
 `FeatureSupportDataSize`
 
-The size in bytes of the selected structure.
+[in] The size in bytes of the selected structure.
 
 `SDKVersion`
 
-The Agility SDK version the application was built against, given by `D3D12_SDK_VERSION`, limited to a version supported by the device runtime.
+[in] The Agility SDK version the application was built against, given by `D3D12_SDK_VERSION`, limited to a version supported by the device runtime.
 
 For retail SDK versions, use `min(componentSDKVersion, deviceRuntimeSDKVersion)`. Query the device for `ID3D12DeviceConfiguration` and check the returned `HRESULT` before reading [`GetDesc().SDKVersion`](#id3d12deviceconfiguration-getdesc), rather than using the application's exported `D3D12SDKVersion`. This allows a newer component to query an older runtime while retaining clamping for an older component querying a newer runtime.
 
@@ -3568,7 +3570,7 @@ HRESULT GetApplicationSpecificDriverState(ID3DBlob** ppBlob);
 
 `ppBlob`
 
-The required CPU output for a reference-counted blob. On a
+[out] The required CPU output for a reference-counted blob. On a
 supported driver the runtime obtains its byte size, allocates the blob and
 asks the driver to fill it. Zero bytes returns `S_OK` with a null blob.
 
@@ -3613,11 +3615,11 @@ HRESULT SetApplicationSpecificDriverState(IUnknown* pAdapter, ID3DBlob* pBlob);
 
 `pAdapter`
 
-The required adapter identity.
+[in] The required adapter identity.
 
 `pBlob`
 
-Supplies that adapter's
+[in, optional] Supplies that adapter's
 captured bytes or null to clear its supplied state, as defined above.
 
 #### Return values
@@ -3700,11 +3702,11 @@ The supplied GPUVA ranges must be reserved immediately after kernel-mode device 
 
 `pRanges`
 
-Supplies `uiNumRanges` [`D3D12_GPU_VIRTUAL_ADDRESS_RANGE`](raytracing-pipelines.md#d3d12_gpu_virtual_address_range) elements. Each carries a 64-bit address and byte size. Zero count adds none. Synchronize configuration changes with device creation.
+[in] Supplies `uiNumRanges` [`D3D12_GPU_VIRTUAL_ADDRESS_RANGE`](raytracing-pipelines.md#d3d12_gpu_virtual_address_range) elements. Each carries a 64-bit address and byte size. Zero count adds none. Synchronize configuration changes with device creation.
 
 `uiNumRanges`
 
-Number of `D3D12_GPU_VIRTUAL_ADDRESS_RANGE` elements supplied by `pRanges`.
+[in] Number of `D3D12_GPU_VIRTUAL_ADDRESS_RANGE` elements supplied by `pRanges`.
 
 #### Return values
 
@@ -3749,7 +3751,7 @@ allocation attempt; earlier rejected calls need not have consumed it.
 
 `nextAllocationVirtualAddress`
 
-The desired GPU address. Zero selects ordinary address choice. Required ranges must already be reserved, and the consuming creation must be eligible and supported.
+[in] The desired GPU address. Zero selects ordinary address choice. Required ranges must already be reserved, and the consuming creation must be eligible and supported.
 
 #### Return values
 
@@ -3846,7 +3848,7 @@ The selected value is communicated for device sizing and creation through the `I
 
 `hAdapter`
 
-Driver adapter receiving the call.
+[in] Driver adapter receiving the call.
 
 `puEntries`
 
@@ -3878,7 +3880,7 @@ The function returns an `HRESULT` reporting the query result.
 
 `hAdapter`
 
-Driver adapter receiving the call.
+[in] Driver adapter receiving the call.
 
 `pArgs`
 
@@ -4177,7 +4179,7 @@ Private device storage is aligned to `MEMORY_ALLOCATION_ALIGNMENT`, which is 16 
 
 `hAdapter`
 
-Driver adapter receiving the call.
+[in] Driver adapter receiving the call.
 
 `pArgs`
 
@@ -4255,7 +4257,7 @@ Ranges provided to `CreateDevice` are not processed in any way and may or may no
 
 `hAdapter`
 
-Driver adapter receiving the call.
+[in] Driver adapter receiving the call.
 
 `pArgs`
 
@@ -4294,7 +4296,7 @@ These are alternative dispatch table instances. The driver can select an appropr
 
 `hAdapter`
 
-Driver adapter receiving the call.
+[in] Driver adapter receiving the call.
 
 `puEntries`
 
@@ -4330,11 +4332,11 @@ For core tables, the device creation `Interface`/`Version` context determines th
 
 `hAdapter`
 
-Driver adapter receiving the call.
+[in] Driver adapter receiving the call.
 
 `tableType`
 
-Function-table family to populate.
+[in] Function-table family to populate.
 
 `pTable`
 
@@ -4344,11 +4346,11 @@ The driver provides function pointers according to each entry's contract. Presen
 
 `tableSize`
 
-Size of the `pTable` storage, in bytes.
+[in] Size of the `pTable` storage, in bytes.
 
 `tableNum`
 
-Index of the requested instance of `tableType`.
+[in] Index of the requested instance of `tableType`.
 
 `hRTTable`
 
@@ -4372,11 +4374,11 @@ The driver calls this runtime callback to select which populated 3D command list
 
 `hRTCommandList`
 
-Runtime command list handle.
+[in] Runtime command list handle.
 
 `hRTTable`
 
-Stable runtime identity of the populated 3D command list table to select, not the transient table population buffer.
+[in] Stable runtime identity of the populated 3D command list table to select, not the transient table population buffer.
 
 
 
@@ -4438,11 +4440,11 @@ Returns the supported extended feature identifiers for the device.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `HighestAllowedFeatureNumber`
 
-Inclusive upper bound on returned feature identifiers, not on their version numbers.
+[in] Inclusive upper bound on returned feature identifiers, not on their version numbers.
 
 `puFeatures`
 
@@ -4472,11 +4474,11 @@ For an advertised `Feature`, queries its supported exact version values.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `Feature`
 
-Advertised extended feature whose versions are queried.
+[in] Advertised extended feature whose versions are queried.
 
 `puFeatureVersions`
 
@@ -4509,15 +4511,15 @@ Some feature table initialization is delayed until the feature is used through t
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `Feature`
 
-Extended feature to enable.
+[in] Extended feature to enable.
 
 `FeatureVersion`
 
-Selected exact version of `Feature`. The version must be explicitly advertised by the driver and recognized by the runtime. If no version is supported by both sides, the feature cannot be activated through this protocol.
+[in] Selected exact version of `Feature`. The version must be explicitly advertised by the driver and recognized by the runtime. If no version is supported by both sides, the feature cannot be activated through this protocol.
 
 
 
@@ -4539,11 +4541,11 @@ Installs the runtime callback table identified by `Table` for an enabled feature
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `Table`
 
-Extended feature callback table kind.
+[in] Extended feature callback table kind.
 
 `pTable`
 
@@ -4551,7 +4553,7 @@ Extended feature callback table kind.
 
 `TableSize`
 
-Size of the runtime callback table, in bytes.
+[in] Size of the runtime callback table, in bytes.
 
 
 
@@ -4590,11 +4592,11 @@ The DDI determines which errors the driver may report and whether the runtime ca
 
 `hRTDevice`
 
-Runtime device callback context.
+[in] Runtime device callback context.
 
 `Error`
 
-Failure code reported to the runtime.
+[in] Failure code reported to the runtime.
 
 <a id="driver-node-application-state"></a>
 
@@ -4629,11 +4631,11 @@ GetImplicitPhysicalAdapterMask returns a bit mask of physical adapters participa
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `NumPhysicalAdapters`
 
-Number of physical adapters represented by `pMap`.
+[in] Number of physical adapters represented by `pMap`.
 
 `pMap`
 
@@ -4647,7 +4649,7 @@ Number of physical adapters represented by `pMap`.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 <a id="driver-state-callbacks"></a>
 
@@ -4690,7 +4692,7 @@ during device creation.
 
 `hDrvDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 
 
@@ -4700,7 +4702,7 @@ Driver device receiving the call.
 
 `hDrvDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pApplicationSpecificDriverBlob`
 
@@ -4708,7 +4710,7 @@ Driver device receiving the call.
 
 `ApplicationSpecificDriverBlobSizeInBytes`
 
-Capacity of `pApplicationSpecificDriverBlob`, in bytes.
+[in] Capacity of `pApplicationSpecificDriverBlob`, in bytes.
 
 
 
@@ -4718,7 +4720,7 @@ Capacity of `pApplicationSpecificDriverBlob`, in bytes.
 
 `hDrvDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 ### Driver device and adapter teardown
 
@@ -4739,7 +4741,7 @@ DestroyDevice is an adapter table entry, so cleanup does not require successful 
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 <a id="pfnd3d12ddi_closeadapter"></a>
 
@@ -4756,4 +4758,4 @@ CloseAdapter releases the driver adapter and its allocations after its device is
 
 `hAdapter`
 
-Driver adapter receiving the call.
+[in] Driver adapter receiving the call.

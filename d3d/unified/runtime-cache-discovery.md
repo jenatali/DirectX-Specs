@@ -167,7 +167,7 @@ by operations in progress and existing objects unchanged.
 
 `Flags`
 
-If `pSession` is null, `Flags` must be `D3D12_SHADER_CACHE_SESSION_SUBOBJECT_FLAG_NONE`. Otherwise, use that flag to let created objects retain the session for their lifetime or `D3D12_SHADER_CACHE_SESSION_SUBOBJECT_FLAG_CREATE_ONLY` to limit their [use of the session](#psdb-selection) to creation.
+[in] If `pSession` is null, `Flags` must be `D3D12_SHADER_CACHE_SESSION_SUBOBJECT_FLAG_NONE`. Otherwise, use that flag to let created objects retain the session for their lifetime or `D3D12_SHADER_CACHE_SESSION_SUBOBJECT_FLAG_CREATE_ONLY` to limit their [use of the session](#psdb-selection) to creation.
 
 #### Return values
 
@@ -302,7 +302,7 @@ Individual statistic counters are atomically updated, but each group of statisti
 
 The offline producer stores [vendor-keyed compiled values](offline-compilation.md#output-storage). Ordinary object creation consumes those values through the runtime shader cache callbacks.
 
-For ordinary PSO or SO creation, the driver receives the full object description, and derives the same keys for looking up all values via shader cache callbacks.
+For ordinary PSO or SO creation, the driver receives the full object description, and derives the same keys for looking up all values via shader cache callbacks. <ins><!-- d3d12-review-inline:begin:state-objects:D148-id3d12device5-createstateobject:0:authored:migration-e074d6923298f1fb-0 -->The runtime uses `D3D12_STATE_SUBOBJECT_TYPE_PSDB` for [session selection](#psdb-selection) and does not pass the subobject to the driver.<!-- d3d12-review-inline:end:state-objects:D148-id3d12device5-createstateobject:0:authored:migration-e074d6923298f1fb-0 --></ins>
 
 This path contributes to [CreateGraphicsPipelineState](pipeline-state.md#id3d12device-creategraphicspipelinestate), [CreateComputePipelineState](pipeline-state.md#id3d12device-createcomputepipelinestate), [CreatePipelineState](pipeline-state.md#id3d12device2-createpipelinestate), [CreateStateObject](state-objects.md#createstateobject) and [AddToStateObject](state-objects.md#addtostateobject). The driver-derived compiled value key is not the application's SODB object key or compiler value group key. One object can require several values, and a value can be shared by several objects.
 
@@ -416,7 +416,7 @@ On success, the driver fills the family, ABI, compiler and profile fields. See [
 
 `hDrvDevice`
 
-<ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:40:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:40:authored:revision --></ins>
+[in] <ins><!-- d3d12-review-inline:begin:runtime-cache-discovery:destination-20261218:40:authored:revision -->Driver device receiving the call.<!-- d3d12-review-inline:end:runtime-cache-discovery:destination-20261218:40:authored:revision --></ins>
 
 `pArgs`
 
@@ -490,11 +490,11 @@ The runtime does not return a pointer to database-owned storage.
 
 `hRTDevice`
 
-Runtime device callback context.
+[in] Runtime device callback context.
 
 `hRTObject`
 
-A non-null `hRTObject.Handle` for get identifies a PSO (`D3D12DDI_HT_PIPELINE_STATE`) or SO (`D3D12DDI_HT_0054_STATE_OBJECT`) through `hRTObject.Type`. Other non-null get object types return `E_INVALIDARG`. A null get object handle during a shader lookup uses the active [creation selection](#psdb-selection) on the calling thread. Outside that context the runtime uses the implicit device caches. These are runtime object handles, not per-invocation compiler cache session handles.
+[in] A non-null `hRTObject.Handle` for get identifies a PSO (`D3D12DDI_HT_PIPELINE_STATE`) or SO (`D3D12DDI_HT_0054_STATE_OBJECT`) through `hRTObject.Type`. Other non-null get object types return `E_INVALIDARG`. A null get object handle during a shader lookup uses the active [creation selection](#psdb-selection) on the calling thread. Outside that context the runtime uses the implicit device caches. These are runtime object handles, not per-invocation compiler cache session handles.
 
 `pKey`
 
@@ -502,13 +502,13 @@ A non-null `hRTObject.Handle` for get identifies a PSO (`D3D12DDI_HT_PIPELINE_ST
 
 `KeyLen`
 
-Size of `pKey`, in bytes. `KeyLen` must not exceed `UINT_MAX`.
+[in] Size of `pKey`, in bytes. `KeyLen` must not exceed `UINT_MAX`.
 
 <a id="runtime-cache-get-flags"></a>
 
 `Flags`
 
-`D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_NONE` is zero. `D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_STORED_VALUES_ONLY` (`0x1`) skips the precompiled slot in the [lookup order](#compiled-value-lookup). `D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_0118_PSDB_MISS_EXPECTED` (`0x2`) marks the lookup as optional for [creation statistics](#device-state-object-statistics). It does not change the selected cache slots. Unrecognized get flags return `E_INVALIDARG`.
+[in] `D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_NONE` is zero. `D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_STORED_VALUES_ONLY` (`0x1`) skips the precompiled slot in the [lookup order](#compiled-value-lookup). `D3D12DDI_SHADER_CACHE_GET_VALUE_FLAG_0118_PSDB_MISS_EXPECTED` (`0x2`) marks the lookup as optional for [creation statistics](#device-state-object-statistics). It does not change the selected cache slots. Unrecognized get flags return `E_INVALIDARG`.
 
 `pObjectCode`
 
@@ -550,7 +550,7 @@ The driver owns the output storage and must release any buffers its allocator re
 
 `SizeInBytes`
 
-Requested allocation size, in bytes.
+[in] Requested allocation size, in bytes.
 
 `pContext`
 
@@ -576,11 +576,11 @@ For ordinary creation, the typed store callback writes to the device's default w
 
 `hRTDevice`
 
-Runtime device callback context.
+[in] Runtime device callback context.
 
 `hRTObject`
 
-Runtime pipeline state or state object association for the cache operation.
+[in] Runtime pipeline state or state object association for the cache operation.
 
 `pKey`
 
@@ -588,7 +588,7 @@ Runtime pipeline state or state object association for the cache operation.
 
 `KeyLen`
 
-Size of `pKey`, in bytes.
+[in] Size of `pKey`, in bytes.
 
 `pObjectCode`
 
@@ -624,11 +624,11 @@ typedef HRESULT(APIENTRY CALLBACK *PFND3D12DDI_SHADERCACHEUNUSEDVALUE_CB)(
 
 `hRTDevice`
 
-Runtime device callback context.
+[in] Runtime device callback context.
 
 `hRTObject`
 
-Runtime pipeline state or state object association. A null object handle leaves the notification unassociated with an individual object.
+[in] Runtime pipeline state or state object association. A null object handle leaves the notification unassociated with an individual object.
 
 `pKey`
 
@@ -636,11 +636,11 @@ Runtime pipeline state or state object association. A null object handle leaves 
 
 `KeySize`
 
-Size of `pKey`, in bytes. The key byte count must fit `UINT_MAX`.
+[in] Size of `pKey`, in bytes. The key byte count must fit `UINT_MAX`.
 
 `Flags`
 
-The driver must specify `D3D12DDI_SHADER_CACHE_UNUSED_VALUE_FLAG_NONE` (zero).
+[in] The driver must specify `D3D12DDI_SHADER_CACHE_UNUSED_VALUE_FLAG_NONE` (zero).
 
 #### Return values
 

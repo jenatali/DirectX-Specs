@@ -533,15 +533,15 @@ Descriptors are consumed when the call is recorded. The application can then reu
 
 `NumRenderTargetDescriptors`
 
-The number of render target descriptors to bind. It must be between 0 and `D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT`, inclusive.
+[in] The number of render target descriptors to bind. It must be between 0 and `D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT`, inclusive.
 
 [`pRenderTargetDescriptors`](binding.md#d3d12-cpu-descriptor-handle)
 
-For a nonzero count, the caller must supply a pointer to one handle identifying a contiguous range of `NumRenderTargetDescriptors` descriptors if `RTsSingleHandleToDescriptorRange` is `TRUE`, or to an array of exactly `NumRenderTargetDescriptors` handles if it is `FALSE`. If the count is zero and this pointer is `NULL`, no render targets are bound.
+[in, optional] For a nonzero count, the caller must supply a pointer to one handle identifying a contiguous range of `NumRenderTargetDescriptors` descriptors if `RTsSingleHandleToDescriptorRange` is `TRUE`, or to an array of exactly `NumRenderTargetDescriptors` handles if it is `FALSE`. If the count is zero and this pointer is `NULL`, no render targets are bound.
 
 `RTsSingleHandleToDescriptorRange`
 
-`TRUE` selects a contiguous descriptor range. For `NumRenderTargetDescriptors = 3`:
+[in] `TRUE` selects a contiguous descriptor range. For `NumRenderTargetDescriptors = 3`:
 ![Memory layout with parameter set to true](../images/output-merger/oms_true.png)
 
 `FALSE` selects an array of handles, which may refer to different locations. For `NumRenderTargetDescriptors = 3`:
@@ -549,7 +549,7 @@ For a nonzero count, the caller must supply a pointer to one handle identifying 
 
 [`pDepthStencilDescriptor`](binding.md#d3d12-cpu-descriptor-handle)
 
-The handle of the depth/stencil view to bind. If this pointer is `NULL`, no depth/stencil view is bound.
+[in, optional] The handle of the depth/stencil view to bind. If this pointer is `NULL`, no depth/stencil view is bound.
 
 #### Return values
 
@@ -580,7 +580,7 @@ All targets share the constant but perform their own format range clamping as de
 
 `BlendFactor`
 
-One value for each RGBA component. If the application passes `NULL`, the runtime uses or stores `{ 1, 1, 1, 1 }`.
+[in, optional] One value for each RGBA component. If the application passes `NULL`, the runtime uses or stores `{ 1, 1, 1, 1 }`.
 
 #### Return values
 
@@ -606,7 +606,7 @@ Sets one reference for both front-facing and back-facing stencil operations. See
 
 `StencilRef`
 
-The reference value used for the stencil comparison and `REPLACE`, unless the pixel shader supplies the reference.
+[in] The reference value used for the stencil comparison and `REPLACE`, unless the pixel shader supplies the reference.
 
 #### Return values
 
@@ -633,11 +633,11 @@ Sets the front-facing and back-facing stencil references independently. The devi
 
 `FrontStencilRef`
 
-The reference value for front-facing stencil operations.
+[in] The reference value for front-facing stencil operations.
 
 `BackStencilRef`
 
-The reference value for back-facing stencil operations.
+[in] The reference value for back-facing stencil operations.
 
 #### Return values
 
@@ -666,11 +666,11 @@ The debug layer issues a warning if `Min > Max`.
 
 `Min`
 
-Specifies the minimum depth bounds. NaN values silently convert to 0.
+[in] Specifies the minimum depth bounds. NaN values silently convert to 0.
 
 `Max`
 
-Specifies the maximum depth bounds. NaN values silently convert to 0.
+[in] Specifies the maximum depth bounds. NaN values silently convert to 0.
 
 
 #### Return values
@@ -1327,19 +1327,19 @@ The runtime captures the CPU descriptors and outer attachment descriptions durin
 
 `NumRenderTargets`
 
-The number of entries in `pRenderTargets`, including surfaces not bound for rasterization. It must not exceed `D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT` (8).
+[in] The number of entries in `pRenderTargets`, including surfaces not bound for rasterization. It must not exceed `D3D12_SIMULTANEOUS_RENDER_TARGET_COUNT` (8).
 
 [`pRenderTargets`](#d3d12-render-pass-render-target-desc)
 
-The array must contain `NumRenderTargets` render target descriptions, each specifying a view and its beginning and ending access. This pointer may be `NULL` when `NumRenderTargets` is zero.
+[in, optional] The array must contain `NumRenderTargets` render target descriptions, each specifying a view and its beginning and ending access. This pointer may be `NULL` when `NumRenderTargets` is zero.
 
 [`pDepthStencil`](#d3d12-render-pass-depth-stencil-desc)
 
-The depth/stencil view and the beginning and ending access for each aspect. This pointer may be `NULL` when no depth/stencil attachment is declared.
+[in, optional] The depth/stencil view and the beginning and ending access for each aspect. This pointer may be `NULL` when no depth/stencil attachment is declared.
 
 [`Flags`](#d3d12-render-pass-flags)
 
-Pass options, such as suspending or resuming a pass or allowing UAV writes.
+[in] Pass options, such as suspending or resuming a pass or allowing UAV writes.
 
 #### Return values
 

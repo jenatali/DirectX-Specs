@@ -150,7 +150,7 @@ This method enables or disables GPU-Based Validation (GBV) before creating a dev
 
 `Enable`
 
-TRUE to enable GPU-Based Validation, otherwise FALSE.
+[in] TRUE to enable GPU-Based Validation, otherwise FALSE.
 
 #### Return values
 
@@ -180,7 +180,7 @@ Enables or disables dependent command queue synchronization when using a D3D12 d
 
 `Enable`
 
-TRUE to enable Dependent Command Queue Synchronization, otherwise FALSE.
+[in] TRUE to enable Dependent Command Queue Synchronization, otherwise FALSE.
 
 #### Return values
 
@@ -214,7 +214,7 @@ The debug controller selects the GPU-based validation checks for devices subsequ
 
 [`Flags`](#d3d12-gpu-based-validation-flags)
 
-Specifies the level of GPU-based validation to perform at runtime.
+[in] Specifies the level of GPU-based validation to perform at runtime.
 
 #### Return values
 
@@ -242,7 +242,7 @@ This method enables or disables GPU-based validation (GBV) before creating a dev
 
 `Enable`
 
-TRUE to enable GPU-based validation, otherwise FALSE.
+[in] TRUE to enable GPU-based validation, otherwise FALSE.
 
 #### Return values
 
@@ -272,7 +272,7 @@ Enables or disables dependent command queue synchronization when using a D3D12 d
 
 `Enable`
 
-TRUE to enable Dependent Command Queue Synchronization, otherwise FALSE.
+[in] TRUE to enable Dependent Command Queue Synchronization, otherwise FALSE.
 
 #### Return values
 
@@ -300,7 +300,7 @@ The debug controller selects the GPU-based validation checks for devices subsequ
 
 [`Flags`](#d3d12-gpu-based-validation-flags)
 
-Specifies the level of GPU-based validation to perform at runtime.
+[in] Specifies the level of GPU-based validation to perform at runtime.
 
 #### Return values
 
@@ -346,7 +346,7 @@ The debug controller enables or disables automatic object naming.
 
 `Enable`
 
-Set to TRUE to enable auto-naming, FALSE to disable
+[in] Set to TRUE to enable auto-naming, FALSE to disable
 
 #### Return values
 
@@ -382,7 +382,7 @@ The debug controller selects whether the debug layer uses legacy resource state 
 
 `Enable`
 
-Set to `TRUE` to force the legacy validation path or `FALSE` to use the default path. The controller defaults to `FALSE`. Configure this option before creating the device. See [legacy and enhanced barriers](synchronization.md).
+[in] Set to `TRUE` to force the legacy validation path or `FALSE` to use the default path. The controller defaults to `FALSE`. Configure this option before creating the device. See [legacy and enhanced barriers](synchronization.md).
 
 #### Return values
 
@@ -408,7 +408,7 @@ If the app calls `SetEnableDriverReportedMessages` multiple times prior to `D3D1
 
 `Enable`
 
-Set to `TRUE` to request driver messages or `FALSE` to disable them. Configure this option before creating the device.
+[in] Set to `TRUE` to request driver messages or `FALSE` to disable them. Configure this option before creating the device.
 
 #### Return values
 
@@ -461,7 +461,7 @@ The setting is part of the associated device creation configuration and applies 
 
 `bEnable`
 
-Selects enabled/disabled. This tools-only method requires developer mode.
+[in] Selects enabled/disabled. This tools-only method requires developer mode.
 
 #### Return values
 
@@ -508,7 +508,7 @@ Updated D3D12 versions in the Windows OS must maintain permanent backwards compa
 
 `bDisable`
 
-`TRUE` to disable these failures, or `FALSE` to leave them enabled. Set it before creating the devices that are intended to use it.
+[in] `TRUE` to disable these failures, or `FALSE` to leave them enabled. Set it before creating the devices that are intended to use it.
 
 #### Return values
 
@@ -841,7 +841,7 @@ Modifies the D3D12 optional device-wide Debug Layer settings.
 
 [`Type`](#d3d12-debug-device-parameter-type)
 
-Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-type) value that indicates which debug parameter data to set.
+[in] Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-type) value that indicates which debug parameter data to set.
 
 `pData`
 
@@ -849,7 +849,7 @@ Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-ty
 
 `DataSize`
 
-Size in bytes of the data pointed to by *pData*.
+[in] Size in bytes of the data pointed to by *pData*.
 
 ##### Return values
 
@@ -875,7 +875,7 @@ Gets optional device-wide Debug Layer settings.
 
 [`Type`](#d3d12-debug-device-parameter-type)
 
-Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-type) value that indicates which debug parameter data to get.
+[in] Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-type) value that indicates which debug parameter data to get.
 
 `pData`
 
@@ -883,7 +883,7 @@ Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-ty
 
 `DataSize`
 
-Size in bytes of the memory buffer pointed to by *pData*.
+[in] Size in bytes of the memory buffer pointed to by *pData*.
 
 ##### Return values
 
@@ -909,7 +909,7 @@ Modifies the D3D12 optional device-wide Debug Layer settings.
 
 [`Type`](#d3d12-debug-device-parameter-type)
 
-Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-type) value that indicates which debug parameter data to set.
+[in] Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-type) value that indicates which debug parameter data to set.
 
 `pData`
 
@@ -917,7 +917,7 @@ Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-ty
 
 `DataSize`
 
-Size in bytes of the data pointed to by *pData*.
+[in] Size in bytes of the data pointed to by *pData*.
 
 ##### Return values
 
@@ -943,7 +943,7 @@ Gets optional device-wide Debug Layer settings.
 
 [`Type`](#d3d12-debug-device-parameter-type)
 
-Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-type) value that indicates which debug parameter data to get.
+[in] Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-type) value that indicates which debug parameter data to get.
 
 `pData`
 
@@ -951,7 +951,7 @@ Specifies a [D3D12_DEBUG_DEVICE_PARAMETER_TYPE](#d3d12-debug-device-parameter-ty
 
 `DataSize`
 
-Size in bytes of the memory buffer pointed to by *pData*.
+[in] Size in bytes of the memory buffer pointed to by *pData*.
 
 ##### Return values
 
@@ -979,7 +979,7 @@ Modifies optional Debug Layer settings of a command list.
 
 [`Type`](#d3d12-debug-command-list-parameter-type)
 
-Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-parameter-type) value that indicates which debug parameter data to set.
+[in] Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-parameter-type) value that indicates which debug parameter data to set.
 
 `pData`
 
@@ -987,7 +987,7 @@ Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-
 
 `DataSize`
 
-Specifies the size in bytes of the debug parameter *pData*.
+[in] Specifies the size in bytes of the debug parameter *pData*.
 
 ##### Return values
 
@@ -1021,7 +1021,7 @@ Gets optional Command List Debug Layer settings.
 
 [`Type`](#d3d12-debug-command-list-parameter-type)
 
-Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-parameter-type) value that determines which debug parameter data to copy to the memory pointed to by *pData*.
+[in] Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-parameter-type) value that determines which debug parameter data to copy to the memory pointed to by *pData*.
 
 `pData`
 
@@ -1029,7 +1029,7 @@ Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-
 
 `DataSize`
 
-Size in bytes of the memory buffer pointed to by *pData*.
+[in] Size in bytes of the memory buffer pointed to by *pData*.
 
 ##### Return values
 
@@ -1055,7 +1055,7 @@ Modifies optional Debug Layer settings of a command list.
 
 [`Type`](#d3d12-debug-command-list-parameter-type)
 
-Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-parameter-type) value that indicates which debug parameter data to set.
+[in] Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-parameter-type) value that indicates which debug parameter data to set.
 
 `pData`
 
@@ -1063,7 +1063,7 @@ Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-
 
 `DataSize`
 
-Specifies the size in bytes of the debug parameter *pData*.
+[in] Specifies the size in bytes of the debug parameter *pData*.
 
 ##### Return values
 
@@ -1097,7 +1097,7 @@ Gets optional Command List Debug Layer settings.
 
 [`Type`](#d3d12-debug-command-list-parameter-type)
 
-Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-parameter-type) value that determines which debug parameter data to copy to the memory pointed to by *pData*.
+[in] Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-parameter-type) value that determines which debug parameter data to copy to the memory pointed to by *pData*.
 
 `pData`
 
@@ -1105,7 +1105,7 @@ Specifies a [D3D12_DEBUG_COMMAND_LIST_PARAMETER_TYPE](#d3d12-debug-command-list-
 
 `DataSize`
 
-Size in bytes of the memory buffer pointed to by *pData*.
+[in] Size in bytes of the memory buffer pointed to by *pData*.
 
 ##### Return values
 
@@ -1133,7 +1133,7 @@ Deprecated. This method ignores `Mask`, changes no settings and returns `S_OK`. 
 
 `Mask`
 
-Ignored.
+[in] Ignored.
 
 ##### Return values
 
@@ -1175,7 +1175,7 @@ Deprecated. This method ignores `Mask`, changes no settings and returns `S_OK`. 
 
 `Mask`
 
-Ignored.
+[in] Ignored.
 
 ##### Return values
 
@@ -1231,11 +1231,11 @@ Checks whether a resource, or subresource, is in a specified state, or not.
 
 `Subresource`
 
-The index of the subresource to check. This can be set to an index, or D3D12\_RESOURCE\_BARRIER\_ALL\_SUBRESOURCES.
+[in] The index of the subresource to check. This can be set to an index, or D3D12\_RESOURCE\_BARRIER\_ALL\_SUBRESOURCES.
 
 `State`
 
-Specifies the state to check for. This can be one or more D3D12\_RESOURCE\_STATES flags Or'ed together.
+[in] Specifies the state to check for. This can be one or more D3D12\_RESOURCE\_STATES flags Or'ed together.
 
 ##### Return values
 
@@ -1267,11 +1267,11 @@ Validates that the given state matches the state of the subresource, assuming th
 
 `Subresource`
 
-The index of the subresource to check. This can be set to an index, or D3D12\_RESOURCE\_BARRIER\_ALL\_SUBRESOURCES.
+[in] The index of the subresource to check. This can be set to an index, or D3D12\_RESOURCE\_BARRIER\_ALL\_SUBRESOURCES.
 
 `State`
 
-Specifies the state to check for. This can be one or more [D3D12_RESOURCE_STATES](synchronization.md#legacy-resource-states) flags Or'ed together.
+[in] Specifies the state to check for. This can be one or more [D3D12_RESOURCE_STATES](synchronization.md#legacy-resource-states) flags Or'ed together.
 
 ##### Return values
 
@@ -1307,15 +1307,15 @@ Asserts the specified [resource access](synchronization.md#debug-list-assert-acc
 
 `pResource`
 
-Identifies the live resource to assert.
+[in] Identifies the live resource to assert.
 
 `Subresource`
 
-Selects one subresource or `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES` as defined in [Resource assertions](#object-resource-assertions).
+[in] Selects one subresource or `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES` as defined in [Resource assertions](#object-resource-assertions).
 
 `Access`
 
-Specifies the asserted `D3D12_BARRIER_ACCESS` value or valid combination. [Barrier access](synchronization.md#barrier-access) defines the access bits and their compatibility.
+[in] Specifies the asserted `D3D12_BARRIER_ACCESS` value or valid combination. [Barrier access](synchronization.md#barrier-access) defines the access bits and their compatibility.
 
 ##### Return values
 
@@ -1339,15 +1339,15 @@ Asserts the specified [texture layout](synchronization.md#debug-list-assert-layo
 
 `pResource`
 
-Identifies the live resource to assert.
+[in] Identifies the live resource to assert.
 
 `Subresource`
 
-Selects one subresource or `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES` as defined in [Resource assertions](#object-resource-assertions).
+[in] Selects one subresource or `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES` as defined in [Resource assertions](#object-resource-assertions).
 
 `Layout`
 
-Specifies the asserted `D3D12_BARRIER_LAYOUT`. Buffers have no texture layout. A layout assertion on a buffer performs no layout check. [Barrier layouts](synchronization.md#barrier-layout) defines layout applicability.
+[in] Specifies the asserted `D3D12_BARRIER_LAYOUT`. Buffers have no texture layout. A layout assertion on a buffer performs no layout check. [Barrier layouts](synchronization.md#barrier-layout) defines layout applicability.
 
 ##### Return values
 
@@ -1375,11 +1375,11 @@ Checks whether a resource, or subresource, is in a specified state, or not.
 
 `Subresource`
 
-The index of the subresource to check. This can be set to an index, or D3D12\_RESOURCE\_BARRIER\_ALL\_SUBRESOURCES.
+[in] The index of the subresource to check. This can be set to an index, or D3D12\_RESOURCE\_BARRIER\_ALL\_SUBRESOURCES.
 
 `State`
 
-Specifies the state to check for. This can be one or more D3D12\_RESOURCE\_STATES flags Or'ed together.
+[in] Specifies the state to check for. This can be one or more D3D12\_RESOURCE\_STATES flags Or'ed together.
 
 ##### Return values
 
@@ -1411,15 +1411,15 @@ Asserts the specified [resource access](synchronization.md#debug-queue-assert-ac
 
 `pResource`
 
-Identifies the live resource to assert.
+[in] Identifies the live resource to assert.
 
 `Subresource`
 
-Selects one subresource or `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES` as defined in [Resource assertions](#object-resource-assertions).
+[in] Selects one subresource or `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES` as defined in [Resource assertions](#object-resource-assertions).
 
 `Access`
 
-Specifies the asserted `D3D12_BARRIER_ACCESS` value or valid combination. [Barrier access](synchronization.md#barrier-access) defines the access bits and their compatibility.
+[in] Specifies the asserted `D3D12_BARRIER_ACCESS` value or valid combination. [Barrier access](synchronization.md#barrier-access) defines the access bits and their compatibility.
 
 ##### Return values
 
@@ -1443,15 +1443,15 @@ Asserts the specified [texture layout](synchronization.md#debug-queue-assert-lay
 
 `pResource`
 
-Identifies the live resource to assert.
+[in] Identifies the live resource to assert.
 
 `Subresource`
 
-Selects one subresource or `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES` as defined in [Resource assertions](#object-resource-assertions).
+[in] Selects one subresource or `D3D12_RESOURCE_BARRIER_ALL_SUBRESOURCES` as defined in [Resource assertions](#object-resource-assertions).
 
 `Layout`
 
-Specifies the asserted `D3D12_BARRIER_LAYOUT`. Buffers have no texture layout. A layout assertion on a buffer performs no layout check. [Barrier layouts](synchronization.md#barrier-layout) defines layout applicability.
+[in] Specifies the asserted `D3D12_BARRIER_LAYOUT`. Buffers have no texture layout. A layout assertion on a buffer performs no layout check. [Barrier layouts](synchronization.md#barrier-layout) defines layout applicability.
 
 ##### Return values
 
@@ -1503,7 +1503,7 @@ Reports information about a device object's lifetime.
 
 [`Flags`](#d3d12-rldo-flags)
 
-A value from the [D3D12_RLDO_FLAGS](#d3d12-rldo-flags) enumeration. This method uses the value in *Flags* to determine the amount of information to report about a device object's lifetime.
+[in] A value from the [D3D12_RLDO_FLAGS](#d3d12-rldo-flags) enumeration. This method uses the value in *Flags* to determine the amount of information to report about a device object's lifetime.
 
 #### Return values
 
@@ -1529,7 +1529,7 @@ Reports information about live objects belonging to the associated device.
 
 [`Flags`](#d3d12-rldo-flags)
 
-A value from the [D3D12_RLDO_FLAGS](#d3d12-rldo-flags) enumeration. This method uses the value in *Flags* to determine the amount of information to report about a device object's lifetime.
+[in] A value from the [D3D12_RLDO_FLAGS](#d3d12-rldo-flags) enumeration. This method uses the value in *Flags* to determine the amount of information to report about a device object's lifetime.
 
 #### Return values
 
@@ -2806,23 +2806,23 @@ typedef enum D3D12_MESSAGE_CALLBACK_FLAGS
 
 `Category`
 
-Category of the debug message produced.
+[in] Category of the debug message produced.
 
 `Severity`
 
-Severity of the debug message produced.
+[in] Severity of the debug message produced.
 
 `ID`
 
-ID of the debug message produced.
+[in] ID of the debug message produced.
 
 `pDescription`
 
-Debug message description.
+[in] Debug message description.
 
 `pContext`
 
-Pointer to user-supplied data that will be passed into each callback invocation. The memory pointed to by pContext must remain valid until the callback has been unregistered.
+[in, out, optional] Pointer to user-supplied data that will be passed into each callback invocation. The memory pointed to by `pContext` must remain valid until the callback has been unregistered.
 
 The application must copy the description if it needs it after the callback returns. Before freeing `pContext` or unloading the callback code, the application must successfully unregister the callback by calling `UnregisterMessageCallback` from outside a callback.
 
@@ -2850,21 +2850,21 @@ RegisterMessageCallback registers a callback that is called at the time a debug 
 
 `CallbackFunc`
 
-`CallbackFunc` must point to the function to call when a debug message is produced.
+[in] `CallbackFunc` must point to the function to call when a debug message is produced.
 
 `CallbackFilterFlags`
 
-`CallbackFilterFlags` must contain only defined bits.
+[in] `CallbackFilterFlags` must contain only defined bits.
 
 If this value is set to D3D12_MESSAGE_CALLBACK_IGNORE_FILTERS, current callback is unfiltered. If this value is set to D3D12_MESSAGE_CALLBACK_FLAG_NONE, current callback is filtered in the exact same way as what gets logged as debug text.
 
 `pContext`
 
-Optional application data. The runtime passes `pContext` unchanged to `D3D12MessageFunc`. It may be null.
+[in, optional] Application data. The runtime passes `pContext` unchanged to `D3D12MessageFunc`. It may be null.
 
 `pCallbackCookie`
 
-The application must supply a non-null pointer. On success the method writes a cookie that uniquely identifies the registration. On failure it writes zero through a valid pointer. The application may use the cookie only after successful registration.
+[out] The application must supply a non-null pointer. On success the method writes a cookie that uniquely identifies the registration. On failure it writes zero through a valid pointer. The application may use the cookie only after successful registration.
 
 ##### Return values
 
@@ -2892,7 +2892,7 @@ UnregisterMessageCallback unregisters a previously registered callback.
 
 `CallbackCookie`
 
-The cookie that identifies the callback to unregister.
+[in] The cookie that identifies the callback to unregister.
 
 ##### Return values
 
@@ -3114,7 +3114,7 @@ To insert instrumentation markers at the current location within a D3D12 command
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
 
 `pData`
 
@@ -3122,7 +3122,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3146,7 +3146,7 @@ To mark the start of an instrumentation region at the current location within a 
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
 
 `pData`
 
@@ -3154,7 +3154,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3196,7 +3196,7 @@ For internal use only. Not intended to be called directly.
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
 
 `pData`
 
@@ -3204,7 +3204,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3228,7 +3228,7 @@ For internal use only. Not intended to be called directly.
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
 
 `pData`
 
@@ -3236,7 +3236,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3278,7 +3278,7 @@ For internal use only. Not intended to be called directly.
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
 
 `pData`
 
@@ -3286,7 +3286,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3310,7 +3310,7 @@ For internal use only. Not intended to be called directly.
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
 
 `pData`
 
@@ -3318,7 +3318,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3360,7 +3360,7 @@ For internal use only. Not intended to be called directly.
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
 
 `pData`
 
@@ -3368,7 +3368,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3392,7 +3392,7 @@ For internal use only. Not intended to be called directly.
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal list annotation parameter contract](#list-annotation-payload).
 
 `pData`
 
@@ -3400,7 +3400,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3457,7 +3457,7 @@ To insert instrumentation markers at the current location within a D3D12 command
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal annotation argument contract](#queue-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal annotation argument contract](#queue-annotation-payload).
 
 `pData`
 
@@ -3465,7 +3465,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3489,7 +3489,7 @@ To mark the start of an instrumentation region at the current location within a 
 
 `Metadata`
 
-Internal metadata. The instrumentation runtime defines its encoding. See the [internal annotation argument contract](#queue-annotation-payload).
+[in] Internal metadata. The instrumentation runtime defines its encoding. See the [internal annotation argument contract](#queue-annotation-payload).
 
 `pData`
 
@@ -3497,7 +3497,7 @@ Internal metadata. The instrumentation runtime defines its encoding. See the [in
 
 `Size`
 
-Payload size in bytes.
+[in] Payload size in bytes.
 
 #### Return values
 
@@ -3555,7 +3555,7 @@ The D3D12 debug layer does not validate `ID3D12ManualWriteTrackingResource::Trac
 
 `Subresource`
 
-Specifies the index of the subresource.
+[in] Specifies the index of the subresource.
 
 [`pWrittenRange`](resources.md#cpu-range)
 
@@ -3590,15 +3590,15 @@ The selected subresource must satisfy its COMMON/PRESENT access requirements.
 
 `pResource`
 
-Identifies the final-frame resource.
+[in] Identifies the final-frame resource.
 
 `Subresource`
 
-Selects its subresource.
+[in] Selects its subresource.
 
 `window`
 
-Optionally identifies a tool UI target.
+[in] Optionally identifies a tool UI target.
 
 <a id="api-id3d12sharingcontract-sharedfencesignal"></a>
 
@@ -3620,11 +3620,11 @@ Indicates to diagnostic tools like PIX that a fence has been signaled by an exte
 
 `pFence`
 
-Must be a shared fence.
+[in] Must be a shared fence.
 
 `FenceValue`
 
-Its signal value.
+[in] Its signal value.
 
 #### Return values
 
@@ -3649,7 +3649,7 @@ Marks the start of a region of logical work for capture tools. The GUID identifi
 
 `guid`
 
-Identifies the capture work category; begin/end delimit that logical region.
+[in] Identifies the capture work category; begin/end delimit that logical region.
 
 #### Return values
 
@@ -3674,7 +3674,7 @@ Marks the end of a region of logical work begun by [`BeginCapturableWork`](#api-
 
 `guid`
 
-Identifies the capture work category; begin/end delimit that logical region.
+[in] Identifies the capture work category; begin/end delimit that logical region.
 
 <a id="device-removal"></a>
 
@@ -3843,7 +3843,7 @@ Configures the enablement settings for Device Removed Extended Data (DRED) auto-
 
 `Enablement`
 
-A [D3D12_DRED_ENABLEMENT](#d3d12-dred-enablement) value. The default is **D3D12\_DRED\_ENABLEMENT\_SYSTEM\_CONTROLLED**.
+[in] A [D3D12_DRED_ENABLEMENT](#d3d12-dred-enablement) value. The default is **D3D12\_DRED\_ENABLEMENT\_SYSTEM\_CONTROLLED**.
 
 #### Return values
 
@@ -3867,7 +3867,7 @@ Configures the enablement settings for Device Removed Extended Data (DRED) page 
 
 `Enablement`
 
-A [D3D12_DRED_ENABLEMENT](#d3d12-dred-enablement) value. The default is **D3D12\_DRED\_ENABLEMENT\_SYSTEM\_CONTROLLED**.
+[in] A [D3D12_DRED_ENABLEMENT](#d3d12-dred-enablement) value. The default is **D3D12\_DRED\_ENABLEMENT\_SYSTEM\_CONTROLLED**.
 
 #### Return values
 
@@ -3891,7 +3891,7 @@ Configures the enablement settings for Device Removed Extended Data (DRED) dump 
 
 `Enablement`
 
-A [D3D12_DRED_ENABLEMENT](#d3d12-dred-enablement) value. The default is **D3D12\_DRED\_ENABLEMENT\_SYSTEM\_CONTROLLED**.
+[in] A [D3D12_DRED_ENABLEMENT](#d3d12-dred-enablement) value. The default is **D3D12\_DRED\_ENABLEMENT\_SYSTEM\_CONTROLLED**.
 
 #### Return values
 
@@ -3915,7 +3915,7 @@ Configures the enablement settings for DRED auto-breadcrumbs context data.
 
 `Enablement`
 
-A `D3D12_DRED_ENABLEMENT` value. Defaults to `D3D12_DRED_ENABLEMENT_SYSTEM_CONTROLLED`.
+[in] A `D3D12_DRED_ENABLEMENT` value. Defaults to `D3D12_DRED_ENABLEMENT_SYSTEM_CONTROLLED`.
 
 #### Return values
 
@@ -3939,7 +3939,7 @@ Suppresses DRED auto-breadcrumbs for all operations except `ID3D12GraphicsComman
 
 `MarkersOnly`
 
-An input `BOOL`: `TRUE` selects markers-only recording; `FALSE` records the normal operation history. The default is `FALSE`.
+[in] An input `BOOL`: `TRUE` selects markers-only recording; `FALSE` records the normal operation history. The default is `FALSE`.
 
 #### Return values
 
@@ -3983,7 +3983,7 @@ Retrieves the Device Removed Extended Data (DRED) auto-breadcrumbs output after 
 
 `pOutput`
 
-Points to a caller-provided `D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
+[out] Points to a caller-provided `D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
 
 ##### Return values
 
@@ -4007,7 +4007,7 @@ Gets the DRED v1.2 auto-breadcrumbs output.
 
 `pOutput`
 
-Points to a caller-provided `D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT1` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
+[out] Points to a caller-provided `D3D12_DRED_AUTO_BREADCRUMBS_OUTPUT1` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
 
 ##### Return values
 
@@ -4037,7 +4037,7 @@ Retrieves the Device Removed Extended Data (DRED) page fault data, including mat
 
 `pOutput`
 
-Points to a caller-provided `D3D12_DRED_PAGE_FAULT_OUTPUT` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
+[out] Points to a caller-provided `D3D12_DRED_PAGE_FAULT_OUTPUT` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
 
 ##### Return values
 
@@ -4061,7 +4061,7 @@ Gets the DRED page fault data, including matching allocation for both living and
 
 `pOutput`
 
-Points to a caller-provided `D3D12_DRED_PAGE_FAULT_OUTPUT1` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
+[out] Points to a caller-provided `D3D12_DRED_PAGE_FAULT_OUTPUT1` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
 
 ##### Return values
 
@@ -4085,7 +4085,7 @@ Retrieves page-fault allocation output in a [`D3D12_DRED_PAGE_FAULT_OUTPUT2`](#d
 
 `pOutput`
 
-Points to a caller-provided `D3D12_DRED_PAGE_FAULT_OUTPUT2` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
+[out] Points to a caller-provided `D3D12_DRED_PAGE_FAULT_OUTPUT2` output structure. On success the structure receives runtime-owned data pointers governed by [output lifetime](#dred-output-lifetime).
 
 ##### Return values
 
@@ -4813,7 +4813,7 @@ The callback may call [AddBlobToDumpFile](#id3d12devicedumpfile-addblobtodumpfil
 
 `flags`
 
-Reserved. The runtime passes zero.
+[in] Reserved. The runtime passes zero.
 
 #### Return values
 
@@ -4837,7 +4837,7 @@ The application can copy a successfully created file during this callback. Unles
 
 `pDumpPath`
 
-The path to the completed file. The runtime passes a null pointer on failure and an empty string when the begin callback skips creation.
+[in] The path to the completed file. The runtime passes a null pointer on failure and an empty string when the begin callback skips creation.
 
 #### Return values
 
@@ -4992,11 +4992,11 @@ SetMarker receives a `UINT64` runtime marker sequence number, not the applicatio
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `Marker`
 
-Runtime marker sequence number.
+[in] Runtime marker sequence number.
 
 
 
@@ -5008,11 +5008,11 @@ GetDebugAllocationInfo reports per-physical-adapter GPU ranges and kernel alloca
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `Object`
 
-Driver object handle and object kind identifying the allocation query target.
+[in] Driver object handle and object kind identifying the allocation query target.
 
 `pNumVirtualAddressInfos`
 
@@ -5040,11 +5040,11 @@ RetrieveShaderComment counts `WCHAR` elements including the terminator. The runt
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hPipelineState`
 
-Driver pipeline state handle.
+[in] Driver pipeline state handle.
 
 `pBuffer`
 

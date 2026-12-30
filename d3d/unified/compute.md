@@ -361,17 +361,17 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DISPATCH_0114 )(D3D12DDI_API_HCOMMANDLIST h
 
 `hApiCommandList`
 
-Runtime API command list handle.
+[in] Runtime API command list handle.
 
 `ThreadGroupCountX`
 
-Number of thread groups in the X dimension.
+[in] Number of thread groups in the X dimension.
 
 `ThreadGroupCountY`
 
-Number of thread groups in the Y dimension.
+[in] Number of thread groups in the Y dimension.
 
 `ThreadGroupCountZ`
 
-Number of thread groups in the Z dimension.
+[in] Number of thread groups in the Z dimension.
 

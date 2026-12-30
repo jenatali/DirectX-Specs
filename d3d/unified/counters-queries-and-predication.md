@@ -559,7 +559,7 @@ Creates a query heap. A query heap contains an array of queries.
 
 `riid`
 
-Identifies the requested query heap interface.
+[in] Identifies the requested query heap interface.
 
 `ppvHeap`
 
@@ -591,19 +591,19 @@ Creates a query heap with flags.
 
 [`pDesc`](#d3d12_query_heap_desc)
 
-Supplies Type, Count and NodeMask.
+[in] Supplies Type, Count and NodeMask.
 
 [`Flags`](#d3d12_query_heap_flags)
 
-`D3D12_QUERY_HEAP_FLAG_NONE` for ordinary GPU resolution or `D3D12_QUERY_HEAP_FLAG_CPU_RESOLVE` for CPU resolution.
+[in] `D3D12_QUERY_HEAP_FLAG_NONE` for ordinary GPU resolution or `D3D12_QUERY_HEAP_FLAG_CPU_RESOLVE` for CPU resolution.
 
 `riid`
 
-Identifies the requested heap interface.
+[in] Identifies the requested heap interface.
 
 `ppvHeap`
 
-Receives the created object. As with CreateQueryHeap, a null `ppvHeap` requests validation without returning an object.
+[out] Receives the created object. As with CreateQueryHeap, a null `ppvHeap` requests validation without returning an object.
 
 #### Return values
 
@@ -807,15 +807,15 @@ No query type supported on video command lists uses this method.
 
 `pQueryHeap`
 
-A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
+[in] A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
 
 `Type`
 
-A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
+[in] A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
 
 `Index`
 
-The index of the query within the query heap.
+[in] The index of the query within the query heap.
 
 #### Return values
 
@@ -843,15 +843,15 @@ Performs an End-only query according to `Type`.
 
 `pQueryHeap`
 
-A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
+[in] A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
 
 `Type`
 
-A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
+[in] A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
 
 `Index`
 
-The index of the query within the query heap.
+[in] The index of the query within the query heap.
 
 #### Return values
 
@@ -886,27 +886,27 @@ Extracts data from a query.
 
 `pQueryHeap`
 
-A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage containing the queries to resolve.
+[in] A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage containing the queries to resolve.
 
 `Type`
 
-A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
+[in] A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
 
 `StartIndex`
 
-The index of the first query to resolve.
+[in] The index of the first query to resolve.
 
 `NumQueries`
 
-The number of queries to resolve.
+[in] The number of queries to resolve.
 
 `pDestinationBuffer`
 
-A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the destination buffer. The resource must be in the state [D3D12_RESOURCE_STATE_COPY_DEST](synchronization.md#d3d12-resource-states).
+[in] A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the destination buffer. The resource must be in the state [D3D12_RESOURCE_STATE_COPY_DEST](synchronization.md#d3d12-resource-states).
 
 `AlignedDestinationBufferOffset`
 
-The alignment offset into the destination buffer. This must be a multiple of 8 bytes.
+[in] The alignment offset into the destination buffer. This must be a multiple of 8 bytes.
 
 #### Return values
 
@@ -934,15 +934,15 @@ No query type supported on video command lists uses this method.
 
 `pQueryHeap`
 
-A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
+[in] A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
 
 `Type`
 
-A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
+[in] A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
 
 `Index`
 
-The index of the query within the query heap.
+[in] The index of the query within the query heap.
 
 #### Return values
 
@@ -970,15 +970,15 @@ Performs an End-only query according to `Type`.
 
 `pQueryHeap`
 
-A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
+[in] A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
 
 `Type`
 
-A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
+[in] A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
 
 `Index`
 
-The index of the query within the query heap.
+[in] The index of the query within the query heap.
 
 #### Return values
 
@@ -1009,27 +1009,27 @@ Extracts data from a query.
 
 `pQueryHeap`
 
-A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage containing the queries to resolve.
+[in] A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage containing the queries to resolve.
 
 `Type`
 
-A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
+[in] A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
 
 `StartIndex`
 
-The index of the first query to resolve.
+[in] The index of the first query to resolve.
 
 `NumQueries`
 
-The number of queries to resolve.
+[in] The number of queries to resolve.
 
 `pDestinationBuffer`
 
-A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the destination buffer. The resource must be in the state [D3D12_RESOURCE_STATE_COPY_DEST](synchronization.md#d3d12-resource-states).
+[in] A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the destination buffer. The resource must be in the state [D3D12_RESOURCE_STATE_COPY_DEST](synchronization.md#d3d12-resource-states).
 
 `AlignedDestinationBufferOffset`
 
-The alignment offset into the destination buffer. This must be a multiple of 8 bytes.
+[in] The alignment offset into the destination buffer. This must be a multiple of 8 bytes.
 
 #### Return values
 
@@ -1057,15 +1057,15 @@ No query type supported on video command lists uses this method.
 
 `pQueryHeap`
 
-A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
+[in] A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
 
 `Type`
 
-A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
+[in] A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
 
 `Index`
 
-The index of the query within the query heap.
+[in] The index of the query within the query heap.
 
 #### Return values
 
@@ -1093,15 +1093,15 @@ Performs an End-only query according to `Type`.
 
 `pQueryHeap`
 
-A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
+[in] A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage for this query.
 
 `Type`
 
-A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
+[in] A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
 
 `Index`
 
-The index of the query within the query heap.
+[in] The index of the query within the query heap.
 
 #### Return values
 
@@ -1132,27 +1132,27 @@ Extracts data from a query.
 
 `pQueryHeap`
 
-A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage containing the queries to resolve.
+[in] A pointer to an [ID3D12QueryHeap](#query-heaps) specifying the storage containing the queries to resolve.
 
 `Type`
 
-A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
+[in] A member of the [D3D12_QUERY_TYPE](#d3d12_query_type) enumeration specifying the type of the query.
 
 `StartIndex`
 
-The index of the first query to resolve.
+[in] The index of the first query to resolve.
 
 `NumQueries`
 
-The number of queries to resolve.
+[in] The number of queries to resolve.
 
 `pDestinationBuffer`
 
-A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the destination buffer. The resource must be in the state [D3D12_RESOURCE_STATE_COPY_DEST](synchronization.md#d3d12-resource-states).
+[in] A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the destination buffer. The resource must be in the state [D3D12_RESOURCE_STATE_COPY_DEST](synchronization.md#d3d12-resource-states).
 
 `AlignedDestinationBufferOffset`
 
-The alignment offset into the destination buffer. This must be a multiple of 8 bytes.
+[in] The alignment offset into the destination buffer. This must be a multiple of 8 bytes.
 
 #### Return values
 
@@ -1186,23 +1186,23 @@ Resolves the selected completed query records into CPU memory on the CPU timelin
 
 [`pQueryHeap`](#query-heaps)
 
-Identifies a heap created with `D3D12_QUERY_HEAP_FLAG_CPU_RESOLVE`.
+[in] Identifies a heap created with `D3D12_QUERY_HEAP_FLAG_CPU_RESOLVE`.
 
 [`Type`](#d3d12_query_type)
 
-Selects compatible result records.
+[in] Selects compatible result records.
 
 `StartIndex`
 
-Selects the first query in the consecutive query range.
+[in] Selects the first query in the consecutive query range.
 
 `NumQueries`
 
-The nonzero number of queries in the range. The range must fit within the query heap.
+[in] The nonzero number of queries in the range. The range must fit within the query heap.
 
 `pResolvedQueryData`
 
-Receives the [typed records](#result-layout). The output must be non-null and correctly sized for the selected range.
+[out] Receives the [typed records](#result-layout). The output must be non-null and correctly sized for the selected range.
 
 #### Return values
 
@@ -1319,7 +1319,7 @@ A development-time aid for certain types of profiling and experimental prototypi
 
 `Enable`
 
-Specifies a BOOL that turns the stable power state on or off.
+[in] Specifies a BOOL that turns the stable power state on or off.
 
 #### Return values
 
@@ -1482,15 +1482,15 @@ Specifies that subsequent [eligible commands](#predication-operation-matrix) sho
 
 `pBuffer`
 
-A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the buffer from which to read the 64-bit predication value.
+[in, optional] A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the buffer from which to read the 64-bit predication value.
 
 `AlignedBufferOffset`
 
-The UINT64-aligned buffer offset.
+[in] The UINT64-aligned buffer offset.
 
 `Operation`
 
-A member of the [D3D12_PREDICATION_OP](#d3d12-predication-op) enumeration specifying the predicate operation.
+[in] A member of the [D3D12_PREDICATION_OP](#d3d12-predication-op) enumeration specifying the predicate operation.
 
 #### Return values
 
@@ -1518,15 +1518,15 @@ Specifies that subsequent [eligible commands](#predication-operation-matrix) sho
 
 `pBuffer`
 
-A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the buffer from which to read the 64-bit predication value.
+[in, optional] A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the buffer from which to read the 64-bit predication value.
 
 `AlignedBufferOffset`
 
-The UINT64-aligned buffer offset.
+[in] The UINT64-aligned buffer offset.
 
 `Operation`
 
-A member of the [D3D12_PREDICATION_OP](#d3d12-predication-op) enumeration specifying the predicate operation.
+[in] A member of the [D3D12_PREDICATION_OP](#d3d12-predication-op) enumeration specifying the predicate operation.
 
 #### Return values
 
@@ -1554,15 +1554,15 @@ Specifies that subsequent [eligible commands](#predication-operation-matrix) sho
 
 `pBuffer`
 
-A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the buffer from which to read the 64-bit predication value.
+[in, optional] A pointer to an [ID3D12Resource](resources.md#resource-storage) representing the buffer from which to read the 64-bit predication value.
 
 `AlignedBufferOffset`
 
-The UINT64-aligned buffer offset.
+[in] The UINT64-aligned buffer offset.
 
 `Operation`
 
-A member of the [D3D12_PREDICATION_OP](#d3d12-predication-op) enumeration specifying the predicate operation.
+[in] A member of the [D3D12_PREDICATION_OP](#d3d12-predication-op) enumeration specifying the predicate operation.
 
 #### Return values
 
@@ -1637,7 +1637,7 @@ typedef SIZE_T ( APIENTRY* PFND3D12DDI_CALC_PRIVATE_QUERY_HEAP_SIZE_0001 )( D3D1
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pArgs`
 
@@ -1655,15 +1655,15 @@ typedef HRESULT ( APIENTRY* PFND3D12DDI_CREATE_QUERY_HEAP_0001 ) ( D3D12DDI_HDEV
 
 `hDevice`
 
-A handle to the display device (graphics context).
+[in] A handle to the display device (graphics context).
 
 `pArgs`
 
-Pointer to a D3D12DDIARG\_CREATE\_QUERY\_HEAP\_0001 structure.
+[in] Pointer to a D3D12DDIARG\_CREATE\_QUERY\_HEAP\_0001 structure.
 
 `hQueryHeap`
 
-A query heap handle.
+[in] A query heap handle.
 
 ### PFND3D12DDI_DESTROY_QUERY_HEAP
 
@@ -1675,11 +1675,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_DESTROY_QUERY_HEAP ) ( D3D12DDI_HDEVICE hDe
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hQueryHeap`
 
-Driver query heap handle.
+[in] Driver query heap handle.
 
 <a id="ddi-recording-contracts"></a>
 
@@ -1706,19 +1706,19 @@ typedef VOID ( APIENTRY* PFND3D12DDI_BEGIN_END_QUERY_0003 )( D3D12DDI_HCOMMANDLI
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `hQueryHeap`
 
-Driver query heap handle.
+[in] Driver query heap handle.
 
 `Type`
 
-Query type selecting the interpretation of the heap element.
+[in] Query type selecting the interpretation of the heap element.
 
 `Index`
 
-The zero-based index of the single query element.
+[in] The zero-based index of the single query element.
 
 <a id="ddi-resolve-query"></a>
 
@@ -1746,31 +1746,31 @@ The `CPU_RESOLVE` restriction on application GPU resolution calls does not prohi
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `hQueryHeap`
 
-Driver query heap handle.
+[in] Driver query heap handle.
 
 `Type`
 
-Query type selecting the interpretation of the heap element.
+[in] Query type selecting the interpretation of the heap element.
 
 `StartElement`
 
-Index of the first query element to resolve.
+[in] Index of the first query element to resolve.
 
 `ElementCount`
 
-Number of query elements to resolve, beginning at `StartElement`.
+[in] Number of query elements to resolve, beginning at `StartElement`.
 
 `hDrvDestinationBuffer`
 
-Driver resource handle receiving the resolved query records.
+[in] Driver resource handle receiving the resolved query records.
 
 `DestinationOffset`
 
-Destination byte offset for the resolved query records.
+[in] Destination byte offset for the resolved query records.
 
 
 
@@ -1796,19 +1796,19 @@ typedef VOID ( APIENTRY* PFND3D12DDI_SET_PREDICATION )( D3D12DDI_HCOMMANDLIST hC
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `hBuffer`
 
-Driver handle of the predicate buffer.
+[in] Driver handle of the predicate buffer.
 
 `AlignedBufferOffset`
 
-The byte offset of the 64-bit predicate source.
+[in] The byte offset of the 64-bit predicate source.
 
 `Operation`
 
-Condition under which the driver suppresses predicated work.
+[in] Condition under which the driver suppresses predicated work.
 
 #### Driver behavior
 
@@ -1839,11 +1839,11 @@ The downlevel [QueryClockCalibration](#getclockcalibration) entry writes GPU fre
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `hCommandQueue`
 
-Driver command queue for the operation.
+[in] Driver command queue for the operation.
 
 `pClockData`
 

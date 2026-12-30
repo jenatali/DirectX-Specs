@@ -1071,7 +1071,7 @@ memory containing actual vertex data, index data etc.
 
 `pDesc`
 
-Description of the acceleration structure build. See [D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_INPUTS](#d3d12_build_raytracing_acceleration_structure_inputs). This structure is also used by [BuildRaytracingAccelerationStructure()](#buildraytracingaccelerationstructure).
+[in] Description of the acceleration structure build. See [D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_INPUTS](#d3d12_build_raytracing_acceleration_structure_inputs). This structure is also used by [BuildRaytracingAccelerationStructure()](#buildraytracingaccelerationstructure).
 
 The implementation is allowed to look at all the CPU parameters in this struct and nested structs. It may not inspect/dereference any GPU virtual addresses, other than to check to see if a pointer is NULL or not, such as the optional Transform in [D3D12_RAYTRACING_GEOMETRY_TRIANGLES_DESC](#d3d12_raytracing_geometry_triangles_desc), without dereferencing it.
 
@@ -1081,7 +1081,7 @@ If actual GPUVAs aren't known at the time of the call, dummy non-zero values can
 
 `pInfo`
 
-Result ( [D3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO](#d3d12_raytracing_acceleration_structure_prebuild_info)) of query.
+[out] Result ( [D3D12_RAYTRACING_ACCELERATION_STRUCTURE_PREBUILD_INFO](#d3d12_raytracing_acceleration_structure_prebuild_info)) of query.
 
 <a id="getraytracingaccelerationstructureprebuildinfo-return-values"></a>
 
@@ -1152,15 +1152,15 @@ See [recording requirements](#recording-contexts).
 
 `pDesc`
 
-Description of the acceleration structure to build.  See [D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC](#d3d12_build_raytracing_acceleration_structure_desc).
+[in] Description of the acceleration structure to build.  See [D3D12_BUILD_RAYTRACING_ACCELERATION_STRUCTURE_DESC](#d3d12_build_raytracing_acceleration_structure_desc).
 
 `NumPostbuildInfoDescs`
 
-Size of postbuild info desc array. Set to 0 if none are needed.
+[in] Size of postbuild info desc array. Set to 0 if none are needed.
 
 `pPostbuildInfoDescs`
 
-Optional array of descriptions for postbuild info to generate describing properties of the acceleration structure that was built. See [D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_DESC](#d3d12_raytracing_acceleration_structure_postbuild_info_desc).  Any given postbuild info type,[D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_TYPE](#d3d12_raytracing_acceleration_structure_postbuild_info_type), can only be selected for output by at most one array entry.
+[in, optional] Array of descriptions for postbuild info to generate describing properties of the acceleration structure that was built. See [D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_DESC](#d3d12_raytracing_acceleration_structure_postbuild_info_desc).  Any given postbuild info type,[D3D12_RAYTRACING_ACCELERATION_STRUCTURE_POSTBUILD_INFO_TYPE](#d3d12_raytracing_acceleration_structure_postbuild_info_type), can only be selected for output by at most one array entry.
 
 <a id="buildraytracingaccelerationstructure-return-values"></a>
 
@@ -1272,15 +1272,15 @@ See [recording requirements](#recording-contexts).
 
 `pDesc`
 
-Description of postbuild information to generate.
+[in] Description of postbuild information to generate.
 
 `NumSourceAccelerationStructures`
 
-Number of pointers to acceleration structure GPUVAs pointed to by pSourceAccelerationStructureData. This number also affects the destination (output), which will be a contiguous array of NumSourceAccelerationStructures output structures, where the type of the structures depends on InfoType.
+[in] Number of pointers to acceleration structure GPUVAs pointed to by pSourceAccelerationStructureData. This number also affects the destination (output), which will be a contiguous array of NumSourceAccelerationStructures output structures, where the type of the structures depends on InfoType.
 
 `pSourceAccelerationStructureData`
 
-Pointer to array of GPUVAs of size NumSourceAccelerationStructures. Each GPUVA points to the start of an existing acceleration structure, which is aligned to 256 bytes ([D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BYTE_ALIGNMENT](#constants)), or 128 bytes for [Opacity Micromap](#opacity-micromaps) arrays ([D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_BYTE_ALIGNMENT](#constants)).
+[in] Pointer to array of GPUVAs of size NumSourceAccelerationStructures. Each GPUVA points to the start of an existing acceleration structure, which is aligned to 256 bytes ([D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BYTE_ALIGNMENT](#constants)), or 128 bytes for [Opacity Micromap](#opacity-micromaps) arrays ([D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_BYTE_ALIGNMENT](#constants)).
 
 With legacy barriers, the memory pointed to must be in state [D3D12_RESOURCE_STATE_RAYTRACING_ACCELERATION_STRUCTURE](synchronization.md#legacy-states).
 
@@ -1444,7 +1444,7 @@ See [recording requirements](#recording-contexts).
 
 `DestAccelerationStructureData`
 
-Destination memory. Required size can be discovered by calling [EmitRaytracingAccelerationStructurePostbuildInfo()](#emitraytracingaccelerationstructurepostbuildinfo) beforehand, if necessary depending on the Mode.
+[in] Destination memory. Required size can be discovered by calling [EmitRaytracingAccelerationStructurePostbuildInfo()](#emitraytracingaccelerationstructurepostbuildinfo) beforehand, if necessary depending on the Mode.
 
 Destination address must be 256 byte aligned ([D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BYTE_ALIGNMENT](#constants)), or 128 bytes for [Opacity Micromap](#opacity-micromaps) arrays ([D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_BYTE_ALIGNMENT](#constants)), regardless of the Mode.
 
@@ -1454,7 +1454,7 @@ With legacy barriers, the resource state that the memory pointed to must be in d
 
 `SourceAccelerationStructureData`
 
-Acceleration structure or other type of data to copy/transform based on the specified Mode. The data remains unchanged and usable (such as if it is an acceleration structure). The operation only involves the data pointed to (such as acceleration structure) and not any other data (such as acceleration structures) it may point to. E.g. in the case of a top-level acceleration structure, any bottom-level acceleration structures that it points to are not involved in the operation.
+[in] Acceleration structure or other type of data to copy/transform based on the specified Mode. The data remains unchanged and usable (such as if it is an acceleration structure). The operation only involves the data pointed to (such as acceleration structure) and not any other data (such as acceleration structures) it may point to. E.g. in the case of a top-level acceleration structure, any bottom-level acceleration structures that it points to are not involved in the operation.
 
 Memory must be 256 byte aligned ([D3D12_RAYTRACING_ACCELERATION_STRUCTURE_BYTE_ALIGNMENT](#constants)), or 128 bytes for [Opacity Micromap](#opacity-micromaps) arrays ([D3D12_RAYTRACING_OPACITY_MICROMAP_ARRAY_BYTE_ALIGNMENT](#constants)), regardless of Mode.
 
@@ -1462,7 +1462,7 @@ With legacy barriers, the resource state that the memory pointed to must be in d
 
 `Mode`
 
-Type of copy operation to perform. See [D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE](#d3d12_raytracing_acceleration_structure_copy_mode).
+[in] Type of copy operation to perform. See [D3D12_RAYTRACING_ACCELERATION_STRUCTURE_COPY_MODE](#d3d12_raytracing_acceleration_structure_copy_mode).
 
 <a id="copyraytracingaccelerationstructure-return-values"></a>
 
@@ -1683,11 +1683,11 @@ Drivers that support raytracing must recognize `D3D12_SERIALIZED_DATA_RAYTRACING
 
 `SerializedDataType`
 
-See [D3D12_SERIALIZED_DATA_TYPE](#d3d12_serialized_data_type).
+[in] See [D3D12_SERIALIZED_DATA_TYPE](#d3d12_serialized_data_type).
 
 `pIdentifierToCheck`
 
-Identifier from the header of the serialized data to check with the driver. See [D3D12_SERIALIZED_DATA_DRIVER_MATCHING_IDENTIFIER](#d3d12_serialized_data_driver_matching_identifier).
+[in] Identifier from the header of the serialized data to check with the driver. See [D3D12_SERIALIZED_DATA_DRIVER_MATCHING_IDENTIFIER](#d3d12_serialized_data_driver_matching_identifier).
 
 <a id="checkdrivermatchingidentifier-return-values"></a>
 
@@ -2203,7 +2203,7 @@ The triangle transform field is named `Transform3x4` in the API and `ColumnMajor
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `SerializedDataType`
 
@@ -2221,7 +2221,7 @@ Driver device receiving the call.
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `pArgs`
 
@@ -2235,7 +2235,7 @@ Driver command list for the operation.
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `pArgs`
 
@@ -2249,7 +2249,7 @@ Driver command list for the operation.
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 `pInputs`
 
@@ -2267,7 +2267,7 @@ Driver device receiving the call.
 
 `hCommandList`
 
-Driver command list for the operation.
+[in] Driver command list for the operation.
 
 `pArgs`
 

@@ -924,11 +924,11 @@ Reports the texture’s physical row pitches and subresource offsets, not [copy 
 
 `FirstSubresource`
 
-Must be zero.
+[in] Must be zero.
 
 `NumSubresources`
 
-Must be 1, or 2 for a two-plane format.
+[in] Must be 1, or 2 for a two-plane format.
 
 `pLayoutInfo`
 
@@ -1192,11 +1192,11 @@ Divulges the equivalent custom heap properties that are used for non-custom heap
 
 `nodeMask`
 
-Selects one API-visible node; zero selects node zero.
+[in] Selects one API-visible node; zero selects node zero.
 
 `heapType`
 
-Must be a recognized non-custom type, not
+[in] Must be a recognized non-custom type, not
 `D3D12_HEAP_TYPE_CUSTOM`. The method derives properties from the selected
 node's architecture.
 
@@ -1569,15 +1569,15 @@ Gets the size and alignment of memory required for a collection of resources on 
 
 `visibleMask`
 
-For single-GPU operation, set this to zero. If there are multiple GPU nodes, then set bits to identify the nodes (the device's physical adapters). Each bit in the mask corresponds to a single node. Also see [Multi-adapter systems](devices-and-capabilities.md#identity).
+[in] For single-GPU operation, set this to zero. If there are multiple GPU nodes, then set bits to identify the nodes (the device's physical adapters). Each bit in the mask corresponds to a single node. Also see [Multi-adapter systems](devices-and-capabilities.md#identity).
 
 `numResourceDescs`
 
-The number of resource descriptions in the *pResourceDescs* array.
+[in] The number of resource descriptions in the *pResourceDescs* array.
 
 `pResourceDescs`
 
-An array of `D3D12_RESOURCE_DESC` structures that describe the resources to get info about.
+[in] An array of `D3D12_RESOURCE_DESC` structures that describe the resources to get info about.
 
 #### Return values
 
@@ -1643,19 +1643,19 @@ Gets rich info about the size and alignment of memory required for a collection 
 
 `visibleMask`
 
-See `visibleMask` in [base query](#get-resource-allocation-info).
+[in] See `visibleMask` in [base query](#get-resource-allocation-info).
 
 `numResourceDescs`
 
-See `numResourceDescs` in [base query](#get-resource-allocation-info).
+[in] See `numResourceDescs` in [base query](#get-resource-allocation-info).
 
 `pResourceDescs`
 
-See `pResourceDescs` in [base query](#get-resource-allocation-info).
+[in] See `pResourceDescs` in [base query](#get-resource-allocation-info).
 
 `pResourceAllocationInfo1`
 
-Optional array that receives the [per-resource results](#allocation-info-variants).
+[out, optional] Array that receives the [per-resource results](#allocation-info-variants).
 
 #### Return values
 
@@ -1685,11 +1685,11 @@ mip region fields.
 
 `visibleMask`
 
-See `visibleMask` in [base query](#get-resource-allocation-info).
+[in] See `visibleMask` in [base query](#get-resource-allocation-info).
 
 `numResourceDescs`
 
-See `numResourceDescs` in [base query](#get-resource-allocation-info).
+[in] See `numResourceDescs` in [base query](#get-resource-allocation-info).
 
 `pResourceDescs`
 
@@ -1697,7 +1697,7 @@ See `numResourceDescs` in [base query](#get-resource-allocation-info).
 
 `pResourceAllocationInfo1`
 
-Optional array that receives the [per-resource results](#allocation-info-variants).
+[out, optional] Array that receives the [per-resource results](#allocation-info-variants).
 
 #### Return values
 
@@ -1729,27 +1729,27 @@ resource creation.
 
 `visibleMask`
 
-See `visibleMask` in [base query](#get-resource-allocation-info).
+[in] See `visibleMask` in [base query](#get-resource-allocation-info).
 
 `numResourceDescs`
 
-See `numResourceDescs` in [base query](#get-resource-allocation-info).
+[in] See `numResourceDescs` in [base query](#get-resource-allocation-info).
 
 `pResourceDescs`
 
-See `pResourceDescs` in [GetResourceAllocationInfo2](#get-resource-allocation-info2).
+[in] See `pResourceDescs` in [GetResourceAllocationInfo2](#get-resource-allocation-info2).
 
 `pNumCastableFormats`
 
-When supplied, has one count per resource description.
+[in, optional] When supplied, has one count per resource description.
 
 `ppCastableFormats`
 
-When supplied, has one pointer to each resource's contiguous `DXGI_FORMAT` list. Each count and list must agree and satisfy the [resource format-casting contract](formats.md#cast-lists). Omitted lists use the ordinary no-explicit-list rules.
+[in, optional] When supplied, has one pointer to each resource's contiguous `DXGI_FORMAT` list. Each count and list must agree and satisfy the [resource format-casting contract](formats.md#cast-lists). Omitted lists use the ordinary no-explicit-list rules.
 
 `pResourceAllocationInfo1`
 
-Optional array that receives the [per-resource results](#allocation-info-variants).
+[out, optional] Array that receives the [per-resource results](#allocation-info-variants).
 
 #### Return values
 
@@ -1779,11 +1779,11 @@ Computes [allocation requirements](#allocation-info-variants) for resources desc
 
 `visibleMask`
 
-Node visibility mask as in [GetResourceAllocationInfo](#get-resource-allocation-info).
+[in] Node visibility mask as in [GetResourceAllocationInfo](#get-resource-allocation-info).
 
 `numResourceDescs`
 
-Number of resource descriptions.
+[in] Number of resource descriptions.
 
 `pResourceDescs`
 
@@ -2014,11 +2014,11 @@ Gets the protected session used to create the resource. Association does not cha
 
 `riid`
 
-Selects an interface on the associated protected resource session.
+[in] Selects an interface on the associated protected resource session.
 
 `ppProtectedSession`
 
-Receives that interface with a caller-owned COM reference.
+[out, optional] Receives that interface with a caller-owned COM reference.
 
 #### Return values
 
@@ -2046,11 +2046,11 @@ Gets the protected session used to create the heap. Association does not change 
 
 `riid`
 
-Selects an interface on the associated protected resource session.
+[in] Selects an interface on the associated protected resource session.
 
 `ppProtectedSession`
 
-Receives that interface with a caller-owned COM reference.
+[out, optional] Receives that interface with a caller-owned COM reference.
 
 #### Return values
 
@@ -2078,15 +2078,15 @@ Protected creation methods for heaps, committed resources, and reserved resource
 
 `InitialLayout`
 
-Initial layout of texture resource, `D3D12_BARRIER_LAYOUT_UNDEFINED` for buffers
+[in] Initial layout of texture resource, `D3D12_BARRIER_LAYOUT_UNDEFINED` for buffers
 
 `NumCastableFormats`
 
-The number of elements in `pCastableFormats`
+[in] The number of elements in `pCastableFormats`
 
 `pCastableFormats`
 
-A contiguous array of `DXGI_FORMAT`s that this resource may be cast to
+[in, optional] A contiguous array of `DXGI_FORMAT`s that this resource may be cast to
 
 Creation methods that accept `InitialLayout` require `D3D12_FEATURE_DATA_D3D12_OPTIONS12::EnhancedBarriersSupported`. Buffer resources use `D3D12_BARRIER_LAYOUT_UNDEFINED`; texture resources use a layout compatible with their resource description.
 
@@ -2144,17 +2144,17 @@ Creates a heap that can be used with placed resources and reserved resources.
 
 [`pDesc`](#heap-description)
 
-A pointer to a constant `D3D12_HEAP_DESC` structure that describes the heap.
+[in] A pointer to a constant `D3D12_HEAP_DESC` structure that describes the heap.
 
 `riid`
 
-A reference to the globally unique identifier (**GUID**) of the heap interface to return in *ppvHeap*.
+[in] A reference to the globally unique identifier (**GUID**) of the heap interface to return in *ppvHeap*.
 
 While *riid* is most commonly the **GUID** of [ID3D12Heap](#heap-description), it may be the **GUID** of any interface. If the heap object doesn't support the interface for this **GUID**, then creation fails with `E_NOINTERFACE`.
 
 `ppvHeap`
 
-An optional pointer to a memory block that receives the requested interface pointer to the created heap object.
+[out, optional] An optional pointer to a memory block that receives the requested interface pointer to the created heap object.
 
 *ppvHeap* can be `nullptr`, for parameter validation. When *ppvHeap* is `nullptr`, no object is created, and `S_FALSE` is returned when the parameters are valid.
 
@@ -2229,19 +2229,19 @@ Creates both a resource and an implicit heap, such that the heap is big enough t
 
 [`pHeapProperties`](#heap-properties)
 
-A pointer to a `D3D12_HEAP_PROPERTIES` structure that provides properties for the resource's heap.
+[in] A pointer to a `D3D12_HEAP_PROPERTIES` structure that provides properties for the resource's heap.
 
 [`HeapFlags`](#heap-flags)
 
-Heap options, as a bitwise-OR'd combination of `D3D12_HEAP_FLAGS` enumeration constants. See [committed cross-adapter creation](#shared-cross-adapter-creation).
+[in] Heap options, as a bitwise-OR'd combination of `D3D12_HEAP_FLAGS` enumeration constants. See [committed cross-adapter creation](#shared-cross-adapter-creation).
 
 [`pDesc`](#resource-description)
 
-A pointer to a `D3D12_RESOURCE_DESC` structure that describes the resource.
+[in] A pointer to a `D3D12_RESOURCE_DESC` structure that describes the resource.
 
 `InitialResourceState`
 
-The initial state of the resource, as a bitwise-OR'd combination of `D3D12_RESOURCE_STATES` enumeration constants.
+[in] The initial state of the resource, as a bitwise-OR'd combination of `D3D12_RESOURCE_STATES` enumeration constants.
 
 When you create a resource together with a [`D3D12_HEAP_TYPE_UPLOAD`](resources.md#heap-types) heap, you must set *InitialResourceState* to [`D3D12_RESOURCE_STATE_GENERIC_READ`](synchronization.md#d3d12-resource-states).
 
@@ -2249,17 +2249,17 @@ When you create a resource together with a [`D3D12_HEAP_TYPE_READBACK`](resource
 
 [`pOptimizedClearValue`](#optimized-clear-value)
 
-The optimized value for subsequent clears, or null.
+[in, optional] The optimized value for subsequent clears, or null.
 
 `riidResource`
 
-A reference to the globally unique identifier (**GUID**) of the resource interface to return in *ppvResource*.
+[in] A reference to the globally unique identifier (**GUID**) of the resource interface to return in *ppvResource*.
 
 While *riidResource* is most commonly the **GUID** of [ID3D12Resource](#resource-storage), it may be the **GUID** of any interface. If the resource object doesn't support the interface for this **GUID**, then creation fails with `E_NOINTERFACE`.
 
 `ppvResource`
 
-An optional pointer to a memory block that receives the requested interface pointer to the created resource object.
+[out, optional] An optional pointer to a memory block that receives the requested interface pointer to the created resource object.
 
 *ppvResource* can be `nullptr`, for parameter validation. When *ppvResource* is `nullptr`, no object is created, and `S_FALSE` is returned when the parameters are valid.
 
@@ -2414,29 +2414,29 @@ Creates a resource that is placed in a specific heap.
 
 `pHeap`
 
-A pointer to the **ID3D12Heap** interface that represents the heap in which the resource is placed.
+[in] A pointer to the **ID3D12Heap** interface that represents the heap in which the resource is placed.
 
 `HeapOffset`
 
-The offset, in bytes, to the resource. The *HeapOffset* must be a multiple of the resource's alignment, and *HeapOffset* plus the resource size must be smaller than or equal to the heap size. [**GetResourceAllocationInfo**](resources.md#allocation-info) must be used to understand the sizes of texture resources.
+[in] The offset, in bytes, to the resource. The *HeapOffset* must be a multiple of the resource's alignment, and *HeapOffset* plus the resource size must be smaller than or equal to the heap size. [**GetResourceAllocationInfo**](resources.md#allocation-info) must be used to understand the sizes of texture resources.
 
 [`pDesc`](#resource-description)
 
-A pointer to a `D3D12_RESOURCE_DESC` structure that describes the resource.
+[in] A pointer to a `D3D12_RESOURCE_DESC` structure that describes the resource.
 
 `InitialState`
 
-The initial state of the resource, as a bitwise-OR'd combination of `D3D12_RESOURCE_STATES` enumeration constants.
+[in] The initial state of the resource, as a bitwise-OR'd combination of `D3D12_RESOURCE_STATES` enumeration constants.
 
 When a resource is placed in a `D3D12_HEAP_TYPE_UPLOAD` heap, *InitialState* must be `D3D12_RESOURCE_STATE_GENERIC_READ`. When a resource is placed in a `D3D12_HEAP_TYPE_READBACK` heap, *InitialState* must be `D3D12_RESOURCE_STATE_COPY_DEST`.
 
 [`pOptimizedClearValue`](#optimized-clear-value)
 
-The optimized value for subsequent clears, or null.
+[in, optional] The optimized value for subsequent clears, or null.
 
 `riid`
 
-The globally unique identifier (**GUID**) for the resource interface. This is an input parameter.
+[in] The globally unique identifier (**GUID**) for the resource interface. This is an input parameter.
 
 The **REFIID**, or **GUID**, of the interface to the resource can be obtained by using the `__uuidof` macro. For example, `__uuidof(ID3D12Resource)` gets the **GUID** of the interface to a resource. Although **riid** is, most commonly, the GUID for [**ID3D12Resource**](#resource-storage), it may be any **GUID** for any interface. If the resource object doesn't support the interface for this **GUID**, then creation fails with `E_NOINTERFACE`.
 
@@ -2561,25 +2561,25 @@ Creates a resource that is reserved, and not yet mapped to any pages in a heap.
 
 [`pDesc`](resources.md#resource-description)
 
-A pointer to a **D3D12\_RESOURCE\_DESC** structure that describes the resource.
+[in] A pointer to a **D3D12\_RESOURCE\_DESC** structure that describes the resource.
 
 [`InitialState`](synchronization.md#legacy-states)
 
-The initial state of the resource, as a bitwise-OR'd combination of **D3D12\_RESOURCE\_STATES** enumeration constants.
+[in] The initial state of the resource, as a bitwise-OR'd combination of **D3D12\_RESOURCE\_STATES** enumeration constants.
 
 [`pOptimizedClearValue`](resources.md#optimized-clear-value)
 
-The optimized value for subsequent clears, or null.
+[in, optional] The optimized value for subsequent clears, or null.
 
 `riid`
 
-A reference to the globally unique identifier (**GUID**) of the resource interface to return in *ppvResource*.
+[in] A reference to the globally unique identifier (**GUID**) of the resource interface to return in *ppvResource*.
 
 While *riid* is most commonly the **GUID** of [ID3D12Resource](#resource-storage), it may be the **GUID** of any interface. If the resource object doesn't support the interface for this **GUID**, then creation fails with **E\_NOINTERFACE**.
 
 `ppvResource`
 
-An optional pointer to a memory block that receives the requested interface pointer to the created resource object.
+[out, optional] An optional pointer to a memory block that receives the requested interface pointer to the created resource object.
 
 Pass `nullptr` to validate the parameters without creating an object.
 
@@ -2628,27 +2628,27 @@ Only tiles from heaps created with the same protected resource session can be ma
 
 [`pDesc`](resources.md#resource-description)
 
-A pointer to a **D3D12\_RESOURCE\_DESC** structure that describes the resource.
+[in] A pointer to a **D3D12\_RESOURCE\_DESC** structure that describes the resource.
 
 [`InitialState`](synchronization.md#legacy-states)
 
-The initial state of the resource, as a bitwise-OR'd combination of **D3D12\_RESOURCE\_STATES** enumeration constants.
+[in] The initial state of the resource, as a bitwise-OR'd combination of **D3D12\_RESOURCE\_STATES** enumeration constants.
 
 [`pOptimizedClearValue`](resources.md#optimized-clear-value)
 
-The optimized value for subsequent clears, or null.
+[in, optional] The optimized value for subsequent clears, or null.
 
 [`pProtectedSession`](#protected-resource-sessions)
 
-An optional pointer to an object that represents a session for content protection. If provided, this session indicates that the resource should be protected. You can obtain an **ID3D12ProtectedResourceSession** by calling [ID3D12Device4::CreateProtectedResourceSession](#api-id3d12device4-createprotectedresourcesession).
+[in, optional] An optional pointer to an object that represents a session for content protection. If provided, this session indicates that the resource should be protected. You can obtain an **ID3D12ProtectedResourceSession** by calling [ID3D12Device4::CreateProtectedResourceSession](#api-id3d12device4-createprotectedresourcesession).
 
 `riid`
 
-A reference to the globally unique identifier (**GUID**) of the resource interface to return in *ppvResource*.
+[in] A reference to the globally unique identifier (**GUID**) of the resource interface to return in *ppvResource*.
 
 `ppvResource`
 
-An optional pointer to a memory block that receives the requested interface pointer to the created resource object.
+[out, optional] An optional pointer to a memory block that receives the requested interface pointer to the created resource object.
 
 #### Return values
 
@@ -2681,35 +2681,35 @@ Extends [CreateReservedResource1](#create-reserved-resource1) with an initial la
 
 [`pDesc`](resources.md#resource-description)
 
-A pointer to a **D3D12\_RESOURCE\_DESC** structure that describes the resource.
+[in] A pointer to a **D3D12\_RESOURCE\_DESC** structure that describes the resource.
 
 `InitialLayout`
 
-The initial layout of the texture resource; **D3D12\_BARRIER\_LAYOUT::D3D12\_BARRIER\_LAYOUT\_UNDEFINED** for buffers.
+[in] The initial layout of the texture resource; **D3D12\_BARRIER\_LAYOUT::D3D12\_BARRIER\_LAYOUT\_UNDEFINED** for buffers.
 
 [`pOptimizedClearValue`](resources.md#optimized-clear-value)
 
-The optimized value for subsequent clears, or null.
+[in, optional] The optimized value for subsequent clears, or null.
 
 [`pProtectedSession`](#protected-resource-sessions)
 
-An optional pointer to an object that represents a session for content protection. If provided, this session indicates that the resource should be protected. You can obtain an **ID3D12ProtectedResourceSession** by calling [ID3D12Device4::CreateProtectedResourceSession](#api-id3d12device4-createprotectedresourcesession).
+[in, optional] An optional pointer to an object that represents a session for content protection. If provided, this session indicates that the resource should be protected. You can obtain an **ID3D12ProtectedResourceSession** by calling [ID3D12Device4::CreateProtectedResourceSession](#api-id3d12device4-createprotectedresourcesession).
 
 `NumCastableFormats`
 
-The number of elements in *pCastableFormats*.
+[in] The number of elements in *pCastableFormats*.
 
 `pCastableFormats`
 
-A contiguous array of [DXGI_FORMAT](formats.md#dxgi-format) values that this resource can be cast to.
+[in, optional] A contiguous array of [DXGI_FORMAT](formats.md#dxgi-format) values that this resource can be cast to.
 
 `riid`
 
-A reference to the globally unique identifier (**GUID**) of the resource interface to return in *ppvResource*.
+[in] A reference to the globally unique identifier (**GUID**) of the resource interface to return in *ppvResource*.
 
 `ppvResource`
 
-An optional pointer to a memory block that receives the requested interface pointer to the created resource object.
+[out, optional] An optional pointer to a memory block that receives the requested interface pointer to the created resource object.
 
 #### Return values
 
@@ -2778,15 +2778,15 @@ Wraps the entire VirtualAlloc allocation as a diagnostic heap in system memory.
 
 `pAddress`
 
-The address must be non-null and equal the base of the `VirtualAlloc` allocation. The entire allocation must be committed and CPU-writable, with uniform protection and state. `PAGE_NOCACHE` is not supported.
+[in] The address must be non-null and equal the base of the `VirtualAlloc` allocation. The entire allocation must be committed and CPU-writable, with uniform protection and state. `PAGE_NOCACHE` is not supported.
 
 `riid`
 
-The globally unique identifier (`GUID`) for the heap interface (`ID3D12Heap`).
+[in] The globally unique identifier (`GUID`) for the heap interface (`ID3D12Heap`).
 
 `ppvHeap`
 
-Receives the requested heap interface pointer. Pass null for [validation only](#existing-heap-lifetime).
+[out] Receives the requested heap interface pointer. Pass null for [validation only](#existing-heap-lifetime).
 
 #### Return values
 
@@ -2815,19 +2815,19 @@ Imports a byte range of a `VirtualAlloc` allocation instead of the entire alloca
 
 `pAddress`
 
-The non-null base address of a committed, readable and writable region, as reported by `VirtualQuery`. The region may start within the allocation.
+[in] The non-null base address of a committed, readable and writable region, as reported by `VirtualQuery`. The region may start within the allocation.
 
 `size`
 
-The number of bytes to import. `size` must be nonzero. The runtime rounds it up to a multiple of 4096 bytes. The rounded range must fit within a single allocation without address overflow. All pages in the range must be committed, readable and writable, with the same protection. `PAGE_NOCACHE` is not supported.
+[in] The number of bytes to import. `size` must be nonzero. The runtime rounds it up to a multiple of 4096 bytes. The rounded range must fit within a single allocation without address overflow. All pages in the range must be committed, readable and writable, with the same protection. `PAGE_NOCACHE` is not supported.
 
 `riid`
 
-Selects the heap interface.
+[in] Selects the heap interface.
 
 `ppvHeap`
 
-Receives the requested heap interface pointer. Pass null for [validation only](#existing-heap-lifetime).
+[out] Receives the requested heap interface pointer. Pass null for [validation only](#existing-heap-lifetime).
 
 #### Return values
 
@@ -2853,15 +2853,15 @@ Wraps the entire file mapping section as a diagnostic heap in system memory.
 
 `hFileMapping`
 
-The handle to the file mapping object to use to create the heap. The handle must permit querying the section and mapping a view for CPU read and write access. The section must be committed. `SEC_RESERVE` and `SEC_NOCACHE` are not supported.
+[in] The handle to the file mapping object to use to create the heap. The handle must permit querying the section and mapping a view for CPU read and write access. The section must be committed. `SEC_RESERVE` and `SEC_NOCACHE` are not supported.
 
 `riid`
 
-The globally unique identifier (**GUID**) for the heap interface (`ID3D12Heap`).
+[in] The globally unique identifier (**GUID**) for the heap interface (`ID3D12Heap`).
 
 `ppvHeap`
 
-Receives the requested heap interface pointer. Pass null for [validation only](#existing-heap-lifetime).
+[out] Receives the requested heap interface pointer. Pass null for [validation only](#existing-heap-lifetime).
 
 #### Return values
 
@@ -3051,11 +3051,11 @@ Query the resource for `ID3D12ResourceOpaqueTextureLayout` using `QueryInterface
 
 `FirstSubresource`
 
-Index of the first [subresource](#subresources) to inspect.
+[in] Index of the first [subresource](#subresources) to inspect.
 
 `NumSubresources`
 
-Number of consecutive subresources. The range must be nonempty and within the texture.
+[in] Number of consecutive subresources. The range must be nonempty and within the texture.
 
 `pLayoutInfo`
 
@@ -3087,11 +3087,11 @@ Either output may be omitted. This follows the public [heap description](#heap-g
 
 `pHeapProperties`
 
-On success, receives the public backing heap properties.
+[out, optional] On success, receives the public backing heap properties.
 
 `pHeapFlags`
 
-On success, receives the public backing heap flags.
+[out, optional] On success, receives the public backing heap flags.
 
 #### Return values
 
@@ -3155,7 +3155,7 @@ Query `ID3D12PageableTools` on a resource or heap. `GetAllocation` retrieves the
 
 `pAllocation`
 
-Receives the StartAddress and byte SizeInBytes of [`D3D12_GPU_VIRTUAL_ADDRESS_RANGE`](raytracing-pipelines.md#d3d12_gpu_virtual_address_range).
+[out] Receives the StartAddress and byte SizeInBytes of [`D3D12_GPU_VIRTUAL_ADDRESS_RANGE`](raytracing-pipelines.md#d3d12_gpu_virtual_address_range).
 
 #### Return values
 
@@ -3749,7 +3749,7 @@ Each call specifies at least one [resource region](#tile-types) and at least one
 
 `NumResourceRegions`
 
-The number of reserved resource regions.
+[in] The number of reserved resource regions.
 
 [`pResourceRegionStartCoordinates`](#d3d12-tiled-resource-coordinate)
 
@@ -3765,7 +3765,7 @@ The number of reserved resource regions.
 
 `NumRanges`
 
-The number of tile ranges.
+[in] The number of tile ranges.
 
 [`pRangeFlags`](#d3d12-tile-range-flags)
 
@@ -3785,7 +3785,7 @@ If this array is null and `NumRanges` is 1, the range covers all selected resour
 
 `Flags`
 
-A combination of [D3D12_TILE_MAPPING_FLAGS](resources.md#d3d12-tile-mapping-flags) values that are combined by using a bitwise OR operation.
+[in] A combination of [D3D12_TILE_MAPPING_FLAGS](resources.md#d3d12-tile-mapping-flags) values that are combined by using a bitwise OR operation.
 
 #### Return values
 
@@ -3992,19 +3992,19 @@ For each mapped source tile, `CopyTileMappings` maps the corresponding destinati
 
 `pDstResource`
 
-A pointer to the destination reserved resource.
+[in] A pointer to the destination reserved resource.
 
 `pDstRegionStartCoordinate`
 
-A pointer to a [D3D12_TILED_RESOURCE_COORDINATE](resources.md#d3d12-tiled-resource-coordinate) structure that describes the starting coordinates of the destination reserved resource.
+[in] A pointer to a [D3D12_TILED_RESOURCE_COORDINATE](resources.md#d3d12-tiled-resource-coordinate) structure that describes the starting coordinates of the destination reserved resource.
 
 `pSrcResource`
 
-A pointer to the source reserved resource.
+[in] A pointer to the source reserved resource.
 
 `pSrcRegionStartCoordinate`
 
-A pointer to a [D3D12_TILED_RESOURCE_COORDINATE](resources.md#d3d12-tiled-resource-coordinate) structure that describes the starting coordinates of the source reserved resource.
+[in] A pointer to a [D3D12_TILED_RESOURCE_COORDINATE](resources.md#d3d12-tiled-resource-coordinate) structure that describes the starting coordinates of the source reserved resource.
 
 [`pRegionSize`](#d3d12-tile-region-size)
 
@@ -4012,7 +4012,7 @@ A pointer to a [D3D12_TILED_RESOURCE_COORDINATE](resources.md#d3d12-tiled-resour
 
 `Flags`
 
-One member of [D3D12_TILE_MAPPING_FLAGS](resources.md#d3d12-tile-mapping-flags).
+[in] One member of [D3D12_TILE_MAPPING_FLAGS](resources.md#d3d12-tile-mapping-flags).
 
 #### Return values
 
@@ -4231,11 +4231,11 @@ Makes objects resident for the device.
 
 `NumObjects`
 
-The number of objects in the *ppObjects* array to make resident for the device.
+[in] The number of objects in the *ppObjects* array to make resident for the device.
 
 `ppObjects`
 
-A pointer to a memory block that contains an array of [ID3D12Pageable](#residency) interface pointers for the objects.
+[in] A pointer to a memory block that contains an array of [ID3D12Pageable](#residency) interface pointers for the objects.
 
 Eligible objects are defined in [Residency ownership](#resident-objects).
 
@@ -4269,11 +4269,11 @@ Releases a [residency reference](#resident-objects). When the count reaches zero
 
 `NumObjects`
 
-The number of objects in the *ppObjects* array to evict from the device.
+[in] The number of objects in the *ppObjects* array to evict from the device.
 
 `ppObjects`
 
-A pointer to a memory block that contains an array of [ID3D12Pageable](#residency) interface pointers for the objects.
+[in] A pointer to a memory block that contains an array of [ID3D12Pageable](#residency) interface pointers for the objects.
 
 Eligible objects are defined in [Residency ownership](#resident-objects).
 
@@ -4316,27 +4316,27 @@ Asynchronously makes objects resident for the device.
 
 [`Flags`](#residency-flags)
 
-Controls whether the objects should be made resident if the application is over its memory budget.
+[in] Controls whether the objects should be made resident if the application is over its memory budget.
 
 `NumObjects`
 
-The number of objects in the *ppObjects* array to make resident for the device.
+[in] The number of objects in the *ppObjects* array to make resident for the device.
 
 `ppObjects`
 
-A pointer to a memory block; contains an array of [ID3D12Pageable](#residency) interface pointers for the objects.
+[in] A pointer to a memory block; contains an array of [ID3D12Pageable](#residency) interface pointers for the objects.
 
 Eligible objects are defined in [Residency ownership](#resident-objects).
 
 `pFenceToSignal`
 
-A pointer to the fence used to signal when the work is done.
+[in] A pointer to the fence used to signal when the work is done.
 
 The fence must be writable and support synchronization between queues and the CPU. The application can use a [non-monitored fence](execution.md#fence-flags) where supported, but not a [command list scoped fence](execution.md#command-list-scoped-fences) or a [protected session status fence](execution.md#status-fences).
 
 `FenceValueToSignal`
 
-An unsigned 64-bit value signaled to the fence when the work is done.
+[in] An unsigned 64-bit value signaled to the fence when the work is done.
 
 #### Return values
 
@@ -4416,15 +4416,15 @@ Changing the priority leaves the residency reference count and current residency
 
 `NumObjects`
 
-Specifies the number of objects in the `ppObjects` and `pPriorities` arrays.
+[in] Specifies the number of objects in the `ppObjects` and `pPriorities` arrays.
 
 `ppObjects`
 
-Specifies an array, of length `NumObjects`, containing references to `ID3D12Pageable` objects.
+[in] Specifies an array, of length `NumObjects`, containing references to `ID3D12Pageable` objects.
 
 `pPriorities`
 
-Specifies an array, of length `NumObjects`, of `D3D12_RESIDENCY_PRIORITY` values for the list of objects.
+[in] Specifies an array, of length `NumObjects`, of `D3D12_RESIDENCY_PRIORITY` values for the list of objects.
 
 #### Return values
 
@@ -4509,7 +4509,7 @@ Registers a trim notification callback on the device. The application can regist
 
 `pData`
 
-The application must supply a callback in `pfnCallback`. The runtime passes `pContext` to the callback unchanged. On success, the runtime writes a cookie in the range `[0, DWORD_MAX)` to `CallbackCookie`. On failure, it sets `CallbackCookie` to zero if `pData` is valid. Since zero is a valid cookie, use the return value to determine whether registration succeeded.
+[in, out] The application must supply a callback in `pfnCallback`. The runtime passes `pContext` to the callback unchanged. On success, the runtime writes a cookie in the range `[0, DWORD_MAX)` to `CallbackCookie`. On failure, it sets `CallbackCookie` to zero if `pData` is valid. Since zero is a valid cookie, use the return value to determine whether registration succeeded.
 
 #### Return values
 
@@ -4534,7 +4534,7 @@ Removes a trim notification callback from the device. After successful removal, 
 
 `CallbackCookie`
 
-The cookie that [`RegisterTrimNotificationCallback`](#api-id3d12device15-registertrimnotificationcallback) wrote to `CallbackCookie` on this device.
+[in] The cookie that [`RegisterTrimNotificationCallback`](#api-id3d12device15-registertrimnotificationcallback) wrote to `CallbackCookie` on this device.
 
 #### Return values
 
@@ -4609,7 +4609,7 @@ Maps a subresource for CPU access. Whether the application receives a pointer de
 
 `Subresource`
 
-Specifies the index number of the subresource.
+[in] Specifies the index number of the subresource.
 
 [`pReadRange`](#cpu-range)
 
@@ -4617,7 +4617,7 @@ Specifies the index number of the subresource.
 
 `ppData`
 
-A pointer to a memory block that receives a pointer to the resource data.
+[out, optional] A pointer to a memory block that receives a pointer to the resource data.
 
 A null pointer is valid and is useful to cache a CPU virtual address range for methods like [WriteToSubresource](#resource-write-to-subresource). When *ppData* is not NULL, the pointer returned is never offset by any values in *pReadRange*.
 
@@ -4665,7 +4665,7 @@ Releases a mapping reference for the specified subresource. The CPU address life
 
 `Subresource`
 
-Specifies the index of the subresource.
+[in] Specifies the index of the subresource.
 
 [`pWrittenRange`](#cpu-range)
 
@@ -4716,23 +4716,23 @@ The [common CPU copy requirements](#cpu-subresource-transfers) apply.
 
 `DstSubresource`
 
-The destination texture subresource.
+[in] The destination texture subresource.
 
 `pDstBox`
 
-Optional. The destination region, or null for the entire subresource.
+[in, optional] The destination region, or null for the entire subresource.
 
 `pSrcData`
 
-A pointer to the linear source data.
+[in] A pointer to the linear source data.
 
 `SrcRowPitch`
 
-The distance in bytes between successive rows.
+[in] The distance in bytes between successive rows.
 
 `SrcDepthPitch`
 
-The distance in bytes between successive depth slices.
+[in] The distance in bytes between successive depth slices.
 
 #### Return values
 
@@ -4763,23 +4763,23 @@ The [common CPU copy requirements](#cpu-subresource-transfers) apply.
 
 `pDstData`
 
-A pointer to the linear destination data.
+[out] A pointer to the linear destination data.
 
 `DstRowPitch`
 
-The distance in bytes between successive rows.
+[in] The distance in bytes between successive rows.
 
 `DstDepthPitch`
 
-The distance in bytes between successive depth slices.
+[in] The distance in bytes between successive depth slices.
 
 `SrcSubresource`
 
-The source texture subresource.
+[in] The source texture subresource.
 
 `pSrcBox`
 
-Optional. The source region, or null for the entire subresource.
+[in, optional] The source region, or null for the entire subresource.
 
 #### Return values
 
@@ -4857,19 +4857,19 @@ The application can omit any output independently. To query only the required bu
 
 [`pResourceDesc`](#resource-description)
 
-The resource description.
+[in] The resource description.
 
 `FirstSubresource`
 
-The index of the first [subresource](#subresources) to copy.
+[in] The index of the first [subresource](#subresources) to copy.
 
 `NumSubresources`
 
-The number of consecutive subresources to copy. A nonempty range must fit within the resource.
+[in] The number of consecutive subresources to copy. A nonempty range must fit within the resource.
 
 `BaseOffset`
 
-The byte offset the runtime adds to each subresource offset.
+[in] The byte offset the runtime adds to each subresource offset.
 
 `pLayouts`
 
@@ -4919,7 +4919,7 @@ Computes [copyable footprints](#copyable-footprints) for a resource described by
 
 [`pResourceDesc`](#extended-description)
 
-The extended resource description.
+[in] The extended resource description.
 
 The remaining parameters have the same meanings as in [`GetCopyableFootprints`](#get-copyable-footprints).
 

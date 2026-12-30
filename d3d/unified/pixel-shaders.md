@@ -1589,11 +1589,11 @@ Validation diagnoses invalid rate and combiner values. See [Combining contributi
 
 [`baseShadingRate`](#vrs-encodings)
 
-The application must specify a supported shading rate for the command list.
+[in] The application must specify a supported shading rate for the command list.
 
 [`combiners`](#d3d12_shading_rate_combiner)
 
-Optional. If non-NULL, `combiners` must point to exactly two valid combiner values (`D3D12_RS_SET_SHADING_RATE_COMBINER_COUNT`). NULL sets both to `PASSTHROUGH` rather than retaining the previous pair. The [SUM capability](#vrs-combiners) is independent of `AdditionalShadingRatesSupported`.
+[in, optional] If non-NULL, `combiners` must point to exactly two valid combiner values (`D3D12_RS_SET_SHADING_RATE_COMBINER_COUNT`). NULL sets both to `PASSTHROUGH` rather than retaining the previous pair. The [SUM capability](#vrs-combiners) is independent of `AdditionalShadingRatesSupported`.
 
 #### Return values
 
@@ -1628,7 +1628,7 @@ void RSSetShadingRateImage(
 
 [`shadingRateImage`](#vrs-image)
 
-If non-NULL, `shadingRateImage` must point to a resource that meets the image requirements. NULL contributes 1x1 everywhere.
+[in, optional] If non-NULL, `shadingRateImage` must point to a resource that meets the image requirements. NULL contributes 1x1 everywhere.
 
 #### Return values
 

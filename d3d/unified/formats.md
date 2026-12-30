@@ -1973,11 +1973,11 @@ typedef VOID ( APIENTRY* PFND3D12DDI_CHECKFORMATSUPPORT )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`Format`](#dxgi-format)
 
-Format for the capability query.
+[in] Format for the capability query.
 
 `pFormatSupport`
 
@@ -2054,19 +2054,19 @@ typedef VOID ( APIENTRY* PFND3D12DDI_CHECKMULTISAMPLEQUALITYLEVELS )(
 
 `hDevice`
 
-Driver device receiving the call.
+[in] Driver device receiving the call.
 
 [`Format`](#dxgi-format)
 
-Format for the capability query.
+[in] Format for the capability query.
 
 `SampleCount`
 
-Multisample count being queried.
+[in] Multisample count being queried.
 
 `Flags`
 
-`D3D12DDI_MULTISAMPLE_QUALITY_LEVEL_FLAG_TILED_RESOURCE` requests the tiled resource configuration.
+[in] `D3D12DDI_MULTISAMPLE_QUALITY_LEVEL_FLAG_TILED_RESOURCE` requests the tiled resource configuration.
 
 `pNumQualityLevels`
 

@@ -357,7 +357,7 @@ HRESULT CreateCommandSignature(
 
 `riid`
 
-The globally unique identifier (GUID) for the command signature interface. For example, `__uuidof(ID3D12CommandSignature)` gives the GUID of [`ID3D12CommandSignature`](#command-signatures).
+[in] The globally unique identifier (GUID) for the command signature interface. For example, `__uuidof(ID3D12CommandSignature)` gives the GUID of [`ID3D12CommandSignature`](#command-signatures).
 
 [`ppvCommandSignature`](#command-signatures)
 
@@ -400,27 +400,27 @@ When recording `ExecuteIndirect`, the runtime checks the buffer types, offset al
 
 [`pCommandSignature`](#command-signatures)
 
-Required command signature that defines the interpretation of every record, the final work type and the affected bind point.
+[in] Required command signature that defines the interpretation of every record, the final work type and the affected bind point.
 
 `MaxCommandCount`
 
-Maximum number of records, or the exact record count when there is no count buffer.
+[in] Maximum number of records, or the exact record count when there is no count buffer.
 
 `pArgumentBuffer`
 
-Required buffer resource containing the signature-defined records.
+[in] Required buffer resource containing the signature-defined records.
 
 `ArgumentBufferOffset`
 
-Byte offset to the first record. Must be four-byte aligned.
+[in] Byte offset to the first record. Must be four-byte aligned.
 
 `pCountBuffer`
 
-Optional buffer resource containing one 32-bit unsigned command count at `CountBufferOffset`. It may be the same resource as `pArgumentBuffer`.
+[in, optional] Buffer resource containing one 32-bit unsigned command count at `CountBufferOffset`. It may be the same resource as `pArgumentBuffer`.
 
 `CountBufferOffset`
 
-Byte offset to the four-byte count value. Must be four-byte aligned. Must be zero when `pCountBuffer` is null.
+[in] Byte offset to the four-byte count value. Must be four-byte aligned. Must be zero when `pCountBuffer` is null.
 
 ### Return values
 

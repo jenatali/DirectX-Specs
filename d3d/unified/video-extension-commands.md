@@ -543,15 +543,15 @@ Creates a video extension command.
 
 `pDesc`
 
-The [D3D12_VIDEO_EXTENSION_COMMAND_DESC](#d3d12-video-extension-command-desc) describing the command to be created.
+[in] The [D3D12_VIDEO_EXTENSION_COMMAND_DESC](#d3d12-video-extension-command-desc) describing the command to be created.
 
 `pCreationParameters`
 
-A pointer to the creation parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_CREATION](#d3d12-video-extension-command-parameter-stage).
+[in] A pointer to the creation parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_CREATION](#d3d12-video-extension-command-parameter-stage).
 
 `CreationParametersDataSizeInBytes`
 
-The size of the *pCreationParameters* parameter structure, in bytes.
+[in] The size of the *pCreationParameters* parameter structure, in bytes.
 
 `pProtectedResourceSession`
 
@@ -559,7 +559,7 @@ The size of the *pCreationParameters* parameter structure, in bytes.
 
 `riid`
 
-The globally unique identifier (GUID) for the [ID3D12VideoExtensionCommand](#extension-objects) interface.
+[in] The globally unique identifier (GUID) for the [ID3D12VideoExtensionCommand](#extension-objects) interface.
 
 `ppVideoExtensionCommand`
 
@@ -608,7 +608,7 @@ Gets the [ID3D12ProtectedResourceSession](resources.md#protected-resource-sessio
 
 `riid`
 
-The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` interface.
+[in] The globally unique identifier (GUID) for the `ID3D12ProtectedResourceSession` interface.
 
 `ppProtectedSession`
 
@@ -650,23 +650,23 @@ Video extension commands executed through this method must complete before this 
 
 `pExtensionCommand`
 
-Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to execute. The caller is responsible for maintaining object lifetime until command execution is complete.
+[in] Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to execute. The caller is responsible for maintaining object lifetime until command execution is complete.
 
 `pExecutionParameters`
 
-A pointer to the execution input parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:18:modified:revision -->D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_DEVICE_EXECUTE_INPUT<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:18:modified:revision --></ins>](#d3d12-video-extension-command-parameter-stage).
+[in] A pointer to the execution input parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:18:modified:revision -->D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_DEVICE_EXECUTE_INPUT<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:18:modified:revision --></ins>](#d3d12-video-extension-command-parameter-stage).
 
 `ExecutionParametersSizeInBytes`
 
-The size of the *pExecutionParameters* parameter structure, in bytes.
+[in] The size of the *pExecutionParameters* parameter structure, in bytes.
 
 `pOutputData`
 
-A pointer to the execution output parameters structure, which is defined by the command <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:19:authored:revision -->and matches the `DEVICE_EXECUTE_OUTPUT` parameter stage<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:19:authored:revision --></ins>.
+[out] A pointer to the execution output parameters structure, which is defined by the command <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:19:authored:revision -->and matches the `DEVICE_EXECUTE_OUTPUT` parameter stage<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:19:authored:revision --></ins>.
 
 `OutputDataSizeInBytes`
 
-<ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:20:modified:revision -->The size of the *pOutputData* output allocation<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:20:modified:revision --></ins>, in bytes.
+[in] <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:20:modified:revision -->The size of the *pOutputData* output allocation<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:20:modified:revision --></ins>, in bytes.
 
 #### Return values
 
@@ -733,15 +733,15 @@ Errors initializing the extension command are reported via debug layers and the 
 
 `pExtensionCommand`
 
-Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to initialize.
+[in] Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to initialize.
 
 `pInitializationParameters`
 
-A pointer to the <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:29:modified:revision -->initialization<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:29:modified:revision --></ins> parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_INITIALIZATION](#d3d12-video-extension-command-parameter-stage).
+[in] A pointer to the <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:29:modified:revision -->initialization<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:29:modified:revision --></ins> parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_INITIALIZATION](#d3d12-video-extension-command-parameter-stage).
 
 `InitializationParametersSizeInBytes`
 
-The size of the *pInitializationParameters* parameter structure, in bytes.
+[in] The size of the *pInitializationParameters* parameter structure, in bytes.
 
 #### Return values
 
@@ -771,15 +771,15 @@ Errors <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-
 
 `pExtensionCommand`
 
-Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to execute.
+[in] Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to execute.
 
 `pExecutionParameters`
 
-A pointer to the execution parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_EXECUTION](#d3d12-video-extension-command-parameter-stage).
+[in] A pointer to the execution parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_EXECUTION](#d3d12-video-extension-command-parameter-stage).
 
 `ExecutionParametersSizeInBytes`
 
-The size of the *pExecutionParameters* parameter structure, in bytes.
+[in] The size of the *pExecutionParameters* parameter structure, in bytes.
 
 #### Return values
 
@@ -809,15 +809,15 @@ Errors initializing the extension command are reported via debug layers and the 
 
 `pExtensionCommand`
 
-Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to initialize.
+[in] Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to initialize.
 
 `pInitializationParameters`
 
-A pointer to the <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:30:modified:revision -->initialization<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:30:modified:revision --></ins> parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_INITIALIZATION](#d3d12-video-extension-command-parameter-stage).
+[in] A pointer to the <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:30:modified:revision -->initialization<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:30:modified:revision --></ins> parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_INITIALIZATION](#d3d12-video-extension-command-parameter-stage).
 
 `InitializationParametersSizeInBytes`
 
-The size of the *pInitializationParameters* parameter structure, in bytes.
+[in] The size of the *pInitializationParameters* parameter structure, in bytes.
 
 #### Return values
 
@@ -847,15 +847,15 @@ Errors <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-
 
 `pExtensionCommand`
 
-Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to execute.
+[in] Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to execute.
 
 `pExecutionParameters`
 
-A pointer to the execution parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_EXECUTION](#d3d12-video-extension-command-parameter-stage).
+[in] A pointer to the execution parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_EXECUTION](#d3d12-video-extension-command-parameter-stage).
 
 `ExecutionParametersSizeInBytes`
 
-The size of the *pExecutionParameters* parameter structure, in bytes.
+[in] The size of the *pExecutionParameters* parameter structure, in bytes.
 
 #### Return values
 
@@ -885,15 +885,15 @@ Errors initializing the extension command are reported via debug layers and the 
 
 `pExtensionCommand`
 
-Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to initialize.
+[in] Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to initialize.
 
 `pInitializationParameters`
 
-A pointer to the <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:31:modified:revision -->initialization<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:31:modified:revision --></ins> parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_INITIALIZATION](#d3d12-video-extension-command-parameter-stage).
+[in] A pointer to the <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-20261218:31:modified:revision -->initialization<!-- d3d12-review-inline:end:video-extension-commands:destination-20261218:31:modified:revision --></ins> parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_INITIALIZATION](#d3d12-video-extension-command-parameter-stage).
 
 `InitializationParametersSizeInBytes`
 
-The size of the *pInitializationParameters* parameter structure, in bytes.
+[in] The size of the *pInitializationParameters* parameter structure, in bytes.
 
 #### Return values
 
@@ -923,15 +923,15 @@ Errors <ins><!-- d3d12-review-inline:begin:video-extension-commands:destination-
 
 `pExtensionCommand`
 
-Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to execute.
+[in] Pointer to an [ID3D12VideoExtensionCommand](#extension-objects) representing the video extension command to execute.
 
 `pExecutionParameters`
 
-A pointer to the execution parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_EXECUTION](#d3d12-video-extension-command-parameter-stage).
+[in] A pointer to the execution parameters structure, which is defined by the command. The parameters structure must match the parameters enumerated by a call to [ID3D12VideoDevice::CheckFeatureSupport](video.md#video-check-feature-support) with the feature value of [D3D12_FEATURE_VIDEO_EXTENSION_COMMAND_PARAMETERS](#d3d12-feature-data-video-extension-command-parameters) and a parameter stage value of [D3D12_VIDEO_EXTENSION_COMMAND_PARAMETER_STAGE_EXECUTION](#d3d12-video-extension-command-parameter-stage).
 
 `ExecutionParametersSizeInBytes`
 
-The size of the *pExecutionParameters* parameter structure, in bytes.
+[in] The size of the *pExecutionParameters* parameter structure, in bytes.
 
 #### Return values
 
@@ -1465,11 +1465,11 @@ Handle to the `D3D12DDI_HPROTECTEDRESOURCESESSION_0030`.
 
 `hDrvDevice`
 
-Handle for the D3D12 device.
+[in] Handle for the D3D12 device.
 
 `pArgs`
 
-Pointer to a [D3D12DDIARG_CREATE_VIDEO_EXTENSION_COMMAND_0063](#d3d12ddiarg-create-video-extension-command-0063) structure.
+[in] Pointer to a [D3D12DDIARG_CREATE_VIDEO_EXTENSION_COMMAND_0063](#d3d12ddiarg-create-video-extension-command-0063) structure.
 
 #### PFND3D12DDI_CREATEVIDEOEXTENSIONCOMMAND_0063
 
@@ -1479,15 +1479,15 @@ Creates a video extension command. All significant internal resource allocations
 
 `hDrvDevice`
 
-Handle for the D3D12 device.
+[in] Handle for the D3D12 device.
 
 `pArgs`
 
-Pointer to a [D3D12DDIARG_CREATE_VIDEO_EXTENSION_COMMAND_0063](#d3d12ddiarg-create-video-extension-command-0063) structure that contains arguments.
+[in] Pointer to a [D3D12DDIARG_CREATE_VIDEO_EXTENSION_COMMAND_0063](#d3d12ddiarg-create-video-extension-command-0063) structure that contains arguments.
 
 `hDrvVideoExtensionCommand`
 
-A handle to a video extension command `D3D12DDI_HVIDEOEXTENSIONCOMMAND_0063`.
+[in] A handle to a video extension command `D3D12DDI_HVIDEOEXTENSIONCOMMAND_0063`.
 
 #### PFND3D12DDI_DESTROYVIDEOEXTENSIONCOMMAND_0063
 
@@ -1497,11 +1497,11 @@ Destroys the video extension command.
 
 `hDrvDevice`
 
-Handle for the D3D12 device.
+[in] Handle for the D3D12 device.
 
 `hDrvVideoExtensionCommand`
 
-Handle to the `D3D12DDI_HVIDEOEXTENSIONCOMMAND_0063` to be destroyed.
+[in] Handle to the `D3D12DDI_HVIDEOEXTENSIONCOMMAND_0063` to be destroyed.
 
 ##### Return values
 

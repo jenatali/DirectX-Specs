@@ -356,7 +356,7 @@ Creates an instance of the specified meta command.
 
 `riid`
 
-A reference to the globally unique identifier (GUID) of the interface that you wish to be returned in `ppMetaCommand`. This is expected to be the GUID of [`ID3D12MetaCommand`](#meta-commands).
+[in] A reference to the globally unique identifier (GUID) of the interface that you wish to be returned in `ppMetaCommand`. This is expected to be the GUID of [`ID3D12MetaCommand`](#meta-commands).
 
 `ppMetaCommand`
 

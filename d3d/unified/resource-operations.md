@@ -176,23 +176,23 @@ Both resources must be buffers. `SrcOffset` and `DstOffset` are byte offsets. Ea
 
 [`pDstBuffer`](resources.md#resource-storage)
 
-Specifies the destination [ID3D12Resource](resources.md#resource-storage).
+[in] Specifies the destination [ID3D12Resource](resources.md#resource-storage).
 
 `DstOffset`
 
-Specifies a UINT64 offset (in bytes) into the destination resource.
+[in] Specifies a UINT64 offset (in bytes) into the destination resource.
 
 [`pSrcBuffer`](resources.md#resource-storage)
 
-Specifies the source [ID3D12Resource](resources.md#resource-storage).
+[in] Specifies the source [ID3D12Resource](resources.md#resource-storage).
 
 `SrcOffset`
 
-Specifies a UINT64 offset (in bytes) into the source resource, to start the copy from.
+[in] Specifies a UINT64 offset (in bytes) into the source resource, to start the copy from.
 
 `NumBytes`
 
-Specifies the number of bytes to copy.
+[in] Specifies the number of bytes to copy.
 
 #### Return values
 
@@ -554,27 +554,27 @@ A 2D source box uses `front = 0`, `back = 1`. A 1D box also uses `top = 0`, `bot
 
 [`pDst`](#d3d12-texture-copy-location)
 
-Specifies the destination [D3D12_TEXTURE_COPY_LOCATION](#d3d12-texture-copy-location). The destination requires [copy destination access](synchronization.md#resource-operation-barriers), which is `D3D12_RESOURCE_STATE_COPY_DEST` in the legacy state model.
+[in] Specifies the destination [D3D12_TEXTURE_COPY_LOCATION](#d3d12-texture-copy-location). The destination requires [copy destination access](synchronization.md#resource-operation-barriers), which is `D3D12_RESOURCE_STATE_COPY_DEST` in the legacy state model.
 
 `DstX`
 
-The x-coordinate of the upper left corner of the destination region.
+[in] The x-coordinate of the upper left corner of the destination region.
 
 `DstY`
 
-The y-coordinate of the upper left corner of the destination region. For a 1D subresource, this must be zero.
+[in] The y-coordinate of the upper left corner of the destination region. For a 1D subresource, this must be zero.
 
 `DstZ`
 
-The z-coordinate of the upper left corner of the destination region. For a 1D or 2D subresource, this must be zero.
+[in] The z-coordinate of the upper left corner of the destination region. For a 1D or 2D subresource, this must be zero.
 
 [`pSrc`](#d3d12-texture-copy-location)
 
-Specifies the source [D3D12_TEXTURE_COPY_LOCATION](#d3d12-texture-copy-location). The source requires [copy source access](synchronization.md#resource-operation-barriers), which is `D3D12_RESOURCE_STATE_COPY_SOURCE` in the legacy state model.
+[in] Specifies the source [D3D12_TEXTURE_COPY_LOCATION](#d3d12-texture-copy-location). The source requires [copy source access](synchronization.md#resource-operation-barriers), which is `D3D12_RESOURCE_STATE_COPY_SOURCE` in the legacy state model.
 
 [`pSrcBox`](#d3d12-box)
 
-Specifies an optional D3D12\_BOX that sets the size of the source texture to copy.
+[in, optional] Specifies an optional D3D12\_BOX that sets the size of the source texture to copy.
 
 #### Return values
 
@@ -828,7 +828,7 @@ The debug layer checks for conflicts between entries in `pCopyDescs`. For textur
 
 `NumCopyDescs`
 
-Number of `D3D12_TEXTURE_COPY_DESC` elements pointed to by `pCopyDescs`.
+[in] Number of `D3D12_TEXTURE_COPY_DESC` elements pointed to by `pCopyDescs`.
 
 [`pCopyDescs`](#d3d12_texture_copy_desc)
 
@@ -873,11 +873,11 @@ See [counter interactions](#counter-interactions) for copies of UAV data and cou
 
 `pDstResource`
 
-A pointer to the [ID3D12Resource](resources.md#resource-storage) interface that represents the destination resource.
+[in] A pointer to the [ID3D12Resource](resources.md#resource-storage) interface that represents the destination resource.
 
 `pSrcResource`
 
-A pointer to the [ID3D12Resource](resources.md#resource-storage) interface that represents the source resource.
+[in] A pointer to the [ID3D12Resource](resources.md#resource-storage) interface that represents the source resource.
 
 #### Return values
 
@@ -1032,27 +1032,27 @@ On COPY command lists, the debug layer reports an invalid layout if the tiled re
 
 `pTiledResource`
 
-A pointer to a tiled resource.
+[in] A pointer to a tiled resource.
 
 [`pTileRegionStartCoordinate`](resources.md#d3d12-tiled-resource-coordinate)
 
-A pointer to a [D3D12_TILED_RESOURCE_COORDINATE](resources.md#d3d12-tiled-resource-coordinate) structure that describes the starting coordinates of the tiled resource.
+[in] A pointer to a [D3D12_TILED_RESOURCE_COORDINATE](resources.md#d3d12-tiled-resource-coordinate) structure that describes the starting coordinates of the tiled resource.
 
 [`pTileRegionSize`](resources.md#d3d12-tile-region-size)
 
-A pointer to a [D3D12_TILE_REGION_SIZE](resources.md#d3d12-tile-region-size) structure that describes the size of the tiled region.
+[in] A pointer to a [D3D12_TILE_REGION_SIZE](resources.md#d3d12-tile-region-size) structure that describes the size of the tiled region.
 
 `pBuffer`
 
-A pointer to an [ID3D12Resource](resources.md#resource-storage) that represents the linear buffer. Its permitted heap usage is defined by [heap types](resources.md#heap-types).
+[in] A pointer to an [ID3D12Resource](resources.md#resource-storage) that represents the linear buffer. Its permitted heap usage is defined by [heap types](resources.md#heap-types).
 
 `BufferStartOffsetInBytes`
 
-The offset in bytes into the buffer at *pBuffer* to start the operation.
+[in] The offset in bytes into the buffer at *pBuffer* to start the operation.
 
 [`Flags`](#d3d12-tile-copy-flags)
 
-Selects the [copy direction](#tile-copy-combinations).
+[in] Selects the [copy direction](#tile-copy-combinations).
 
 #### Return values
 
@@ -1121,7 +1121,7 @@ Copies tiles from a buffer to a tiled resource or vice versa asynchronously with
 
 [`Flags`](#d3d12-tile-copy-flags)
 
-Specify exactly one [copy direction](#tile-copy-combinations). `D3D12_TILE_COPY_FLAG_NO_HAZARD` is deprecated and has no effect on `CopyTilesAsync`.
+[in] Specify exactly one [copy direction](#tile-copy-combinations). `D3D12_TILE_COPY_FLAG_NO_HAZARD` is deprecated and has no effect on `CopyTilesAsync`.
 
 #### Return values
 
@@ -1218,31 +1218,31 @@ Atomically copies a primary data element of type UINT from one resource to anoth
 
 `pDstBuffer`
 
-The resource that the UINT primary data element is copied into.
+[in] The resource that the UINT primary data element is copied into.
 
 `DstOffset`
 
-An offset into the destination resource buffer that specifies where the primary data element is copied into, in bytes. This offset combined with the base address of the resource buffer must result in a memory address that's naturally aligned for UINT values.
+[in] An offset into the destination resource buffer that specifies where the primary data element is copied into, in bytes. This offset combined with the base address of the resource buffer must result in a memory address that's naturally aligned for UINT values.
 
 `pSrcBuffer`
 
-The resource that the UINT primary data element is copied from. This data is typically an address, index, or other handle that shader code can use to locate the most-recent version of latency-sensitive information.
+[in] The resource that the UINT primary data element is copied from. This data is typically an address, index, or other handle that shader code can use to locate the most-recent version of latency-sensitive information.
 
 `SrcOffset`
 
-An offset into the source resource buffer that specifies where the primary data element is copied from, in bytes. This offset combined with the base address of the resource buffer must result in a memory address that's naturally aligned for UINT values.
+[in] An offset into the source resource buffer that specifies where the primary data element is copied from, in bytes. This offset combined with the base address of the resource buffer must result in a memory address that's naturally aligned for UINT values.
 
 `Dependencies`
 
-The number of dependent resources.
+[in] The number of dependent resources.
 
 `ppDependentResources`
 
-An array of resources that contain the dependent elements of the data payload.
+[in] An array of resources that contain the dependent elements of the data payload.
 
 [`pDependentSubresourceRanges`](#d3d12-subresource-range-uint64)
 
-An array of subresource ranges that specify the dependent elements of the data payload. These elements are completely updated before the primary data element is itself atomically copied. This ensures that the entire operation is logically atomic; that is, the primary data element never refers to an incomplete data payload.
+[in] An array of subresource ranges that specify the dependent elements of the data payload. These elements are completely updated before the primary data element is itself atomically copied. This ensures that the entire operation is logically atomic; that is, the primary data element never refers to an incomplete data payload.
 
 #### Return values
 
@@ -1266,31 +1266,31 @@ Atomically copies a primary data element of type UINT64 from one resource to ano
 
 `pDstBuffer`
 
-The resource that the UINT64 primary data element is copied into.
+[in] The resource that the UINT64 primary data element is copied into.
 
 `DstOffset`
 
-An offset into the destination resource buffer that specifies where the primary data element is copied into, in bytes. This offset combined with the base address of the resource buffer must result in a memory address that's naturally aligned for UINT64 values.
+[in] An offset into the destination resource buffer that specifies where the primary data element is copied into, in bytes. This offset combined with the base address of the resource buffer must result in a memory address that's naturally aligned for UINT64 values.
 
 `pSrcBuffer`
 
-The resource that the UINT64 primary data element is copied from. This data is typically an address, index, or other handle that shader code can use to locate the most-recent version of latency-sensitive information.
+[in] The resource that the UINT64 primary data element is copied from. This data is typically an address, index, or other handle that shader code can use to locate the most-recent version of latency-sensitive information.
 
 `SrcOffset`
 
-An offset into the source resource buffer that specifies where the primary data element is copied from, in bytes. This offset combined with the base address of the resource buffer must result in a memory address that's naturally aligned for UINT64 values.
+[in] An offset into the source resource buffer that specifies where the primary data element is copied from, in bytes. This offset combined with the base address of the resource buffer must result in a memory address that's naturally aligned for UINT64 values.
 
 `Dependencies`
 
-The number of dependent resources.
+[in] The number of dependent resources.
 
 `ppDependentResources`
 
-An array of resources that contain the dependent elements of the data payload.
+[in] An array of resources that contain the dependent elements of the data payload.
 
 [`pDependentSubresourceRanges`](#d3d12-subresource-range-uint64)
 
-An array of subresource ranges that specify the dependent elements of the data payload. These elements are completely updated before the primary data element is itself atomically copied. This ensures that the entire operation is logically atomic; that is, the primary data element never refers to an incomplete data payload.
+[in] An array of subresource ranges that specify the dependent elements of the data payload. These elements are completely updated before the primary data element is itself atomically copied. This ensures that the entire operation is logically atomic; that is, the primary data element never refers to an incomplete data payload.
 
 #### Return values
 
@@ -1389,15 +1389,15 @@ Writes a number of 32-bit immediate values to the specified buffer locations dir
 
 `Count`
 
-The number of entries in the `pParams` and optional `pModes` arrays.
+[in] The number of entries in the `pParams` and optional `pModes` arrays.
 
 `pParams`
 
-The address of an array containing a number of [D3D12_WRITEBUFFERIMMEDIATE_PARAMETER](#writebufferimmediate-contract) structures equal to `Count`.
+[in] The address of an array containing a number of [D3D12_WRITEBUFFERIMMEDIATE_PARAMETER](#writebufferimmediate-contract) structures equal to `Count`.
 
 `pModes`
 
-The address of an array containing a number of  [D3D12_WRITEBUFFERIMMEDIATE_MODE](#writebufferimmediate-modes) elements equal to `Count`. The default value is `null`; passing `null` causes the system to write all immediate values using `D3D12_WRITEBUFFERIMMEDIATE_MODE_DEFAULT`.
+[in, optional] The address of an array containing a number of  [D3D12_WRITEBUFFERIMMEDIATE_MODE](#writebufferimmediate-modes) elements equal to `Count`. The default value is `null`; passing `null` causes the system to write all immediate values using `D3D12_WRITEBUFFERIMMEDIATE_MODE_DEFAULT`.
 
 #### Return values
 
@@ -1425,15 +1425,15 @@ Writes a number of 32-bit immediate values to the specified buffer locations dir
 
 `Count`
 
-The number of elements in the *pParams* and *pModes* arrays.
+[in] The number of elements in the *pParams* and *pModes* arrays.
 
 `pParams`
 
-The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_PARAMETER](#writebufferimmediate-contract) structures of size *Count*.
+[in] The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_PARAMETER](#writebufferimmediate-contract) structures of size *Count*.
 
 `pModes`
 
-The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_MODE](#writebufferimmediate-modes) elements of size *Count*. The default value is `null`. Passing `null` causes the system to write all immediate values using **D3D12_WRITEBUFFERIMMEDIATE_MODE_DEFAULT**.
+[in, optional] The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_MODE](#writebufferimmediate-modes) elements of size *Count*. The default value is `null`. Passing `null` causes the system to write all immediate values using **D3D12_WRITEBUFFERIMMEDIATE_MODE_DEFAULT**.
 
 #### Return values
 
@@ -1461,15 +1461,15 @@ Writes a number of 32-bit immediate values to the specified buffer locations dir
 
 `Count`
 
-The number of elements in the *pParams* and *pModes* arrays.
+[in] The number of elements in the *pParams* and *pModes* arrays.
 
 `pParams`
 
-The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_PARAMETER](#writebufferimmediate-contract) structures of size *Count*.
+[in] The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_PARAMETER](#writebufferimmediate-contract) structures of size *Count*.
 
 `pModes`
 
-The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_MODE](#writebufferimmediate-modes) elements of size *Count*. The default value is `null`. Passing `null` causes the system to write all immediate values using **D3D12_WRITEBUFFERIMMEDIATE_MODE_DEFAULT**.
+[in, optional] The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_MODE](#writebufferimmediate-modes) elements of size *Count*. The default value is `null`. Passing `null` causes the system to write all immediate values using **D3D12_WRITEBUFFERIMMEDIATE_MODE_DEFAULT**.
 
 #### Return values
 
@@ -1497,15 +1497,15 @@ Writes a number of 32-bit immediate values to the specified buffer locations dir
 
 `Count`
 
-The number of elements in the *pParams* and *pModes* arrays.
+[in] The number of elements in the *pParams* and *pModes* arrays.
 
 `pParams`
 
-The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_PARAMETER](#writebufferimmediate-contract) structures of size *Count*.
+[in] The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_PARAMETER](#writebufferimmediate-contract) structures of size *Count*.
 
 `pModes`
 
-The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_MODE](#writebufferimmediate-modes) elements of size *Count*. The default value is `null`. Passing `null` causes the system to write all immediate values using **D3D12_WRITEBUFFERIMMEDIATE_MODE_DEFAULT**.
+[in, optional] The address of an array of [D3D12_WRITEBUFFERIMMEDIATE_MODE](#writebufferimmediate-modes) elements of size *Count*. The default value is `null`. Passing `null` causes the system to write all immediate values using **D3D12_WRITEBUFFERIMMEDIATE_MODE_DEFAULT**.
 
 #### Return values
 
@@ -1555,23 +1555,23 @@ void ResolveSubresource(
 
 `pDstResource`
 
-Destination resource. Must be created on a [D3D12_HEAP_TYPE_DEFAULT](resources.md#d3d12-heap-type) heap and be single-sampled. See [ID3D12Resource](resources.md#resource-storage).
+[in] Destination resource. Must be created on a [D3D12_HEAP_TYPE_DEFAULT](resources.md#d3d12-heap-type) heap and be single-sampled. See [ID3D12Resource](resources.md#resource-storage).
 
 `DstSubresource`
 
-A zero-based index that identifies the destination subresource. Use [D3D12CalcSubresource](resources.md#subresources) to calculate the index.
+[in] A zero-based index that identifies the destination subresource. Use [D3D12CalcSubresource](resources.md#subresources) to calculate the index.
 
 `pSrcResource`
 
-Source resource. Must be multisampled.
+[in] Source resource. Must be multisampled.
 
 `SrcSubresource`
 
-A valid zero-based subresource index in `pSrcResource`.
+[in] A valid zero-based subresource index in `pSrcResource`.
 
 `Format`
 
-The [format](formats.md#dxgi-format) must support multisample resolve and meet the [format requirements](#resolve-format-compatibility) for both resources.
+[in] The [format](formats.md#dxgi-format) must support multisample resolve and meet the [format requirements](#resolve-format-compatibility) for both resources.
 
 #### Return values
 
@@ -1676,39 +1676,39 @@ void ResolveSubresourceRegion(
 
 `pDstResource`
 
-The destination resource. For an ordinary multisample resolve it must be single-sampled and created on a `D3D12_HEAP_TYPE_DEFAULT` heap. For `DECOMPRESS`, its sample count must match the source. See [compatible transcode resources](#feedback-transcoding) for the feedback modes.
+[in] The destination resource. For an ordinary multisample resolve it must be single-sampled and created on a `D3D12_HEAP_TYPE_DEFAULT` heap. For `DECOMPRESS`, its sample count must match the source. See [compatible transcode resources](#feedback-transcoding) for the feedback modes.
 
 `DstSubresource`
 
-A zero-based index that identifies the destination subresource. See [subresource indexing](resources.md#subresources) and the [feedback indexing rules](#feedback-indices) for uses of `UINT_MAX`.
+[in] A zero-based index that identifies the destination subresource. See [subresource indexing](resources.md#subresources) and the [feedback indexing rules](#feedback-indices) for uses of `UINT_MAX`.
 
 `DstX`
 
-The X coordinate of the left-most edge of the destination region. The width of the destination region is the same as the width of the source rect.
+[in] The X coordinate of the left-most edge of the destination region. The width of the destination region is the same as the width of the source rect.
 
 `DstY`
 
-The Y coordinate of the top-most edge of the destination region. The height of the destination region is the same as the height of the source rect.
+[in] The Y coordinate of the top-most edge of the destination region. The height of the destination region is the same as the height of the source rect.
 
 `pSrcResource`
 
-The source resource. For `MIN`, `MAX` and `AVERAGE`, it must be multisampled. For `DECOMPRESS`, it can be single-sampled or multisampled. Sampler feedback decoding reads an opaque feedback map. Encoding reads its [decoded representation](#feedback-transcoding).
+[in] The source resource. For `MIN`, `MAX` and `AVERAGE`, it must be multisampled. For `DECOMPRESS`, it can be single-sampled or multisampled. Sampler feedback decoding reads an opaque feedback map. Encoding reads its [decoded representation](#feedback-transcoding).
 
 `SrcSubresource`
 
-A zero-based index that identifies the source subresource. This value can be `UINT_MAX` when [transcoding an entire sampler feedback resource](#feedback-indices) or decoding a MinMip feedback map. To decode a single slice of a MinMip array, set `SrcSubresource` to `UINT_MAX` and `DstSubresource` to the slice index.
+[in] A zero-based index that identifies the source subresource. This value can be `UINT_MAX` when [transcoding an entire sampler feedback resource](#feedback-indices) or decoding a MinMip feedback map. To decode a single slice of a MinMip array, set `SrcSubresource` to `UINT_MAX` and `DstSubresource` to the slice index.
 
 [`pSrcRect`](rasterization.md#d3d12-rect)
 
-Specifies the rectangular region of the source resource to be resolved. Passing `NULL` for *pSrcRect* specifies that the entire subresource is to be resolved. When [encoding or decoding sampler feedback](#feedback-indices), the application can specify a rectangle only for a single subresource of a MipRegionUsed map. For MinMip maps or whole-resource transcoding, pass `NULL`.
+[in, optional] Specifies the rectangular region of the source resource to be resolved. Passing `NULL` for *pSrcRect* specifies that the entire subresource is to be resolved. When [encoding or decoding sampler feedback](#feedback-indices), the application can specify a rectangle only for a single subresource of a MipRegionUsed map. For MinMip maps or whole-resource transcoding, pass `NULL`.
 
 `Format`
 
-A [DXGI_FORMAT](formats.md#dxgi-format) that specifies how the source and destination resource formats are consolidated. For feedback transcoding, specify `DXGI_FORMAT_R8_UINT`.
+[in] A [DXGI_FORMAT](formats.md#dxgi-format) that specifies how the source and destination resource formats are consolidated. For feedback transcoding, specify `DXGI_FORMAT_R8_UINT`.
 
 [`ResolveMode`](#d3d12-resolve-mode)
 
-Selects the operation to perform: multisample resolve, decompression, or sampler feedback encoding or decoding.
+[in] Selects the operation to perform: multisample resolve, decompression, or sampler feedback encoding or decoding.
 
 #### Return values
 
@@ -1990,19 +1990,19 @@ Sets the selected elements of the render target view to one color.
 
 [`RenderTargetView`](binding.md#descriptor-heaps)
 
-Specifies the CPU descriptor handle identifying the render target view to be cleared.
+[in] Specifies the CPU descriptor handle identifying the render target view to be cleared.
 
 `ColorRGBA`
 
-A 4-component array that represents the color to fill the render target with.
+[in] A 4-component array that represents the color to fill the render target with.
 
 `NumRects`
 
-The number of rectangles in the array that the *pRects* parameter specifies.
+[in] The number of rectangles in the array that the *pRects* parameter specifies.
 
 [`pRects`](rasterization.md#d3d12-rect)
 
-An array of **D3D12\_RECT** structures for the rectangles in the resource view to clear. See [rectangle selection](#clear-regions).
+[in] An array of **D3D12\_RECT** structures for the rectangles in the resource view to clear. See [rectangle selection](#clear-regions).
 
 #### Return values
 
@@ -2059,27 +2059,27 @@ Clears the depth-stencil resource.
 
 [`DepthStencilView`](binding.md#descriptor-heaps)
 
-Describes the CPU descriptor handle identifying the depth-stencil view to be cleared.
+[in] Describes the CPU descriptor handle identifying the depth-stencil view to be cleared.
 
 [`ClearFlags`](#d3d12-clear-flags)
 
-A combination of [D3D12_CLEAR_FLAGS](#d3d12-clear-flags) values that are combined by using a bitwise OR operation. The resulting value identifies the type of data to clear (depth buffer, stencil buffer, or both).
+[in] A combination of [D3D12_CLEAR_FLAGS](#d3d12-clear-flags) values that are combined by using a bitwise OR operation. The resulting value identifies the type of data to clear (depth buffer, stencil buffer, or both).
 
 `Depth`
 
-A value to clear the depth buffer with. This value will be clamped between 0 and 1.
+[in] A value to clear the depth buffer with. This value will be clamped between 0 and 1.
 
 `Stencil`
 
-A value to clear the stencil buffer with.
+[in] A value to clear the stencil buffer with.
 
 `NumRects`
 
-The number of rectangles in the array that the *pRects* parameter specifies.
+[in] The number of rectangles in the array that the *pRects* parameter specifies.
 
 [`pRects`](rasterization.md#d3d12-rect)
 
-An array of **D3D12\_RECT** structures for the rectangles in the resource view to clear. See [rectangle selection](#clear-regions).
+[in] An array of **D3D12\_RECT** structures for the rectangles in the resource view to clear. See [rectangle selection](#clear-regions).
 
 #### Return values
 
@@ -2159,27 +2159,27 @@ Clears the selected elements of the unordered access view using the supplied [in
 
 [`ViewGPUHandleInCurrentHeap`](binding.md#descriptor-heaps)
 
-A [D3D12_GPU_DESCRIPTOR_HANDLE](binding.md#descriptor-heaps) that references an initialized descriptor for the unordered access view (UAV) that is to be cleared. This descriptor must be in a shader-visible descriptor heap, which must be set on the command list via [SetDescriptorHeaps](binding.md#descriptor-heaps).
+[in] A [D3D12_GPU_DESCRIPTOR_HANDLE](binding.md#descriptor-heaps) that references an initialized descriptor for the unordered access view (UAV) that is to be cleared. This descriptor must be in a shader-visible descriptor heap, which must be set on the command list via [SetDescriptorHeaps](binding.md#descriptor-heaps).
 
 [`ViewCPUHandle`](binding.md#descriptor-heaps)
 
-A [D3D12_CPU_DESCRIPTOR_HANDLE](binding.md#descriptor-heaps) in a non-shader visible descriptor heap that references an initialized descriptor for the unordered access view (UAV) that is to be cleared.
+[in] A [D3D12_CPU_DESCRIPTOR_HANDLE](binding.md#descriptor-heaps) in a non-shader visible descriptor heap that references an initialized descriptor for the unordered access view (UAV) that is to be cleared.
 
 [`pResource`](resources.md#resource-storage)
 
-A pointer to the [ID3D12Resource](resources.md#resource-storage) interface that represents the unordered access view (UAV) resource to clear.
+[in] A pointer to the [ID3D12Resource](resources.md#resource-storage) interface that represents the unordered access view (UAV) resource to clear.
 
 `Values`
 
-A 4-component array containing the values to fill the unordered access view resource with.
+[in] A 4-component array containing the values to fill the unordered access view resource with.
 
 `NumRects`
 
-The number of rectangles in the array that the *pRects* parameter specifies.
+[in] The number of rectangles in the array that the *pRects* parameter specifies.
 
 [`pRects`](rasterization.md#d3d12-rect)
 
-An array of **D3D12\_RECT** structures for the rectangles in the resource view to clear. See [rectangle selection](#clear-regions).
+[in] An array of **D3D12\_RECT** structures for the rectangles in the resource view to clear. See [rectangle selection](#clear-regions).
 
 #### Return values
 
@@ -2210,29 +2210,29 @@ Sets the selected elements of the unordered access view to the specified floatin
 
 [`ViewGPUHandleInCurrentHeap`](binding.md#descriptor-heaps)
 
-A [D3D12_GPU_DESCRIPTOR_HANDLE](binding.md#descriptor-heaps) that references an initialized descriptor for the unordered access view (UAV) that is to be cleared. This descriptor must be in a shader-visible descriptor heap, which must be set on the command list via [SetDescriptorHeaps](binding.md#descriptor-heaps).
+[in] A [D3D12_GPU_DESCRIPTOR_HANDLE](binding.md#descriptor-heaps) that references an initialized descriptor for the unordered access view (UAV) that is to be cleared. This descriptor must be in a shader-visible descriptor heap, which must be set on the command list via [SetDescriptorHeaps](binding.md#descriptor-heaps).
 
 [`ViewCPUHandle`](binding.md#descriptor-heaps)
 
-A [D3D12_CPU_DESCRIPTOR_HANDLE](binding.md#descriptor-heaps) in a non-shader visible descriptor heap that references an initialized descriptor for the unordered access view (UAV) that is to be cleared.
+[in] A [D3D12_CPU_DESCRIPTOR_HANDLE](binding.md#descriptor-heaps) in a non-shader visible descriptor heap that references an initialized descriptor for the unordered access view (UAV) that is to be cleared.
 
 [`pResource`](resources.md#resource-storage)
 
-A pointer to the [ID3D12Resource](resources.md#resource-storage) interface that represents the unordered access view (UAV) resource to clear.
+[in] A pointer to the [ID3D12Resource](resources.md#resource-storage) interface that represents the unordered access view (UAV) resource to clear.
 
 `Values`
 
-A 4-component array containing the values to fill the unordered access view resource with.
+[in] A 4-component array containing the values to fill the unordered access view resource with.
 
 If you want to clear the UAV to a specific bit pattern, consider using [ID3D12GraphicsCommandList::ClearUnorderedAccessViewUint](#clearunorderedaccessviewuint).
 
 `NumRects`
 
-The number of rectangles in the array that the *pRects* parameter specifies.
+[in] The number of rectangles in the array that the *pRects* parameter specifies.
 
 [`pRects`](rasterization.md#d3d12-rect)
 
-An array of **D3D12\_RECT** structures for the rectangles in the resource view to clear. See [rectangle selection](#clear-regions).
+[in] An array of **D3D12\_RECT** structures for the rectangles in the resource view to clear. See [rectangle selection](#clear-regions).
 
 #### Return values
 
@@ -2747,11 +2747,11 @@ Discard does not request a fill with zero or the optimized clear value. Contents
 
 [`pResource`](resources.md#resource-storage)
 
-A pointer to the [ID3D12Resource](resources.md#resource-storage) interface for the resource to discard.
+[in] A pointer to the [ID3D12Resource](resources.md#resource-storage) interface for the resource to discard.
 
 [`pRegion`](#d3d12-discard-region)
 
-A null `pRegion` selects the whole resource. Otherwise, [`D3D12_DISCARD_REGION`](#d3d12-discard-region) selects the regions to discard.
+[in, optional] A null `pRegion` selects the whole resource. Otherwise, [`D3D12_DISCARD_REGION`](#d3d12-discard-region) selects the regions to discard.
 
 #### Return values
 
@@ -2796,11 +2796,11 @@ Indicates that the current contents of a resource can be discarded.  The current
 
 [`pResource`](resources.md#resource-storage)
 
-Identifies the resource.
+[in] Identifies the resource.
 
 [`pRegion`](#d3d12-discard-region)
 
-Optional. A null pointer selects the whole resource.
+[in, optional] A null pointer selects the whole resource.
 
 #### Return values
 
@@ -2827,11 +2827,11 @@ Indicates that the current contents of a resource can be discarded.  The current
 
 [`pResource`](resources.md#resource-storage)
 
-Identifies the resource.
+[in] Identifies the resource.
 
 [`pRegion`](#d3d12-discard-region)
 
-Optional. A null pointer selects the whole resource.
+[in, optional] A null pointer selects the whole resource.
 
 #### Return values
 
@@ -2858,11 +2858,11 @@ Indicates that the current contents of a resource can be discarded.  The current
 
 [`pResource`](resources.md#resource-storage)
 
-Identifies the resource.
+[in] Identifies the resource.
 
 [`pRegion`](#d3d12-discard-region)
 
-Optional. A null pointer selects the whole resource.
+[in, optional] A null pointer selects the whole resource.
 
 #### Return values
 

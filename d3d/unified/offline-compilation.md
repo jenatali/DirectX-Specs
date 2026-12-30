@@ -1535,7 +1535,7 @@ instead of `pGroupKey` and `GroupVersion`.
 
 `NumGroupKeys`
 
-The number of entries in each array. It must be at least one.
+[in] The number of entries in each array. It must be at least one.
 
 [`pDesc`](pipeline-state.md#streams)
 
@@ -1654,7 +1654,7 @@ instead of `pGroupKey` and `GroupVersion`.
 
 `NumGroupKeys`
 
-The number of entries in each array. It must be at least one.
+[in] The number of entries in each array. It must be at least one.
 
 [`pDesc`](state-objects.md#d3d12_state_object_desc)
 
@@ -1786,7 +1786,7 @@ instead of `pGroupKey` and `GroupVersion`.
 
 `NumGroupKeys`
 
-The number of entries in each array. It must be at least one.
+[in] The number of entries in each array. It must be at least one.
 
 [`pAddition`](state-objects.md#d3d12_state_object_desc)
 
@@ -1997,11 +1997,11 @@ An allocation callback to enable a single call to get size and buffer contents.
 
 `SizeInBytes`
 
- The size in bytes of the requested allocation.
+[in] The size in bytes of the requested allocation.
 
 `pContext`
 
-An application defined context pointer.
+[in, out, optional] An application defined context pointer.
 
 ##### Remarks
 
@@ -2034,11 +2034,11 @@ A callback function for retrieving one or more shader cache value keys for use w
 
 `pValueKey`
 
-A value key for a value that is part of the specified group.  The allocations backing these keys are de-allocated and should no longer be accessed once D3D12CompilerCacheSessionGroupValueKeysFunc returns.
+[in] A value key for a value that is part of the specified group.  The allocations backing these keys are de-allocated and should no longer be accessed once D3D12CompilerCacheSessionGroupValueKeysFunc returns.
 
 `pContext`
 
-An application defined context pointer.
+[in, out, optional] An application defined context pointer.
 
 ##### Remarks
 
@@ -2068,15 +2068,15 @@ See [FindGroupValues](#id3d12compilercachesession-findgroupvalues).
 
 `ValueKeyIndex`
 
-An index grouping the typed values for one value key within the filtered backing database query.  For example, if both OBJECT_CODE and METADATA are requested and stored for a value key in the same backing database, this function is called twice with ValueKeyIndex 0 before incrementing for the next set of values.
+[in] An index grouping the typed values for one value key within the filtered backing database query.  For example, if both OBJECT_CODE and METADATA are requested and stored for a value key in the same backing database, this function is called twice with ValueKeyIndex 0 before incrementing for the next set of values.
 
 `pTypedValue`
 
-Indicates a single value type and value for the callback.  See [D3D12_COMPILER_CACHE_TYPED_CONST_VALUE](#d3d12_compiler_cache_typed_const_value).
+[in] Indicates a single value type and value for the callback.  See [D3D12_COMPILER_CACHE_TYPED_CONST_VALUE](#d3d12_compiler_cache_typed_const_value).
 
 `pContext`
 
-An application defined context pointer.
+[in, out, optional] An application defined context pointer.
 
 ##### Remarks
 
@@ -2706,7 +2706,7 @@ When requesting the array, `*puEntries` is the capacity of `pSupportedPluginDDIV
 
 `hCompilerDDI`
 
-Compiler-plugin DDI object.
+[in] Compiler-plugin DDI object.
 
 `puEntries`
 
@@ -2734,15 +2734,15 @@ creation.
 
 `hCompilerDDI`
 
-The handle to the live plugin compiler DDI object.
+[in] The handle to the live plugin compiler DDI object.
 
 `PluginDDIVersion`
 
-The plugin DDI version selected from the list reported by the plugin during [PFND3D12DDI_COMPILER_GET_SUPPORTED_VERSIONS](#supported-versions).  This version number dictates which version of function tables and behaviors are used.
+[in] The plugin DDI version selected from the list reported by the plugin during [PFND3D12DDI_COMPILER_GET_SUPPORTED_VERSIONS](#supported-versions).  This version number dictates which version of function tables and behaviors are used.
 
 `UsermodeDDIVersion`
 
-The D3D12 runtime usermode DDI version associated with PluginDDIVersion.
+[in] The D3D12 runtime usermode DDI version associated with PluginDDIVersion.
 
 UsermodeDDIVersion is provided for clarity to indicate which version of concepts used by the D3D12 runtime are in use, such as PSO Descs, SO Descs, and some common caps.  This version may be relied upon when sharing implementation with the D3D12 Usermode Driver.  See [Compiler independence](#availability).
 
@@ -2767,19 +2767,19 @@ Request additional function tables from the compiler plugin.
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 `TableType`
 
-Determines the type of pTable.  See [D3D12DDI_COMPILER_TABLE_TYPE](#open).
+[in] Determines the type of pTable.  See [D3D12DDI_COMPILER_TABLE_TYPE](#open).
 
 `pTable`
 
-Buffer pointer that the plugin must copy the function table to.
+[out] Buffer pointer that the plugin must copy the function table to.
 
 `TableSize`
 
-The size in bytes of the pTable buffer.
+[in] The size in bytes of the pTable buffer.
 
 <a id="selection-ordering"></a>
 
@@ -2811,19 +2811,19 @@ Sets function tables that the driver uses to callback into the State Object Comp
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 `TableType`
 
-Determines the type of pTable.  See [D3D12DDI_COMPILER_CALLBACK_TABLE_TYPE](#callback-table-type).
+[in] Determines the type of pTable.  See [D3D12DDI_COMPILER_CALLBACK_TABLE_TYPE](#callback-table-type).
 
 `pTable`
 
-Buffer pointer that contains the State Object Compiler runtime callback table.
+[in] Buffer pointer that contains the State Object Compiler runtime callback table.
 
 `TableSize`
 
-The size in bytes of the pTable buffer.
+[in] The size in bytes of the pTable buffer.
 
 ##### Remarks
 
@@ -2841,7 +2841,7 @@ Destroys the compiler DDI object.  Any function tables retrieved from the DDI ar
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 <a id="descriptions"></a>
 
@@ -2992,15 +2992,15 @@ Retrieve a list of all adapter families supported by the plugin.
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 `AdapterFamilyIndex`
 
-The index of the adapter family to enumerate.
+[in] The index of the adapter family to enumerate.
 
 `pAdapterFamily`
 
-Describes the adapter family for the given AdapterFamilyIndex.  See [D3D12DDI_COMPILER_ADAPTER_FAMILY](#ddi-target-descriptions).
+[out] Describes the adapter family for the given AdapterFamilyIndex.  See [D3D12DDI_COMPILER_ADAPTER_FAMILY](#ddi-target-descriptions).
 
 ##### Remarks
 
@@ -3029,19 +3029,19 @@ Retrieve the list of [ABI versions](#adapter-family-abi-version) supported for a
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 `AdapterFamilyIndex`
 
-The index of the target adapter family.  See [D3D12DDI_COMPILER_ADAPTER_FAMILY](#ddi-target-descriptions) and [PFND3D12DDI_COMPILER_ENUMERATE_ADAPTER_FAMILIES](#family-enumeration).
+[in] The index of the target adapter family.  See [D3D12DDI_COMPILER_ADAPTER_FAMILY](#ddi-target-descriptions) and [PFND3D12DDI_COMPILER_ENUMERATE_ADAPTER_FAMILIES](#family-enumeration).
 
 `pNumABIVersions`
 
-On input, describes the capacity of pABIVersions in UINT64 elements.  `*pNumABIVersions` is zero when pABIVersions is nullptr.  This may be used to retrieve a partial list, see remarks.  On output, returns the number of ABI Versions for the adapter family.
+[in, out] On input, describes the capacity of pABIVersions in UINT64 elements.  `*pNumABIVersions` is zero when pABIVersions is nullptr.  This may be used to retrieve a partial list, see remarks.  On output, returns the number of ABI Versions for the adapter family.
 
 `pABIVersions`
 
-Receives the list of ABI Versions for the adapter family.  May be nullptr when performing a size check.
+[out, optional] Receives the list of ABI Versions for the adapter family.  May be nullptr when performing a size check.
 
 ##### Remarks
 
@@ -3075,15 +3075,15 @@ Describes the version of a compiler for an adapter family.
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 `AdapterFamilyIndex`
 
-The index specifies adapter family.  See [D3D12DDI_COMPILER_ADAPTER_FAMILY](#ddi-target-descriptions) and [PFND3D12DDI_COMPILER_ENUMERATE_ADAPTER_FAMILIES](#family-enumeration).
+[in] The index specifies adapter family.  See [D3D12DDI_COMPILER_ADAPTER_FAMILY](#ddi-target-descriptions) and [PFND3D12DDI_COMPILER_ENUMERATE_ADAPTER_FAMILIES](#family-enumeration).
 
 `pCompilerVersion`
 
-[Compiler version changes](#versioning-guidance) signify changes in code generation that potentially impact all applications for an adapter family.  See [D3D12DDI_VERSION_NUMBER](#d3d12ddi_version_number).
+[out] [Compiler version changes](#versioning-guidance) signify changes in code generation that potentially impact all applications for an adapter family.  See [D3D12DDI_VERSION_NUMBER](#d3d12ddi_version_number).
 
 ###### Remarks
 
@@ -3099,19 +3099,19 @@ Return the application profile version number.  An application profile is any ap
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 `pTarget`
 
-Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
+[in] Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
 
 `pApplicationDesc`
 
-Describes the target application and version.  See [D3D12DDI_APPLICATION_DESC](#d3d12ddi_application_desc).
+[in] Describes the target application and version.  See [D3D12DDI_APPLICATION_DESC](#d3d12ddi_application_desc).
 
 `pApplicationProfileVersion`
 
-Describes the version of the compiler profile that targets a specific application.  Applications are specified by application identifier and application version.  Compilers may revise this number to indicate application specific changes to compiler output.  See [D3D12DDI_VERSION_NUMBER](#d3d12ddi_version_number).
+[out] Describes the version of the compiler profile that targets a specific application.  Applications are specified by application identifier and application version.  Compilers may revise this number to indicate application specific changes to compiler output.  See [D3D12DDI_VERSION_NUMBER](#d3d12ddi_version_number).
 
 ###### Remarks
 
@@ -3143,19 +3143,19 @@ Returns capabilities for D3D12 DDI Caps.
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 `pTarget`
 
-Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
+[in] Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
 
 `pApplicationDesc`
 
-Describes the target application and version.  Not typically used, see Remarks.  See [D3D12DDI_APPLICATION_DESC](#d3d12ddi_application_desc).
+[in] Describes the target application and version.  Not typically used, see Remarks.  See [D3D12DDI_APPLICATION_DESC](#d3d12ddi_application_desc).
 
 `pCaps`
 
-Cap type, inputs and outputs.  See [D3D12DDICAPS_TYPE](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3d12umddi/ne-d3d12umddi-d3d12ddicaps_type)
+[in] Cap type, inputs and outputs.  See [D3D12DDICAPS_TYPE](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/d3d12umddi/ne-d3d12umddi-d3d12ddicaps_type)
 
 ###### Remarks
 
@@ -3190,19 +3190,19 @@ Check support for features that are optional on some formats.
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 `pTarget`
 
-Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
+[in] Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
 
 `Format`
 
-A [DXGI_FORMAT](formats.md#dxgi-format) value for the format to return info about.
+[in] A [DXGI_FORMAT](formats.md#dxgi-format) value for the format to return info about.
 
 `pFormatSupport`
 
-A D3D12DDI_FORMAT_SUPPORT bitfield for features that are optional on some formats.
+[out] A D3D12DDI_FORMAT_SUPPORT bitfield for features that are optional on some formats.
 
 ###### Remarks
 
@@ -3218,23 +3218,23 @@ Queries if the image quality level is supported for a given format and sample co
 
 `hCompilerDDI`
 
-The handle to the plugin compiler DDI object.
+[in] The handle to the plugin compiler DDI object.
 
 `pTarget`
 
-Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
+[in] Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
 
 `Format`
 
-A [DXGI_FORMAT](formats.md#dxgi-format) value for the format to check.
+[in] A [DXGI_FORMAT](formats.md#dxgi-format) value for the format to check.
 
 `SampleCount`
 
-The number of multi-samples per pixel to check.
+[in] The number of multi-samples per pixel to check.
 
 `QualityLevel`
 
-The quality level to check.
+[in] The quality level to check.
 
 ###### Remarks
 
@@ -3428,15 +3428,15 @@ Determine the size of the driver compiler object.
 
 `hCompilerDDI`
 
-Compiler-plugin DDI object.
+[in] Compiler-plugin DDI object.
 
 `pTarget`
 
-Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
+[in] Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
 
 `pApplicationDesc`
 
-Describes the target application and version.  See [D3D12DDI_APPLICATION_DESC](#d3d12ddi_application_desc).
+[in] Describes the target application and version.  See [D3D12DDI_APPLICATION_DESC](#d3d12ddi_application_desc).
 
 ##### Remarks
 
@@ -3452,23 +3452,23 @@ Create the driver compiler object.
 
 `hCompilerDDI`
 
-Compiler-plugin DDI object.
+[in] Compiler-plugin DDI object.
 
 `pTarget`
 
-Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
+[in] Contains the adapter family and ABI version.  See [D3D12DDI_COMPILER_TARGET](#ddi-target-descriptions).
 
 `pApplicationDesc`
 
-Describes the target application and version.  See [D3D12DDI_APPLICATION_DESC](#d3d12ddi_application_desc).
+[in] Describes the target application and version.  See [D3D12DDI_APPLICATION_DESC](#d3d12ddi_application_desc).
 
 `hCompiler`
 
-Handle for plugin compiler object.  Memory is allocated by the caller, and plugin places compiler object.
+[in] Handle for plugin compiler object.  Memory is allocated by the caller, and plugin places compiler object.
 
 `hRTCompiler`
 
-Compiler runtime handle.
+[in] Compiler runtime handle.
 
 ##### Remarks
 
@@ -3489,11 +3489,11 @@ Destroy the plugin object placed in the caller-provided private allocation. The 
 
 `hCompilerDDI`
 
-Compiler-plugin DDI object.
+[in] Compiler-plugin DDI object.
 
 `hCompiler`
 
-Handle for plugin compiler object.
+[in] Handle for plugin compiler object.
 
 <a id="compiler-ddi-operation-contract"></a>
 
@@ -3523,19 +3523,19 @@ Compile a graphics or compute pipeline state.
 
 `hCompiler`
 
-Handle for plugin compiler object.
+[in] Handle for plugin compiler object.
 
 `hrtCompilerCacheSession`
 
-The compiler cache session callback handle.  Used with cache operations to find/store values and set the values associated with the object being compiled.  See [Cache Session Callbacks](#d3d12ddi_compiler_cache_callbacks).
+[in] The compiler cache session callback handle.  Used with cache operations to find/store values and set the values associated with the object being compiled.  See [Cache Session Callbacks](#d3d12ddi_compiler_cache_callbacks).
 
 `ValueTypeFlags`
 
-Specify which value types must be stored before successful return.  See [D3D12DDI_COMPILER_VALUE_TYPE_FLAGS](#d3d12ddi_compiler_value_type_flags).
+[in] Specify which value types must be stored before successful return.  See [D3D12DDI_COMPILER_VALUE_TYPE_FLAGS](#d3d12ddi_compiler_value_type_flags).
 
 `pPipelineStateArg`
 
-Creation arguments for the pipeline state object to compile.
+[in] Creation arguments for the pipeline state object to compile.
 
 ##### Remarks
 
@@ -3551,11 +3551,11 @@ Calculate the size needed for compiler's state object implementation.
 
 `hCompiler`
 
-Handle for plugin compiler object.
+[in] Handle for plugin compiler object.
 
 `pCreateStateObject`
 
-Creation arguments for the state object.
+[in] Creation arguments for the state object.
 
 <a id="pfnd3d12ddi_compiler_compile_create_state_object"></a>
 
@@ -3565,23 +3565,23 @@ Creation arguments for the state object.
 
 `hCompiler`
 
-Handle for plugin compiler object.
+[in] Handle for plugin compiler object.
 
 `hrtCompilerCacheSession`
 
-The compiler cache session callback handle.  Used with cache operations to find/store values and set the values associated with the object being compiled.  See [Cache Session Callbacks](#d3d12ddi_compiler_cache_callbacks).
+[in] The compiler cache session callback handle.  Used with cache operations to find/store values and set the values associated with the object being compiled.  See [Cache Session Callbacks](#d3d12ddi_compiler_cache_callbacks).
 
 `ValueTypeFlags`
 
-Specify which value types must be stored before successful return.  See [D3D12DDI_COMPILER_VALUE_TYPE_FLAGS](#d3d12ddi_compiler_value_type_flags).
+[in] Specify which value types must be stored before successful return.  See [D3D12DDI_COMPILER_VALUE_TYPE_FLAGS](#d3d12ddi_compiler_value_type_flags).
 
 `pCreateStateObject`
 
-Creation arguments for the state object.
+[in] Creation arguments for the state object.
 
 `hStateObject`
 
-A handle pointing to the pre-allocated space for the compiler object.  Compiler places the object in this allocation and uses it to store state to support future calls to [PFND3D12DDI_COMPILER_COMPILE_ADD_TO_STATE_OBJECT](#pfnd3d12ddi_compiler_compile_add_to_state_object) calls.
+[in] A handle pointing to the pre-allocated space for the compiler object.  Compiler places the object in this allocation and uses it to store state to support future calls to [PFND3D12DDI_COMPILER_COMPILE_ADD_TO_STATE_OBJECT](#pfnd3d12ddi_compiler_compile_add_to_state_object) calls.
 
 ##### Remarks
 
@@ -3599,11 +3599,11 @@ Calculate the size needed for compiler's state object implementation when adding
 
 `hCompiler`
 
-Handle for plugin compiler object.
+[in] Handle for plugin compiler object.
 
 `pAddToStateObject`
 
-Creation arguments for the add operation.
+[in] Creation arguments for the add operation.
 
 The parent handle is carried in pAddToStateObject->StateObjectToGrowFrom.
 
@@ -3615,25 +3615,25 @@ The parent handle is carried in pAddToStateObject->StateObjectToGrowFrom.
 
 `hCompiler`
 
-Handle for plugin compiler object.
+[in] Handle for plugin compiler object.
 
 `hrtCompilerCacheSession`
 
-The compiler cache session callback handle.  Used with cache operations to find/store values and set the values associated with the object being compiled.  See [Cache Session Callbacks](#d3d12ddi_compiler_cache_callbacks).
+[in] The compiler cache session callback handle.  Used with cache operations to find/store values and set the values associated with the object being compiled.  See [Cache Session Callbacks](#d3d12ddi_compiler_cache_callbacks).
 
 `ValueTypeFlags`
 
-Specify which value types must be stored before successful return.  See [D3D12DDI_COMPILER_VALUE_TYPE_FLAGS](#d3d12ddi_compiler_value_type_flags).
+[in] Specify which value types must be stored before successful return.  See [D3D12DDI_COMPILER_VALUE_TYPE_FLAGS](#d3d12ddi_compiler_value_type_flags).
 
 `pAddToStateObject`
 
-Creation arguments for the add operation.
+[in] Creation arguments for the add operation.
 
 The parent handle is carried in pAddToStateObject->StateObjectToGrowFrom.
 
 `hStateObject`
 
-A handle pointing to the pre-allocated space for the compiler object.  Compiler places the object in this allocation and uses it to store state to support future AddToStateObject calls.
+[in] A handle pointing to the pre-allocated space for the compiler object.  Compiler places the object in this allocation and uses it to store state to support future AddToStateObject calls.
 
 ##### Remarks
 
@@ -3651,11 +3651,11 @@ Destroys the compiler state object placed in the caller-provided private allocat
 
 `hCompiler`
 
-Handle for plugin compiler object.
+[in] Handle for plugin compiler object.
 
 `hStateObject`
 
-The state object to destroy.
+[in] The state object to destroy.
 
 <a id="callback-dependencies"></a>
 
@@ -3819,27 +3819,27 @@ Find a previously stored value in the cache.
 
 `hrtCompilerCache`
 
-The compiler cache session  callback handle received during a compilation operation.
+[in] The compiler cache session  callback handle received during a compilation operation.
 
 `pValueKey`
 
-The unique identifier for the value.  See [D3D12DDI_COMPILER_CACHE_VALUE_KEY](#d3d12ddi_compiler_cache_value_key).
+[in] The unique identifier for the value.  See [D3D12DDI_COMPILER_CACHE_VALUE_KEY](#d3d12ddi_compiler_cache_value_key).
 
 `pValues`
 
-An array of typed values to retrieve the size or values of during the operation.  The array size is specified by NumValues.  See [D3D12DDI_COMPILER_CACHE_TYPED_VALUE](#d3d12ddi_compiler_cache_typed_value).
+[in, out] An array of typed values to retrieve the size or values of during the operation.  The array size is specified by NumValues.  See [D3D12DDI_COMPILER_CACHE_TYPED_VALUE](#d3d12ddi_compiler_cache_typed_value).
 
 `NumValues`
 
-The number of values in the pValues array.
+[in] The number of values in the pValues array.
 
 `pCallbackFunc`
 
-An optional callback function for allocating value buffers.  See Remarks.
+[in, optional] An optional callback function for allocating value buffers.  See Remarks.
 
 `pContext`
 
-A compiler plugin specified context pointer that is passed to the callback.  Use this to pass parameters to the allocation callback function.
+[in, out, optional] A compiler plugin specified context pointer that is passed to the callback.  Use this to pass parameters to the allocation callback function.
 
 ##### Remarks
 
@@ -3855,19 +3855,19 @@ Add a key/value pair to the compiler cache.
 
 `hrtCompilerCacheSession`
 
-The compiler cache session  callback handle received during a compilation operation.
+[in] The compiler cache session  callback handle received during a compilation operation.
 
 `pValueKey`
 
-The unique identifier for the value.  See [D3D12DDI_COMPILER_CACHE_VALUE_KEY](#d3d12ddi_compiler_cache_value_key).
+[in] The unique identifier for the value.  See [D3D12DDI_COMPILER_CACHE_VALUE_KEY](#d3d12ddi_compiler_cache_value_key).
 
 `pValues`
 
-An array of typed values to store.  The array size is specified by NumValues.  See [D3D12DDI_COMPILER_CACHE_TYPED_CONST_VALUE](#d3d12ddi_compiler_cache_typed_const_value).
+[in] An array of typed values to store.  The array size is specified by NumValues.  See [D3D12DDI_COMPILER_CACHE_TYPED_CONST_VALUE](#d3d12ddi_compiler_cache_typed_const_value).
 
 `NumValues`
 
-The number of values in the pValues array.
+[in] The number of values in the pValues array.
 
 ##### Remarks
 
@@ -3888,15 +3888,15 @@ A callback to set the list of value keys associated with an object.
 
 `hrtCompilerCacheSession`
 
-The compiler cache session  callback handle received during a compilation operation.
+[in] The compiler cache session  callback handle received during a compilation operation.
 
 `pValueKeys`
 
-The unique identifiers for the values.  See [D3D12DDI_COMPILER_CACHE_VALUE_KEY](#d3d12ddi_compiler_cache_value_key).
+[in] The unique identifiers for the values.  See [D3D12DDI_COMPILER_CACHE_VALUE_KEY](#d3d12ddi_compiler_cache_value_key).
 
 `NumValueKeys`
 
-The number of keys specified by pValueKeys.
+[in] The number of keys specified by pValueKeys.
 
 ##### Remarks
 
