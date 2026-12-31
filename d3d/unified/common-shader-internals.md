@@ -26,7 +26,7 @@ The absence of these program limits does not guarantee unbounded device executio
 
 Most shader operations are common to all stages. For some operations, availability depends on the operands.
 
-For example, all shader stages can fence UAV accesses with `DeviceMemoryBarrier()` or its DXBC equivalent, [`sync_uglobal`](dxbc.md#inst_SYNC). Starting with SM6.8, all stages can also use [`Barrier`](work-graphs.md#barrier) with `UAV_MEMORY` or an individual UAV. A UAV barrier does not guarantee progress by other invocations.
+For example, all shader stages can fence UAV accesses with [`DeviceMemoryBarrier()`](#barrier-mapping-from-earlier-intrinsics) or its DXBC equivalent, [`sync_uglobal`](dxbc.md#inst_SYNC). Starting with SM6.8, all stages can also use [`Barrier`](#barrier) with `UAV_MEMORY` or an individual UAV. A UAV barrier does not guarantee progress by other invocations.
 
 Only shaders with a visible thread group can fence thread group shared memory, synchronize group execution or request `GROUP_SCOPE` or `GROUP_SYNC`. The node record overload requires a node shader.
 
@@ -1115,6 +1115,128 @@ For a device whose maximum supported feature level is [CORE](devices-and-capabil
 Typed accesses use the resource dimension's element coordinates. Raw accesses use byte offsets. Structured accesses use a structure index and byte offset within the structure. See [DXBC alignment](memory-model.md#shared-memory-alignment) and [resource/shared memory access bounds](memory-model.md#shared-memory-bounds) for their distinct invalid and out-of-bounds cases. DXIL raw buffer and native 16-bit access alignment depends on the operation and type rather than a universal four-byte rule. [Typed UAV load support](formats.md#typed-uav-loads) depends on the device and format, separately from ordinary SRV texture loads.
 
 See [multisampled texture UAVs](binding.md#multisampled-texture-uavs).
+
+<a id="barrier"></a>
+
+## Barrier
+
+SM6.8 introduces `Barrier` overloads for memory types, individual UAVs and node records. The first two are available in all shader stages subject to the [flag restrictions](#barrier-rules). Only node shaders can use the node record overload. `Barrier` can express the operations of the [earlier barrier intrinsics](#barrier-mapping-from-earlier-intrinsics), which remain available.
+
+`Barrier()` takes flags to control its behavior and is extensible.  The flags selections must be static / resolvable at compile time.
+
+In the context of work graphs, `Barrier()` helps by enabling a memory barrier on input and/or output record memory specifically, while the implementation is free to manifest the data in whatever type of memory it wants.
+
+DXIL: [BarrierByMemoryType](dxil.md#barrierbymemorytype), [BarrierByMemoryHandle](dxil.md#barrierbymemoryhandle) and [BarrierByNodeRecordHandle](dxil.md#barrierbynoderecordhandle).
+
+The declarations and flag rules below describe the Shader Model 6.8 interface. Shader Model 6.9 adds `REORDER_SCOPE` (`0x8`). See [Reorder points - memory coherence and visibility](raytracing-pipelines.md#reorder-points---memory-coherence-and-visibility).
+
+```hlsl
+enum class MEMORY_TYPE_FLAG : uint {
+    UAV_MEMORY               = 0x00000001,
+    GROUP_SHARED_MEMORY      = 0x00000002,
+    NODE_INPUT_MEMORY        = 0x00000004,
+    NODE_OUTPUT_MEMORY       = 0x00000008,
+    ALL_MEMORY               = 0x0000000f,
+};
+
+enum class BARRIER_SEMANTIC_FLAG
+{
+    GROUP_SYNC  = 0x00000001,
+    GROUP_SCOPE = 0x00000002,
+    DEVICE_SCOPE = 0x00000004,
+}
+
+// Request a barrier for a set of memory types and/or thread group execution sync.
+// Requires SM 6.8.
+void Barrier(uint MemoryTypeFlags, uint SemanticFlags)
+
+// Request a barrier for just the memory referred to by a UAV object
+// UAVResource can be any UAV resource object.
+// Requires SM 6.8.
+template<typename UAVResource>
+void Barrier(UAVResource o, uint SemanticFlags)
+
+// Request a barrier for just the memory associated with a record object
+// NodeRecordObject can be any RW*NodeInputRecord(s) object, or
+// any *NodeOutputRecords object. In other words:
+// RWDispatchNodeInputRecord, RWGroupNodeInputRecords, RWThreadNodeInputRecord,
+// GroupNodeOutputRecords, or ThreadNodeOutputRecords object.
+// Requires SM 6.8 and node shader stage.
+template<typename NodeRecordObject>
+void Barrier(NodeRecordObject o, uint SemanticFlags)
+
+```
+
+|`MEMORY_TYPE_FLAG`|Definition|
+|-|-|
+|`UAV_MEMORY`|All UAVs accessed by the shader.|
+|`GROUP_SHARED_MEMORY`|Group shared memory for the current thread group. |
+|`NODE_INPUT_MEMORY`|Input record memory, particularly when declared as read-write.  For cross-group dataflow through [RWDispatchNodeInputRecord](work-graphs.md#node-input-declaration), note there is a `globallycoherent` [node input attribute](work-graphs.md#node-input-attributes) available.  If that is used, or accesses are done via atomics, the only time barrier would be necessary on `NODE_INPUT_MEMORY` would be to prevent the compiler from migrating related code across the barrier (not necessary for visibility of the data across threads). |
+|`NODE_OUTPUT_MEMORY`|Output record memory.  Not needed to make data visible to [OutputComplete()](work-graphs.md#outputcomplete).  Rather, this is for the case of threads in a group communicating with each other through writes/reads in allocated node output memory while it is being prepared, before calling `OutputComplete()`.|
+|`ALL_MEMORY`|Shorthand for all memory type flags combined.|
+
+|`BARRIER_SEMANTIC_FLAG`|Definition|
+|-|-|
+|`GROUP_SYNC`|Synchronize threads in group to the current location in the shader.|
+|`GROUP_SCOPE`|Scope for memory visibility is current thread group.  Subsumed by `DEVICE_SCOPE`.|
+|`DEVICE_SCOPE`|Scope for memory visibility is device.  This is only relevant for memory accesses to `globallycoherent` resources or atomics, to ensure the rest of the device sees the accesses in the correct order.  For load/store to non-`globallycoherent` resources this accomplishes nothing more than `GROUP_SCOPE`. |
+
+A `Barrier()` call using `GROUP_SYNC` must be called from uniform flow control in the thread group.
+
+See a couple of examples of `Barrier()` being applied in [Producer - consumer dataflow through UAVs](work-graphs.md#producer---consumer-dataflow-through-uavs).
+
+[`OutputComplete()`](work-graphs.md#outputcomplete), [`{Group|Thread}IncrementOutputCount()`](work-graphs.md#incrementoutputcount) and [`FinishedCrossGroupSharing()`](work-graphs.md#finishedcrossgroupsharing) are never moved across a barrier by compilers.
+
+The minimal call `Barrier(0,0)` technically accomplishes nothing, as no memory type or sync has been requested.  Regardless, the DXC compiler may, in its DXIL code generation, prevent any memory access of *any* memory type from moving in either direction over any `Barrier()` call, regardless of flags in the call that might indicate specific memory types.  The underlying driver compilation, however, is free to take advantage of the specific flags.  As such, without any flags, this minimal call `Barrier(0,0)` accomplishes nothing at the level of machine code generation - it is not a barrier to anything.
+
+The minimal calls `Barrier(UAV_MEMORY,0)` or `Barrier(myUAV,0)` signal to the driver compilation to machine code that accesses to all UAV memory, or `myUAV` in the latter case, in thread program order cannot be migrated in either direction across the barrier.  The driver compiler can freely move other memory accesses across the barrier.  There is no action at execution to ensure data visibility outside the thread, since no related `*_SCOPE` is specified in the semantic flags.  In practice some memory scope flag will be needed as well, assuming the shader invocation using the barrier wants to enforce the memory operations are seen outside it in the code order.  So the only utility in using a barrier with a memory type specified but without a memory scope is if there was a performance implication for maintaining a particular order/grouping of memory transactions local to a shader, which compiler code reordering would lose.
+
+Calling `Barrier()` with `MemoryTypeFlags` equal to `ALL_MEMORY` is allowed on shader stages that do not have access to all memory types.  The inapplicable memory types will be masked off in this case.  In other words, `NODE_INPUT_MEMORY` or `NODE_OUTPUT_MEMORY` will be masked off when not called from a node shader, and `GROUP_SHARED_MEMORY` will be masked off when not called from a shader with access to group shared memory.  However, if called with any value of `MemoryTypeFlags` besides `ALL_MEMORY`, each memory type specified must be applicable to the shader stage, otherwise the operation is invalid.
+
+This table identifies shader stages to which different `MemoryTypeFlags` apply:
+
+|`MEMORY_TYPE_FLAG`|Applicable Shader Stages|
+|-|-|
+|`UAV_MEMORY`| applicable to all shader stages |
+|`GROUP_SHARED_MEMORY`| compute-like shader stages: compute, mesh, amplification, and node shaders with broadcasting or coalescing launch |
+|`NODE_INPUT_MEMORY`| node shaders only |
+|`NODE_OUTPUT_MEMORY`| node shaders only |
+|`ALL_MEMORY`| usable in all shader stages, automatically masked to applicable bits |
+
+If both `DEVICE_SCOPE` and `GROUP_SCOPE` are specified in `SemanticFlags`, then `GROUP_SCOPE` is ignored and masked off.
+
+### Barrier Rules
+
+- `GROUP_SCOPE` and `GROUP_SYNC` may only be used in compute-model shaders with a visible group: compute, mesh, and amplification shaders, or node shaders with broadcasting or coalescing launch.
+- Thread launch nodes do not have access to group scope.  Therefore, it is not valid to use `GROUP_SCOPE` or `GROUP_SYNC` in `SemanticFlags` for any `Barrier()` call, or to use any `MemoryTypeFlags` without `UAV_MEMORY`.
+- Using `DEVICE_SCOPE` requires `UAV_MEMORY`, `NODE_INPUT_MEMORY`, a UAV resource object, or `RWDispatchNodeInputRecord` object.
+
+When calling `Barrier()` overload with `MemoryTypeFlags`:
+
+- `GROUP_SCOPE` may only be used if `MemoryTypeFlags` is non-zero.
+- `NODE_INPUT_MEMORY` is only applicable at `DEVICE_SCOPE` on a broadcasting node that inputs a `RWDispatchNodeInputRecord`.  However, inapplicable scopes are allowed and ignored.
+- `NODE_OUTPUT_MEMORY` is only applicable to at most `GROUP_SCOPE`.  It is invalid to use `DEVICE_SCOPE` unless `NODE_INPUT_MEMORY` or `UAV_MEMORY` are also included in the `MemoryTypeFlags` since it cannot be meaningful.  Besides this case, any inapplicable scopes will be ignored.
+- The driver is required to ignore any memory types and scopes not applicable to the actual node input or output memory declared by an entry function when `NODE_INPUT_MEMORY` and/or `NODE_OUTPUT_MEMORY` are used.  This includes ignoring the memory flag when no actual node input or output exists.  This simplifies call graph validation and allows a function to use a barrier with these flags without concern about whether the entry has declared inputs or outputs at the specified scope.
+
+When calling `Barrier()` overload with a node record object:
+
+- A `Barrier()` call with `RWGroupNodeInputRecords`, or `GroupNodeOutputRecords` may not be used with `DEVICE_SCOPE`, since this scope does not apply to group-local objects.
+- A `Barrier()` call with `RWThreadNodeInputRecord` or `ThreadNodeOutputRecords` cannot use `GROUP_SCOPE` or `DEVICE_SCOPE` - these scopes do not apply to thread-local objects.  Using the `Barrier()` on the object only serves to prevent loads and stores to the record(s) from being moved across the `Barrier()` call.
+
+### Barrier mapping from earlier intrinsics
+
+The following mappings express earlier intrinsics in terms of [`Barrier`](#barrier) where the earlier intrinsic is supported. `GroupMemoryBarrier()` and `AllMemoryBarrier()` require access to thread group shared memory. The `WithGroupSync` variants require a visible thread group. In contrast, `Barrier(ALL_MEMORY, DEVICE_SCOPE)` masks out memory types unavailable to the shader stage.
+
+| Earlier HLSL intrinsic | Equivalent `Barrier` call |
+|---|---|
+| [`AllMemoryBarrier()`](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/allmemorybarrier) | `Barrier(ALL_MEMORY, DEVICE_SCOPE)` |
+| [`AllMemoryBarrierWithGroupSync()`](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/allmemorybarrierwithgroupsync) | `Barrier(ALL_MEMORY, DEVICE_SCOPE \| GROUP_SYNC)` |
+| [`DeviceMemoryBarrier()`](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/devicememorybarrier) | `Barrier(UAV_MEMORY, DEVICE_SCOPE)` |
+| [`DeviceMemoryBarrierWithGroupSync()`](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/devicememorybarrierwithgroupsync) | `Barrier(UAV_MEMORY, DEVICE_SCOPE \| GROUP_SYNC)` |
+| [`GroupMemoryBarrier()`](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/groupmemorybarrier) | `Barrier(GROUP_SHARED_MEMORY, GROUP_SCOPE)` |
+| [`GroupMemoryBarrierWithGroupSync()`](https://learn.microsoft.com/en-us/windows/win32/direct3dhlsl/groupmemorybarrierwithgroupsync) | `Barrier(GROUP_SHARED_MEMORY, GROUP_SCOPE \| GROUP_SYNC)` |
+
+See [DXBC `sync`](dxbc.md#inst_SYNC) and [DXIL `Barrier` (opcode 80)](dxil.md#barrier).
 
 <a id="texture-loads"></a>
 

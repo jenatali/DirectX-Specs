@@ -5715,7 +5715,7 @@ The dot product is a scalar of the vector's element type: `operand1[0] * operand
 
 ### Memory barriers
 
-See [Memory consistency](memory-model.md#memory-consistency), [shader barriers](memory-model.md#shader-barriers) and [node barriers](work-graphs.md#barrier).
+See [Memory consistency](memory-model.md#memory-consistency), [shader barriers](memory-model.md#shader-barriers) and [the `Barrier` intrinsic](common-shader-internals.md#barrier).
 
 <a id="barriermode"></a>
 
