@@ -18,6 +18,8 @@ The specification describes shipped D3D12 functionality, including supported old
 
 An application creates a device, records GPU work in command lists and submits those lists to command queues. Fences let the application coordinate work across queues and track completion on the CPU.
 
+![A copy queue signals a fence after uploading data. A direct queue waits on that fence before drawing with the data.](images/queue-fence.svg)
+
 - [Devices, feature levels and capabilities](devices-and-capabilities.md) — create a device, query support and follow [runtime and driver initialization](devices-and-capabilities.md#runtime-driver-initialization).
 - [Command queues](command-queues.md) — create queues, group them for scheduling and change their priorities.
 - [Command recording and execution](execution.md) — record and submit work, check [command list type compatibility](execution.md#command-list-type-compatibility) and track completion.
@@ -49,6 +51,8 @@ A pipeline state object combines shaders with the fixed-function state needed to
 ### Graphics pipeline
 
 The vertex and mesh paths produce primitives in different ways. Both can feed the same rasterizer, pixel shader and output merger.
+
+![The vertex path can also feed stream output. The vertex and mesh paths converge at the rasterizer, followed by the optional pixel shader and the output merger.](images/graphics-pipeline.svg)
 
 - **Vertex path**
   - [Input assembly and vertex processing](vertex-processing.md)
@@ -85,6 +89,8 @@ State objects combine shader libraries, exports and configuration into collectio
 [Shader delivery and caching](shader-delivery-and-caching.md) describes application cache sessions and control of the runtime and driver caches.
 
 [Advanced Shader Delivery](advanced-shader-delivery.md) lets an application use code compiled for its GPU before it runs. The process has four stages:
+
+![Offline compilation produces a precompiled shader database. The installer registers its path so the runtime can find compatible code at object creation.](images/shader-delivery.svg)
 
 1. [State object databases and application identity](state-object-databases-and-identity.md) — capture creation inputs in the [database format](state-object-databases-and-identity.md#database-format).
 2. [Offline compilation](offline-compilation.md) — compile those inputs for a target adapter family using a compiler plugin.

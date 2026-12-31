@@ -162,6 +162,8 @@ The following diagrams depict the layout of Geometry Shader Input Primitives int
 
 
 
+<a id="incomplete-strip"></a>
+
 ![An extra vertex leaves the fourth triangle with adjacency incomplete](images/gs-incomplete-strip.svg)
 
 

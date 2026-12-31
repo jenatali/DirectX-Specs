@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="206" viewBox="0 0 800 206" role="img" aria-labelledby="title desc">
+  <title id="title">Using a fence to order work on two queues</title>
+  <desc id="desc">The copy queue uploads data and signals fence F with value 1. The direct queue can execute unrelated work before its wait for F to reach 1. Only after the wait is satisfied can the draw use the uploaded data. The CPU can continue submitting work.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#34485a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="206" fill="white"/>
+  <g font-family="sans-serif" font-size="17" fill="#172b3b">
+    <text x="22" y="28" font-size="20" font-weight="bold">Queue execution</text>
+    <text x="215" y="28">Fence F starts at 0.</text>
+    <text x="22" y="78" font-weight="bold">Copy queue</text>
+    <text x="22" y="157" font-weight="bold">Direct queue</text>
+    <g fill="#e7f3fb" stroke="#165a88" stroke-width="2">
+      <rect x="156" y="51" width="172" height="42" rx="7"/>
+      <rect x="156" y="130" width="172" height="42" rx="7"/>
+      <rect x="551" y="130" width="227" height="42" rx="7"/>
+    </g>
+    <g fill="#fff2e8" stroke="#a6400a" stroke-width="2">
+      <rect x="363" y="51" width="153" height="42" rx="7"/>
+      <rect x="363" y="130" width="153" height="42" rx="7"/>
+    </g>
+    <g stroke="#34485a" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M329,72 H361"/>
+      <path d="M329,151 H361"/>
+      <path d="M517,151 H549"/>
+      <path d="M440,94 V128"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="242" y="78">Upload data</text>
+      <text x="440" y="78">Signal(F, 1)</text>
+      <text x="242" y="157">Unrelated work</text>
+      <text x="440" y="157">Wait(F, 1)</text>
+      <text x="665" y="157">Draw using uploaded data</text>
+      <text x="400" y="196">The wait holds up subsequent work on the direct queue, not the CPU.</text>
+    </g>
+  </g>
+</svg>

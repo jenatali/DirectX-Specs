@@ -2,31 +2,29 @@
 
 # Tessellation: hull and domain processing
 
-<a id="tessellation-stage-flow"></a>
-
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:2:modified:revision -->Tessellation subdivides a patch into smaller primitives. The [hull shader](#hull-shader) produces control points and patch constants, including tessellation factors. The [fixed-function tessellator](#fixed-function-tessellator) uses the final factors regardless of shader representation to generate locations and connectivity in the patch domain. The [domain shader](#domain-shader) evaluates the patch at those locations to produce vertices.<!-- d3d12-review-inline:end:tessellation:destination-20261218:2:modified:revision --></ins>
-
 <a id="tessellation"></a>
+<a id="tessellation-stage-flow"></a>
+<a id="tessellation-overview"></a>
 
 ## Tessellation pipeline
 
-<a id="tessellation-overview"></a>
+The tessellation model processes a patch at a time, either a quad, tri or "isoline" domain, and does not embody any specific surface representation.
 
-### Tessellation Introduction
+The [hull shader](#hull-shader) produces control points and patch constants, including tessellation factors. The [fixed-function tessellator](#fixed-function-tessellator) uses the final factors to generate locations and connectivity in the patch domain. The domain locations are fed to a programmable shader ([Domain Shader](#domain-shader)) that is responsible for generating positions and any ancillary shading information (texture coordinates, tangent frames, normals, etc.).
 
-The tessellation model processes a patch at a time, either a quad, tri or "isoline" domain, and does not embody any specific surface representation. It strictly generates domain locations that are fed to a programmable shader ([Domain Shader](#domain-shader)) that is responsible for generating positions and any ancillary shading information (texture coordinates, tangent frames, normals, etc.). The domain locations are water tight across a boundary if identical level of detail is used, otherwise the hardware plays no role in ensuring crack free surfaces. This specification does not cover any specific surface representation, or how to map representations to the given pipeline.
+The domain locations are water tight across a boundary if identical level of detail is used, otherwise the hardware plays no role in ensuring crack free surfaces. This specification does not cover any specific surface representation, or how to map representations to the given pipeline.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:feature-level-tessellation-availability:0:authored:profile-restructure -->Hull shaders, the tessellator and domain shaders are supported at every graphics feature level.<!-- d3d12-review-inline:end:tessellation:feature-level-tessellation-availability:0:authored:profile-restructure --></ins>
+Hull shaders, the tessellator and domain shaders are supported at every graphics feature level.
 
 <a id="tessellation-input"></a>
 
 ### Input Assembler and Tessellation
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:3:modified:revision -->The [Input Assembler](vertex-processing.md#input-assembly) supports [patch list topologies](vertex-processing.md#patch-topologies) with 1 through 32 vertices per patch.<!-- d3d12-review-inline:end:tessellation:destination-20261218:3:modified:revision --></ins>
+The [Input Assembler](vertex-processing.md#input-assembly) supports [patch list topologies](vertex-processing.md#patch-topologies) with 1 through 32 vertices per patch.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-11.3:1 -->Indexing and instancing work orthogonally with patches.<!-- d3d12-review-inline:end:tessellation:STAGES-11.3:1 --></ins>
+Indexing and instancing work orthogonally with patches.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-11.3:2 -->Incomplete patches are discarded – for example if the vertex count is 32 per patch, and a one-instance draw specifies 63 vertices, one 32 vertex patch will be produced, and the remaining 31 vertices will be discarded.<!-- d3d12-review-inline:end:tessellation:STAGES-11.3:2 --></ins>
+Incomplete patches are discarded – for example if the vertex count is 32 per patch, and a one-instance draw specifies 63 vertices, one 32 vertex patch will be produced, and the remaining 31 vertices will be discarded.
 
 <a id="tessellation-enablement"></a>
 
@@ -36,19 +34,19 @@ The tessellation model processes a patch at a time, either a quad, tri or "isoli
 
 ### Stage presence and topology
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-11.8.1:0 -->The presence of both a Hull Shader and Domain Shader enables tessellation. When a Hull Shader and Domain Shader are selected, the Input Assembler topology is required to be a patch type (otherwise the draw configuration is invalid). If a Hull Shader is selected and no Domain Shader is selected, or vice versa, the pipeline configuration is invalid.<!-- d3d12-review-inline:end:tessellation:STAGES-11.8.1:0 --></ins>
+The presence of both a Hull Shader and Domain Shader enables tessellation. When a Hull Shader and Domain Shader are selected, the Input Assembler topology is required to be a patch type (otherwise the draw configuration is invalid). If a Hull Shader is selected and no Domain Shader is selected, or vice versa, the pipeline configuration is invalid.
 
 Patches can be used at the Input Assembler without tessellation (no Hull Shader or Domain Shader), as long as the Geometry Shader and/or Stream Output are being used.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-selection-owner:0:authored:migration-1668c258695257d6-0 -->See [Compatibility and validation](pipeline-state.md#compatibility). [IASetPrimitiveTopology](vertex-processing.md#iasetprimitivetopology) supplies the patch's actual input control point count.<!-- d3d12-review-inline:end:tessellation:STAGES-selection-owner:0:authored:migration-1668c258695257d6-0 --></ins>
+See [Compatibility and validation](pipeline-state.md#compatibility). [IASetPrimitiveTopology](vertex-processing.md#iasetprimitivetopology) supplies the patch's actual input control point count.
 
 <a id="tessellator-state"></a>
 
 ### Tessellator State Specified Via Hull Shader Declarations
 
-- <ins><!-- d3d12-review-inline:begin:tessellation:STAGES-11.7.15:0:modified:section-20261117-1 -->[Input Control Point Count](dxbc.md#inst_DCL_INPUT_CONTROL_POINT_COUNT) (DXBC): {1...32}<!-- d3d12-review-inline:end:tessellation:STAGES-11.7.15:0:modified:section-20261117-1 --></ins> <ins><!-- d3d12-review-inline:begin:tessellation:architecture:0:authored:counts -->See [DXIL control point counts](#dxil-hull-counts).<!-- d3d12-review-inline:end:tessellation:architecture:0:authored:counts --></ins>
+- [Input Control Point Count](dxbc.md#inst_DCL_INPUT_CONTROL_POINT_COUNT) (DXBC): {1...32} See [DXIL control point counts](#dxil-hull-counts).
 
-- <ins><!-- d3d12-review-inline:begin:tessellation:STAGES-11.7.15:0:modified:section-20261117-2 -->[Output Control Point Count](dxbc.md#inst_DCL_OUTPUT_CONTROL_POINT_COUNT) (DXBC): {0...32}; DXIL output control point counts are 1 through 32<!-- d3d12-review-inline:end:tessellation:STAGES-11.7.15:0:modified:section-20261117-2 --></ins>
+- [Output Control Point Count](dxbc.md#inst_DCL_OUTPUT_CONTROL_POINT_COUNT) (DXBC): {0...32}; DXIL output control point counts are 1 through 32
 
 - [Domain](dxbc.md#inst_DCL_TESSELLATOR_DOMAIN): {tri | quad | isoline}
 
@@ -56,7 +54,7 @@ Patches can be used at the Input Assembler without tessellation (no Hull Shader 
 
 - [Output Primitive (Topology)](dxbc.md#inst_DCL_TESSELLATOR_OUTPUT_PRIMITIVE): {point | line | triangle_cw | triangle_ccw} (see [valid topologies by domain](#fixed-function-tessellator)).
 
-- [MaxTessFactor](dxbc.md#inst_DCL_MAX_TESSFACTOR): {1..64} <ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:40:modified:revision -->See [declared maximum tessellation factor](#maximum-tessellation-factor).<!-- d3d12-review-inline:end:tessellation:destination-20261218:40:modified:revision --></ins>
+- [MaxTessFactor](dxbc.md#inst_DCL_MAX_TESSFACTOR): {1..64} See [declared maximum tessellation factor](#maximum-tessellation-factor).
 
 ### Untessellated patch routing
 
@@ -64,11 +62,11 @@ Patches can be used at the Input Assembler without tessellation (no Hull Shader 
 
 #### Untessellated patches to the geometry shader
 
-When tessellation is disabled (no Hull Shader and no Domain Shader bound), patches arriving at the Geometry Shader cause the GS to be invoked <ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:4:modified:revision -->once per patch by default (see [geometry shader instancing](geometry-shaders-and-stream-output.md#gs-instancing))<!-- d3d12-review-inline:end:tessellation:destination-20261218:4:modified:revision --></ins>. Each GS invocation sees all the Control Points of the patch as an array of input vertices.
+When tessellation is disabled (no Hull Shader and no Domain Shader bound), patches arriving at the Geometry Shader cause the GS to be invoked once per patch by default (see [geometry shader instancing](geometry-shaders-and-stream-output.md#gs-instancing)). Each GS invocation sees all the Control Points of the patch as an array of input vertices.
 
 Allowing the GS to be invoked with patches allows it to effectively input non-traditional topologies (beyond points, lines, triangles). E.g. to invoke the GS with a cube as its input primitive, one could send 8 Control Point patches.
 
-The GS does not support output of patches. The output of the GS remains one of: point list, line strips or triangle strips.
+The GS does not support output of patches. The output of the GS is one of: point list, line strips or triangle strips.
 
 <a id="untessellated-patches-so"></a>
 
@@ -82,7 +80,7 @@ When un-tessellated patches arrive at Stream Output, each Control Point in the p
 
 #### Untessellated patches and rasterization
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-11.8.1.3:0:modified:proposal-omission -->Routing an untessellated patch directly to active rasterization is an invalid pipeline configuration. If such a patch nevertheless reaches the rasterizer, its behavior is undefined.<!-- d3d12-review-inline:end:tessellation:STAGES-11.8.1.3:0:modified:proposal-omission --></ins>
+Routing an untessellated patch directly to an active rasterizer causes graphics pipeline state creation to fail with `E_INVALIDARG`.
 
 <a id="hull-shader"></a>
 
@@ -98,24 +96,24 @@ The Hull Shader operates once per patch, transforming Control Points, computing 
 
 ### Patch constant computation
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.5.1:0 -->Patch constant computation produces constant data such as [Tessellation Factors](#tessellation-factor-output) (how much the fixed function Tessellator should tessellate), as well as any other Patch Constant data, beyond the patch Control Points, that the application may need in the [Domain Shader](#domain-shader) (the shader that runs once per Tessellator output point).<!-- d3d12-review-inline:end:tessellation:STAGES-10.5.1:0 --></ins>
+Patch constant computation produces constant data such as [Tessellation Factors](#tessellation-factor-output) (how much the fixed function Tessellator should tessellate), as well as any other Patch Constant data, beyond the patch Control Points, that the application may need in the [Domain Shader](#domain-shader) (the shader that runs once per Tessellator output point).
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.5.1:1 -->Patch constant computation occurs after the Control Point phase is complete, and has read-only access to all of the input and output Control Points. So for example, Control Points could be examined to help calculate [Tessellation Factors](#tessellation-factor-output) for each patch edge.<!-- d3d12-review-inline:end:tessellation:STAGES-10.5.1:1 --></ins>
+Patch constant computation occurs after the Control Point phase is complete, and has read-only access to all of the input and output Control Points. So for example, Control Points could be examined to help calculate [Tessellation Factors](#tessellation-factor-output) for each patch edge.
 
 <a id="dxbc-hull-processing"></a>
 <a id="dxbc-phase-organization"></a>
 
 ### DXBC logical interface for hull shaders
 
-<ins><!-- d3d12-review-inline:begin:tessellation:DXIL-HS-DXBC-organization:0 -->In the DXBC model, the Hull Shader has four phases, all defined together as one program. That is, from the API/DDI point of view, the Hull Shader is a single atomic shader, and its phases are an implementation detail within the Hull Shader program. Implementations can choose to exploit independent work within a Patch by executing work within a single patch in parallel.<!-- d3d12-review-inline:end:tessellation:DXIL-HS-DXBC-organization:0 --></ins>
+In the DXBC model, the Hull Shader has four phases, all defined together as one program. That is, from the API/DDI point of view, the Hull Shader is a single atomic shader, and its phases are an implementation detail within the Hull Shader program. Implementations can choose to exploit independent work within a Patch by executing work within a single patch in parallel.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:7:modified:revision -->The phases appear in the DXBC intermediate language as standalone shaders, each with individual input and output declarations tailored to what each independent program is doing. The phases draw on a common pool of [control point storage](#hull-control-storage) and [patch constant output registers](#hull-fork-shared-output).<!-- d3d12-review-inline:end:tessellation:destination-20261218:7:modified:revision --></ins>
+The phases appear in the DXBC intermediate language as standalone shaders, each with individual input and output declarations tailored to what each independent program is doing. The phases draw on a common pool of [control point storage](#hull-control-storage) and [patch constant output registers](#hull-fork-shared-output).
 
 The Hull Shader phase structure is depicted in the following picture:
 
-<ins><!-- d3d12-review-inline:begin:tessellation:DXIL-HS-DXBC-organization:3 -->![DXBC hull shader logical phases and outputs](images/hull-shader-phases.svg)<!-- d3d12-review-inline:end:tessellation:DXIL-HS-DXBC-organization:3 --></ins>
+![DXBC hull shader logical phases and outputs](images/hull-shader-phases.svg)
 
-<ins><!-- d3d12-review-inline:begin:tessellation:opcode-index:0:modified:hull -->The [DXBC instruction index](dxbc.md#opcode-index) identifies the instructions available to hull shaders and the declarations specific to each phase.<!-- d3d12-review-inline:end:tessellation:opcode-index:0:modified:hull --></ins>
+The [DXBC instruction index](dxbc.md#opcode-index) identifies the instructions available to hull shaders and the declarations specific to each phase.
 
 <a id="hull-state"></a>
 
@@ -125,7 +123,7 @@ This section of the Hull Shader has no executable code. It simply declares some 
 
 Note that declarations that are typical in shaders, such as input and output register declarations and declarations of input Resources, Constant Buffers, Samplers etc. are part of each individual shader phase below, not part of this HS State declaration section.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:8:modified:revision -->All hull shader phases share the input resources (`t#`), samplers (`s#`), constant buffers (`cb#`) and immediate constant buffer (`icb`).<!-- d3d12-review-inline:end:tessellation:destination-20261218:8:modified:revision --></ins>
+All hull shader phases share the input resources (`t#`), samplers (`s#`), constant buffers (`cb#`) and immediate constant buffer (`icb`).
 
 See [Tessellator State](#tessellator-state).
 
@@ -165,11 +163,11 @@ In the Hull Shader’s Control Point phase, a thread is invoked once per patch o
 
 <a id="hull-cp-output-storage"></a>
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.7:3 -->**Output storage.** Each Hull Shader Control Point Phase output register is up to a 4-vector, of which up to 32 registers can be declared. There are also from 1 to 32 output control points declared, which scales the amount of storage required. Let us refer to the maximum allowable aggregate number of scalars across all Hull Shader Control Point Phase output as `cp_output_max`.<!-- d3d12-review-inline:end:tessellation:STAGES-10.7:3 --></ins>
+**Output storage.** Each Hull Shader Control Point Phase output register is up to a 4-vector, of which up to 32 registers can be declared. There are also from 1 to 32 output control points declared, which scales the amount of storage required. Let us refer to the maximum allowable aggregate number of scalars across all Hull Shader Control Point Phase output as `cp_output_max`.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.7:4 -->`cp_output_max` = 3968 scalars<!-- d3d12-review-inline:end:tessellation:STAGES-10.7:4 --></ins>
+`cp_output_max` = 3968 scalars
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:10:modified:revision -->This limit happens to be based on a design point for certain hardware of 4096 × 32-bit storage here. The amount for Control Point output is `3968 = 4096 - 128`, which is `32 × 4 × 32 - 4 × 32` (control points × components × elements, less one control point). The subtraction reserves 128 scalars (one control point) worth of space dedicated to the HS Fork and Join phases, as [patch constant output](#hull-fork-shared-output). The choice of reserving 128 scalars for Patch Constants (as opposed to allowing the amount to be simply whatever of the 4096 scalars of storage is unused by output Control Points) accommodates the limits of another particular hardware design. Note the Control Point Phase can declare 32 output control points, but they just can’t be fully 32 elements with 4 components each, since the total storage would be too high.<!-- d3d12-review-inline:end:tessellation:destination-20261218:10:modified:revision --></ins>
+This limit happens to be based on a design point for certain hardware of 4096 × 32-bit storage here. The amount for Control Point output is `3968 = 4096 - 128`, which is `32 × 4 × 32 - 4 × 32` (control points × components × elements, less one control point). The subtraction reserves 128 scalars (one control point) worth of space dedicated to the HS Fork and Join phases, as [patch constant output](#hull-fork-shared-output). The choice of reserving 128 scalars for Patch Constants (as opposed to allowing the amount to be simply whatever of the 4096 scalars of storage is unused by output Control Points) accommodates the limits of another particular hardware design. Note the Control Point Phase can declare 32 output control points, but they just can’t be fully 32 elements with 4 components each, since the total storage would be too high.
 
 <a id="hull-control-system-values"></a>
 
@@ -177,11 +175,11 @@ In the Hull Shader’s Control Point phase, a thread is invoked once per patch o
 
 [InstanceID](vertex-processing.md#instance-id) and [VertexID](vertex-processing.md#vertex-id) can be input as long as the previous Vertex Shader stage outputs them.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:11:modified:revision -->[PrimitiveID](vertex-processing.md#primitive-id) is a scalar 32-bit integer input for each control point. It identifies the [patch](#tessellated-primitive-id), starting at zero for each draw instance.<!-- d3d12-review-inline:end:tessellation:destination-20261218:11:modified:revision --></ins>
+[PrimitiveID](vertex-processing.md#primitive-id) is a scalar 32-bit integer input for each control point. It identifies the [patch](#tessellated-primitive-id), starting at zero for each draw instance.
 
 `OutputControlPointID` is a scalar 32-bit integer input for each Control Point identifying which one it is [0..n-1] given n declared output Control Points.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-hull-system-semantic:0:authored:migration-8947ff8dd2b9b97a-0 -->`SV_OutputControlPointID` identifies the control point invocation in the hull shader.<!-- d3d12-review-inline:end:tessellation:STAGES-hull-system-semantic:0:authored:migration-8947ff8dd2b9b97a-0 --></ins>
+`SV_OutputControlPointID` identifies the control point invocation in the hull shader.
 
 <a id="dxbc-patch-constant-phases"></a>
 
@@ -199,7 +197,7 @@ Each mini-shader produces independent (non-overlapping) parts of the total outpu
 
 An implementation could choose to execute each mini-shader in parallel, since they are independent. Or, in the opposite extreme an implementation could choose to trivially concatenate all the mini-shaders together and run them serially. Such transformations of the mini-shaders are trivial to perform (in a driver’s compiler) given they all share the same inputs and perform non-overlapping writes to a unified output space.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.5.2:3 -->An implementation could even choose to hoist any amount of the code from the Fork Phase up into the Control Point Phase if that happened to be most efficient. This is allowable because all the parts of a Hull Shader are specified together as if it is one program – how its contents are executed does not matter as long as the output is deterministic and defined observable shader effects are preserved.<!-- d3d12-review-inline:end:tessellation:STAGES-10.5.2:3 --></ins>
+An implementation could even choose to hoist any amount of the code from the Fork Phase up into the Control Point Phase if that happened to be most efficient. This is allowable because all the parts of a Hull Shader are specified together as if it is one program – how its contents are executed does not matter as long as the output is deterministic and defined observable shader effects are preserved.
 
 The shared inputs to each mini-shader are all of the Control Point Phase’s Input and Output Control Points.
 
@@ -236,7 +234,7 @@ Along the `[vertex]` axis, the number of control points to be read for each of t
 
 <a id="hull-fork-shared-output"></a>
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.8.2:8 -->**Shared patch constant output.** The HS Fork and Join phase outputs are a shared set of 32 4-vector registers. The outputs of each Fork/Join phase program cannot overlap with each other. System Interpreted values such as [TessFactors](#tessellation-factor-output) come out of this space.<!-- d3d12-review-inline:end:tessellation:STAGES-10.8.2:8 --></ins>
+**Shared patch constant output.** The HS Fork and Join phase outputs are a shared set of 32 4-vector registers. The outputs of each Fork/Join phase program cannot overlap with each other. System Interpreted values such as [TessFactors](#tessellation-factor-output) come out of this space.
 
 <a id="hull-fork-declarations"></a>
 
@@ -250,7 +248,7 @@ There is not a way to declare that a sparse set of the Control Points is read. E
 
 ###### DXBC fork instancing
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.8.4:0 -->Any individual HS Fork Phase program can be declared to execute instanced, with a declaration identifying a fixed instance count from 1 to 0xffffffff. The 128-scalar shared Patch Constant output budget and output non-overlap requirements are not expanded by this instance count. The HS Fork Phase program executes the declared number of times per patch, with each instance identified by its 32-bit UINT input register `vForkInstanceID`.<!-- d3d12-review-inline:end:tessellation:STAGES-10.8.4:0 --></ins>
+Any individual HS Fork Phase program can be declared to execute instanced, with a declaration identifying a fixed instance count from 1 to 0xffffffff. The 128-scalar shared Patch Constant output budget and output non-overlap requirements are not expanded by this instance count. The HS Fork Phase program executes the declared number of times per patch, with each instance identified by its 32-bit UINT input register `vForkInstanceID`.
 
 Note that if the role of an instanced Fork Phase program is for each instance to produce a [System Interpreted Value](common-shader-internals.md#system-interpreted-values), say one of the edge [TessFactors](#tessellation-factor-output) for a quad patch per instance, the declarations for each of those outputs would identify the System Interpreted Value being produced, just like any other shader.
 
@@ -301,15 +299,15 @@ The following registers are visible in the [hs_join_phase](dxbc.md#inst_HS_JOIN_
 
 <a id="hull-join-input-subsets"></a>
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:14:modified:revision -->The same [input declaration subset rules](#hull-fork-input-subsets) apply to `vicp` and `vocp` in the join phase.<!-- d3d12-review-inline:end:tessellation:destination-20261218:14:modified:revision --></ins>
+The same [input declaration subset rules](#hull-fork-input-subsets) apply to `vicp` and `vocp` in the join phase.
 
 <a id="hull-join-shared-output"></a>
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:15:modified:revision -->Fork and join programs write non-overlapping parts of the [shared patch constant output](#hull-fork-shared-output).<!-- d3d12-review-inline:end:tessellation:destination-20261218:15:modified:revision --></ins>
+Fork and join programs write non-overlapping parts of the [shared patch constant output](#hull-fork-shared-output).
 
 <a id="hull-join-patch-input"></a>
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:16:modified:revision -->**Patch constant input.** The join phase input `vpc#` registers share the register space of the fork phase output `o#` registers. Join phase `o#` declarations must not overlap any fork phase `o#` output declaration.<!-- d3d12-review-inline:end:tessellation:destination-20261218:16:modified:revision --></ins>
+**Patch constant input.** The join phase input `vpc#` registers share the register space of the fork phase output `o#` registers. Join phase `o#` declarations must not overlap any fork phase `o#` output declaration.
 
 <a id="hull-join-declarations"></a>
 
@@ -321,7 +319,7 @@ The declarations for inputs, outputs, temp registers, resource etc. in an HS Joi
 
 ###### DXBC join instancing
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.9.4:0 -->Any individual HS Join Phase program can be declared to execute instanced, with a declaration identifying a fixed instance count from 1 to 0xffffffff. The 128-scalar shared Patch Constant output budget and output non-overlap requirements are not expanded by this instance count. The HS Join Phase program executes the declared number of times per patch, with each instance identified by its 32-bit UINT input register `vJoinInstanceID`.<!-- d3d12-review-inline:end:tessellation:STAGES-10.9.4:0 --></ins>
+Any individual HS Join Phase program can be declared to execute instanced, with a declaration identifying a fixed instance count from 1 to 0xffffffff. The 128-scalar shared Patch Constant output budget and output non-overlap requirements are not expanded by this instance count. The HS Join Phase program executes the declared number of times per patch, with each instance identified by its 32-bit UINT input register `vJoinInstanceID`.
 
 Note that if the role of an instanced Join Phase program is for each instance to produce a [System Interpreted Value](common-shader-internals.md#system-interpreted-values), say one of the inside [TessFactors](#tessellation-factor-output) for a quad patch per instance, the declarations for each of those outputs would identify the System Interpreted Value being produced, just like any other shader.
 
@@ -342,66 +340,59 @@ Since the Hull Shader has multiple phases, each of which can be instanced (e.g. 
 
 ### DXIL logical interface for hull shaders
 
-<ins><!-- d3d12-review-inline:begin:tessellation:interfaces:3:modified:functions -->A DXIL hull shader has two functions. The control point function is the entry point and runs once per output control point. The [patch constant function](#patch-constant-overview) computes the data for the patch as a whole. Both functions can read the entire input patch, indexing each input by control point and row.<!-- d3d12-review-inline:end:tessellation:interfaces:3:modified:functions --></ins>
+A DXIL hull shader has two functions. The control point function is the entry point and runs once per output control point. The [patch constant function](#patch-constant-overview) computes the data for the patch as a whole. Both functions can read the entire input patch, indexing each input by control point and row.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:interfaces:4:modified:phases -->Unlike [DXBC](#dxbc-hull-processing), DXIL represents the patch constant computation as a single function rather than separate fork and join phases. The driver compiler may split the computation into those phases.<!-- d3d12-review-inline:end:tessellation:interfaces:4:modified:phases --></ins>
+Unlike [DXBC](#dxbc-hull-processing), DXIL represents the patch constant computation as a single function rather than separate fork and join phases. The driver compiler may split the computation into those phases.
 
 <a id="dxil-hull-data-flow"></a>
 
 #### Signatures and data flow
 
-<!-- d3d12-review-alert:begin:tessellation:interfaces:0:authored:hs -->
+| Interface | Representation | Access |
+| --- | --- | --- |
+| Input patch | Input signature for one control point (`HSCPIn`) | Both functions use [`LoadInput`](dxil.md#loadinput) |
+| `SV_OutputControlPointID` | Index outside the signature | The control point function uses [`OutputControlPointID`](dxil.md#outputcontrolpointid) |
+| `SV_PrimitiveID`, `SV_ViewID` | Patch and view identifiers outside the signature | [`PrimitiveID`](dxil.md#primitiveid), [`ViewID`](dxil.md#viewid) |
+| Output patch | Output signature for one control point (`HSCPOut`) | The control point function writes with [`StoreOutput`](dxil.md#storeoutput). The patch constant function reads with [`LoadOutputControlPoint`](dxil.md#loadoutputcontrolpoint). |
+| Patch constants, including tessellation factors | Patch constant signature (`PCOut`) | The patch constant function writes with [`StorePatchConstant`](dxil.md#storepatchconstant). Only [converted DXBC](#dxil-hull-dxbc-conversion) reads these values back with [`LoadPatchConstant`](dxil.md#loadpatchconstant). |
 
-> [!WARNING]
-> **Authored synthesis - human review pending.**
->
-> | Interface | Representation | Access |
-> | --- | --- | --- |
-> | Input patch | Input signature for one control point (`HSCPIn`) | Both functions use [`LoadInput`](dxil.md#loadinput) |
-> | `SV_OutputControlPointID` | Index outside the signature | The control point function uses [`OutputControlPointID`](dxil.md#outputcontrolpointid) |
-> | `SV_PrimitiveID`, `SV_ViewID` | Patch and view identifiers outside the signature | [`PrimitiveID`](dxil.md#primitiveid), [`ViewID`](dxil.md#viewid) |
-> | Output patch | Output signature for one control point (`HSCPOut`) | The control point function writes with [`StoreOutput`](dxil.md#storeoutput). The patch constant function reads with [`LoadOutputControlPoint`](dxil.md#loadoutputcontrolpoint). |
-> | Patch constants, including tessellation factors | Patch constant signature (`PCOut`) | The patch constant function writes with [`StorePatchConstant`](dxil.md#storepatchconstant). Only [converted DXBC](#dxil-hull-dxbc-conversion) reads these values back with [`LoadPatchConstant`](dxil.md#loadpatchconstant). |
-
-<!-- d3d12-review-alert:end:tessellation:interfaces:0:authored:hs -->
-
-<ins><!-- d3d12-review-inline:begin:tessellation:interfaces:1:modified:linkage -->The [domain shader](#dxil-domain-shader-processing) reads the output control points and patch constants through separate [matching signatures](pipeline-state.md#compatibility). Each signature has its own [storage limit](vertex-processing.md#geometry-interface-capacities).<!-- d3d12-review-inline:end:tessellation:interfaces:1:modified:linkage --></ins>
+The [domain shader](#dxil-domain-shader-processing) reads the output control points and patch constants through separate [matching signatures](pipeline-state.md#compatibility). Each signature has its own [storage limit](vertex-processing.md#geometry-interface-capacities).
 
 <a id="dxil-hull-counts"></a>
 
 #### Control point counts
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-profile-counts:0:authored:fragment-prefix -->For DXIL hull shaders, the output control point count is 1 through 32. The <!-- d3d12-review-inline:end:tessellation:STAGES-profile-counts:0:authored:fragment-prefix --></ins><ins><!-- d3d12-review-inline:begin:tessellation:SG1:0:modified:concept -->[cases with zero output control points or no control point phase program](#hull-control-program-presence)<!-- d3d12-review-inline:end:tessellation:SG1:0:modified:concept --></ins><ins><!-- d3d12-review-inline:begin:tessellation:STAGES-profile-counts:0:authored:fragment-middle --> apply only to DXBC hull shaders. DXIL validation permits zero input control point metadata only when the input signature is empty. Input assembler patch topologies always have 1 through 32 control points.<!-- d3d12-review-inline:end:tessellation:STAGES-profile-counts:0:authored:fragment-middle --></ins>
+For DXIL hull shaders, the output control point count is 1 through 32. The [cases with zero output control points or no control point phase program](#hull-control-program-presence) apply only to DXBC hull shaders. DXIL validation permits zero input control point metadata only when the input signature is empty. Input assembler patch topologies always have 1 through 32 control points.
 
 <a id="dxil-hull-properties"></a>
 
 #### Hull shader properties
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:6:modified:revision -->The [DXIL hull shader properties](dxil.md#hull-shader-properties) associate the patch constant function with the hull shader and specify the stage state.<!-- d3d12-review-inline:end:tessellation:destination-20261218:6:modified:revision --></ins>
+The [DXIL hull shader properties](dxil.md#hull-shader-properties) associate the patch constant function with the hull shader and specify the stage state.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:DXIL-HS-properties:2:authored:maxfactor-route -->The hull shader can declare a maximum tessellation factor, but the declaration alone does not enforce the limit. See [Tessellator State Specified Via Hull Shader Declarations](#tessellator-state) and [Declared maximum tessellation factor](#maximum-tessellation-factor).<!-- d3d12-review-inline:end:tessellation:DXIL-HS-properties:2:authored:maxfactor-route --></ins>
+The hull shader can declare a maximum tessellation factor, but the declaration alone does not enforce the limit. See [Tessellator State Specified Via Hull Shader Declarations](#tessellator-state) and [Declared maximum tessellation factor](#maximum-tessellation-factor).
 
 <a id="dxil-hull-dxbc-conversion"></a>
 
 ### DXBC-to-DXIL conversion
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:25:modified:revision -->DXBC-to-DXIL conversion cannot recover the original patch constant function. Instead, instructions of each fork and join phase are 'wrapped' by a loop that iterates the corresponding number of phase-instance-count iterations. Thus, fork/join instance ID becomes the loop induction variable.<!-- d3d12-review-inline:end:tessellation:destination-20261218:25:modified:revision --></ins>
+DXBC-to-DXIL conversion cannot recover the original patch constant function. Instead, instructions of each fork and join phase are 'wrapped' by a loop that iterates the corresponding number of phase-instance-count iterations. Thus, fork/join instance ID becomes the loop induction variable.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:DXIL-HS-pc-intermediates:0 -->`LoadPatchConstant` in the patch constant function is generated only by DXBC-to-DXIL converter, to access DXBC `vpc` registers. The HLSL compiler produces IR that references LLVM IR values directly.<!-- d3d12-review-inline:end:tessellation:DXIL-HS-pc-intermediates:0 --></ins>
+`LoadPatchConstant` in the patch constant function is generated only by DXBC-to-DXIL converter, to access DXBC `vpc` registers. The HLSL compiler produces IR that references LLVM IR values directly.
 
 <a id="tessellation-factor-output"></a>
 
 ### Tessellation factor output
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:17:modified:revision -->The [hull shader](#hull-shader) outputs up to six tessellation factors (TessFactors) as system-interpreted patch constants. The fixed-function tessellator consumes the final factors, including explicit inside factors for triangle and quad patches rather than scale values.<!-- d3d12-review-inline:end:tessellation:destination-20261218:17:modified:revision --></ins>
+The [hull shader](#hull-shader) outputs up to six tessellation factors (TessFactors) as system-interpreted patch constants. The fixed-function tessellator consumes the final factors, including explicit inside factors for triangle and quad patches rather than scale values.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:18:modified:revision -->HLSL helpers can derive inside factors from edge factors by taking the minimum, maximum or average and optionally applying a scale. They can also adjust low factors to prevent popping and round factors for the partitioning mode. In DXBC the compiler generates this code in the fork phase, the join phase or both.<!-- d3d12-review-inline:end:tessellation:destination-20261218:18:modified:revision --></ins>
+HLSL helpers can derive inside factors from edge factors by taking the minimum, maximum or average and optionally applying a scale. They can also adjust low factors to prevent popping and round factors for the partitioning mode. In DXBC the compiler generates this code in the fork phase, the join phase or both.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:19:modified:revision -->For a quad, a one-axis reduction combines all four edge factors into one inside factor for both directions. A two-axis reduction combines the `V == 0` and `V == 1` edges for the **U** direction and the `U == 0` and `U == 1` edges for the **V** direction.<!-- d3d12-review-inline:end:tessellation:destination-20261218:19:modified:revision --></ins>
+For a quad, a one-axis reduction combines all four edge factors into one inside factor for both directions. A two-axis reduction combines the `V == 0` and `V == 1` edges for the **U** direction and the `U == 0` and `U == 1` edges for the **V** direction.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:20:modified:revision -->The generated shader code also outputs intermediate values for the [domain shader](#domain-shader), up to 12 additional values for a quad patch. For example, the ratio of unrounded to rounded factors can be used for blending with pow2 partitioning.<!-- d3d12-review-inline:end:tessellation:destination-20261218:20:modified:revision --></ins>
+The generated shader code also outputs intermediate values for the [domain shader](#domain-shader), up to 12 additional values for a quad patch. For example, the ratio of unrounded to rounded factors can be used for blending with pow2 partitioning.
 
-Further information about how Tessellation Factors are interpreted is in [TessFactor Interpretation](#tessellation-factor-interpretation). <ins><!-- d3d12-review-inline:begin:tessellation:architecture:1:authored:views -->To keep [topology consistent across views](vertex-processing.md#geometry-view-tessellation), compute the same tessellation factors for every view.<!-- d3d12-review-inline:end:tessellation:architecture:1:authored:views --></ins>
+Further information about how Tessellation Factors are interpreted is in [TessFactor Interpretation](#tessellation-factor-interpretation). To keep [topology consistent across views](vertex-processing.md#geometry-view-tessellation), compute the same tessellation factors for every view.
 
 <a id="tri-tessellation-factors"></a>
 
@@ -415,7 +406,7 @@ The second component provides the TessFactor for the V==0 edge of the patch.
 
 The third component provides the TessFactor for the W==0 edge of the patch.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.10.2:4 -->In DXBC, the above hardware/system interpreted values must be declared in the same component of 3 consecutive registers (since indexing is on that axis).<!-- d3d12-review-inline:end:tessellation:STAGES-10.10.2:4 --></ins>
+In DXBC, the above hardware/system interpreted values must be declared in the same component of 3 consecutive registers (since indexing is on that axis).
 
 **float SV_InsideTessFactor**
 
@@ -437,7 +428,7 @@ The fourth component provides the TessFactor for the V==1 edge of the patch.
 
 The ordering of the edges is clockwise, starting from the U==0 edge (visualized as the "left" edge of the patch).
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.10.3:6 -->In DXBC, the above hardware/system interpreted values must be declared in the same component of 4 consecutive registers (since indexing is on that axis).<!-- d3d12-review-inline:end:tessellation:STAGES-10.10.3:6 --></ins>
+In DXBC, the above hardware/system interpreted values must be declared in the same component of 4 consecutive registers (since indexing is on that axis).
 
 **float2 SV_InsideTessFactor**
 
@@ -455,7 +446,7 @@ The first component determines the line density (how many tessellated parallel l
 
 The second component determines the line detail (how finely tessellated each of the parallel lines is, in the U direction over the patch area).
 
-<ins><!-- d3d12-review-inline:begin:tessellation:STAGES-10.10.4:3 -->In DXBC, the above hardware/system interpreted values must be declared in the same component of 2 consecutive registers (since indexing is on that axis).<!-- d3d12-review-inline:end:tessellation:STAGES-10.10.4:3 --></ins>
+In DXBC, the above hardware/system interpreted values must be declared in the same component of 2 consecutive registers (since indexing is on that axis).
 
 IsoLines are discussed further in [IsoLines](#isolines).
 
@@ -467,27 +458,27 @@ The Hull Shader output Patch Constant data appears as 32 vec4 elements. The plac
 
 Shader indexing of the Patch Constant data across the 32 vec4 elements is restricted, due to the limitations of a particular hardware implementation, as follows:
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:21:modified:revision -->Indexing ranges declared by [`dcl_indexRange minReg, count`](dxbc.md#inst_indexRange) on patch constant registers must not cross the start or end of any group of hardware TessFactors.<!-- d3d12-review-inline:end:tessellation:destination-20261218:21:modified:revision --></ins>
+Indexing ranges declared by [`dcl_indexRange minReg, count`](dxbc.md#inst_indexRange) on patch constant registers must not cross the start or end of any group of hardware TessFactors.
 
 <a id="maximum-tessellation-factor"></a>
 
 #### Declared maximum tessellation factor
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:22:modified:revision -->A DXBC hull shader can optionally declare a single float32 [MaxTessFactor](dxbc.md#inst_DCL_MAX_TESSFACTOR) in the range [1, 64]. For DXIL, see [hull shader properties](dxil.md#hull-shader-properties).<!-- d3d12-review-inline:end:tessellation:destination-20261218:22:modified:revision --></ins>
+A DXBC hull shader can optionally declare a single float32 [MaxTessFactor](dxbc.md#inst_DCL_MAX_TESSFACTOR) in the range [1, 64]. For DXIL, see [hull shader properties](dxil.md#hull-shader-properties).
 
 This MaxTessFactor [declaration](dxbc.md#inst_DCL_MAX_TESSFACTOR) is useful when the application knows the maximum amount of tessellation it could possibly ask for through the TessFactor values it will output from the Hull Shader. Communicating this knowledge to the device allows it to optionally take advantage and perform better scheduling of resources on the GPU.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:23:modified:revision -->When a maximum is declared, the HLSL compiler must generate code to clamp all `SV_TessFactor` and `SV_InsideTessFactor` outputs to that maximum as the last step in their calculation.<!-- d3d12-review-inline:end:tessellation:destination-20261218:23:modified:revision --></ins>
+When a maximum is declared, the HLSL compiler must generate code to clamp all `SV_TessFactor` and `SV_InsideTessFactor` outputs to that maximum as the last step in their calculation.
 
 If HLSL fails to enforce the MaxTessFactor when it is declared (by clamping the HS output TessFactors), and a TessFactor larger than MaxTessFactor arrives at the Tessellator, the Tessellator’s behavior is undefined. Hitting this undefined situation is a Microsoft HLSL compiler (or driver compiler) bug, not the fault of the shader author or hardware.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:24:modified:revision -->The tessellator independently applies the [hardware clamping and rounding rules](#edge-factor-clamping).<!-- d3d12-review-inline:end:tessellation:destination-20261218:24:modified:revision --></ins>
+The tessellator independently applies the [hardware clamping and rounding rules](#edge-factor-clamping).
 
 <a id="fixed-function-tessellator"></a>
 
 ## Fixed-function tessellator
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:26:modified:revision -->The fixed-function tessellator takes floating point TessFactors and generates two outputs for a triangle, quad or [isoline](#isolines) domain:<!-- d3d12-review-inline:end:tessellation:destination-20261218:26:modified:revision --></ins>
+The fixed-function tessellator takes floating point TessFactors and generates two outputs for a triangle, quad or [isoline](#isolines) domain:
 
 - A set of domain points - UV for isoLine or quad domains and UVW (barycentric) for a tri domain. Each of these domain points is input to its own Domain Shader invocation. Each Domain Shader invocation also sees shared input of all the [Hull Shader](#hull-shader) output data.
 
@@ -501,7 +492,7 @@ Note the domains are defined such that for isoLines and quads, the V direction i
 
 ### TessFactor Interpretation
 
-The TessFactor (TF) number space roughly corresponds to how many line segments there are on the corresponding edge. This isn’t a precise definition of the number of segments because different tessellation modes snap to different numbers of segments <ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:51:modified:revision -->([integer](#integer-partitioning), [pow2](#pow2-partitioning), [fractional even](#fractional-even) and [fractional odd](#fractional-odd))<!-- d3d12-review-inline:end:tessellation:destination-20261218:51:modified:revision --></ins>.
+The TessFactor (TF) number space roughly corresponds to how many line segments there are on the corresponding edge. This isn’t a precise definition of the number of segments because different tessellation modes snap to different numbers of segments ([integer](#integer-partitioning), [pow2](#pow2-partitioning), [fractional even](#fractional-even) and [fractional odd](#fractional-odd)).
 
 <a id="tessellation-reference-code"></a>
 
@@ -527,7 +518,7 @@ The following describes the float32 patch edge TessFactor range that the hardwar
 
 <a id="tessellation-culling"></a>
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:36:modified:revision -->If any edge TessFactor is nonpositive or NaN, the tessellator culls the patch. For isolines this test applies to both line density and line detail. A culled patch produces no domain shader invocations or subsequent pipeline work.<!-- d3d12-review-inline:end:tessellation:destination-20261218:36:modified:revision --></ins>
+If any edge TessFactor is nonpositive or NaN, the tessellator culls the patch. For isolines this test applies to both line density and line detail. A culled patch produces no domain shader invocations or subsequent pipeline work.
 
 Otherwise, hardware must clamp each edge input TessFactor to the range specified below.
 
@@ -545,7 +536,7 @@ For IsoLines, the LineDensity Tessfactor (which is how many constant V iso-lines
 
 In addition to patch edge TessFactors, hardware will be given inside TessFactors from the Hull Shader. There are two inside TessFactors for quad patches (U and V axes), and one inside TessFactor for tri patches.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:37:modified:revision -->The tessellator applies the following bounds to the final inside TessFactors from the hull shader:<!-- d3d12-review-inline:end:tessellation:destination-20261218:37:modified:revision --></ins>
+The tessellator applies the following bounds to the final inside TessFactors from the hull shader:
 
 ```cpp
     // Compute HWInsideTessFactorU/V for quad patch (similar tri patch case has only one axis),
@@ -607,9 +598,9 @@ In addition to patch edge TessFactors, hardware will be given inside TessFactors
 
 The isoLine domain is a specialized form of the quad domain. It is the only domain that can produce tessellated lines. For isoLines, the U direction over a quad domain is the direction tessellated lines are drawn (lines of constant V). There are two [TessFactor](#isoline-tessellation-factors) values:
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:27:modified:revision -->The first is the line density, which is always rounded up to an integer and determines how many U-parallel tessellated line segments to generate across the V direction. The spacing of these line segments across V is uniform, starting at V=0. So if the line density is 1, a single tessellated line is generated from (U=0,V=0) to (U=1,V=0). If the line density is 2, the first tessellated line is generated from (0,0) to (1,0) and the second tessellated line is generated from (0,0.5)-(1,0.5). Notice that no line is ever generated at V=1.<!-- d3d12-review-inline:end:tessellation:destination-20261218:27:modified:revision --></ins>
+The first is the line density, which is always rounded up to an integer and determines how many U-parallel tessellated line segments to generate across the V direction. The spacing of these line segments across V is uniform, starting at V=0. So if the line density is 1, a single tessellated line is generated from (U=0,V=0) to (U=1,V=0). If the line density is 2, the first tessellated line is generated from (0,0) to (1,0) and the second tessellated line is generated from (0,0.5)-(1,0.5). Notice that no line is ever generated at V=1.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:28:modified:revision -->The second TessFactor is the line detail, determining how much to tessellate each line of constant V. It uses the same [partitioning modes](#tessellation-factor-interpretation) as an edge of a triangle or quad.<!-- d3d12-review-inline:end:tessellation:destination-20261218:28:modified:revision --></ins>
+The second TessFactor is the line detail, determining how much to tessellate each line of constant V. It uses the same [partitioning modes](#tessellation-factor-interpretation) as an edge of a triangle or quad.
 
 <a id="tessellation-pattern"></a>
 
@@ -629,7 +620,7 @@ The boundaries of the patch transition between the inside TessFactor(s) and each
 
 - Since tessellation is symmetric about edges, geometry is always introduced by splitting 2 existing mirrored points across an axis into 4
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:29:modified:revision -->The number of segments along an axis increases by two at a time, starting at one for fractional odd partitioning or two for fractional even partitioning.<!-- d3d12-review-inline:end:tessellation:destination-20261218:29:modified:revision --></ins>
+The number of segments along an axis increases by two at a time, starting at one for fractional odd partitioning or two for fractional even partitioning.
 
 <a id="fractional-odd"></a>
 
@@ -795,13 +786,13 @@ For integer partitioning, TessFactor range is [1 ... 64] (fractions rounded up).
 
 #### Pow2 Partitioning
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:31:modified:revision -->For pow2 partitioning, the application or HLSL compiler rounds factors in the range [1, 64] up to a power of two: 1, 2, 4, 8, 16, 32 or 64. Hardware processes the resulting factors as integers. [Isoline density](#isolines) always uses integer partitioning.<!-- d3d12-review-inline:end:tessellation:destination-20261218:31:modified:revision --></ins>
+For pow2 partitioning, the application or HLSL compiler rounds factors in the range [1, 64] up to a power of two: 1, 2, 4, 8, 16, 32 or 64. Hardware processes the resulting factors as integers. [Isoline density](#isolines) always uses integer partitioning.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:32:modified:revision -->For example, the [reference helper](#tessellation-reference-code) computes the average for a quad’s inside factor from the edge factors before power-of-two rounding. Averaging the rounded edge factors can give a different result.<!-- d3d12-review-inline:end:tessellation:destination-20261218:32:modified:revision --></ins>
+For example, the [reference helper](#tessellation-reference-code) computes the average for a quad’s inside factor from the edge factors before power-of-two rounding. Averaging the rounded edge factors can give a different result.
 
 ##### Example: displacement mapping
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:33:modified:revision -->To reduce vertex swimming and popping as edge factors increase, this example uses pow2 partitioning with maximum reduction and no downscaling to determine a single inside factor.<!-- d3d12-review-inline:end:tessellation:destination-20261218:33:modified:revision --></ins>
+To reduce vertex swimming and popping as edge factors increase, this example uses pow2 partitioning with maximum reduction and no downscaling to determine a single inside factor.
 
 - For quads, choosing a single inside TessFactor instead of 2 ensures that points on patch inside always show up bisecting an edge, and once they show up they don’t move. This property always holds for tri patches, which only support a single inside TessFactor.
 
@@ -823,7 +814,7 @@ For integer partitioning, TessFactor range is [1 ... 64] (fractions rounded up).
 
 ### Primitive Ordering
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:34:modified:revision -->The order that points/lines/triangles and their vertices are produced must be invariant between similar tessellator invocations on the same device, but no explicit order is prescribed. A strict requirement is that all geometry for a given patch flows down the pipeline before any geometry for subsequent patches.<!-- d3d12-review-inline:end:tessellation:destination-20261218:34:modified:revision --></ins>
+The order that points/lines/triangles and their vertices are produced must be invariant between similar tessellator invocations on the same device, but no explicit order is prescribed. A strict requirement is that all geometry for a given patch flows down the pipeline before any geometry for subsequent patches.
 
 Suppose the rasterizer is the next active stage in the pipeline after tessellation, and there are vertex attributes that are declared in the Pixel Shader with constant interpolation. The leading vertex, used to provide the constant attribute for any individual line or triangle, can be any of the vertices in the line or triangle (albeit repeatable for a given patch and tessellator configuration on a device).
 
@@ -831,7 +822,7 @@ Suppose the rasterizer is the next active stage in the pipeline after tessellati
 
 ### Tessellator PrimitiveID
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:35:modified:revision -->When a patch topology is used, [PrimitiveID](vertex-processing.md#primitive-id) identifies which patch in the `Draw*` call is being processed, starting from the Hull Shader onward. Even though tessellation may produce multiple points/lines/triangles, for a given patch, all of the primitives generated for it have the same PrimitiveID.<!-- d3d12-review-inline:end:tessellation:destination-20261218:35:modified:revision --></ins>
+When a patch topology is used, [PrimitiveID](vertex-processing.md#primitive-id) identifies which patch in the `Draw*` call is being processed, starting from the Hull Shader onward. Even though tessellation may produce multiple points/lines/triangles, for a given patch, all of the primitives generated for it have the same PrimitiveID.
 
 <a id="tessellation-watertightness"></a>
 
@@ -847,11 +838,11 @@ Having clean parameterization means that DS authors can write domain point evalu
 
 ### Tessellation Precision
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:38:modified:revision -->After [edge](#edge-factor-clamping) and [inside](#inside-factor-clamping) clamping and any required integer rounding, the tessellator converts the factors to fixed point with 16 fractional bits, rounding to nearest even.<!-- d3d12-review-inline:end:tessellation:destination-20261218:38:modified:revision --></ins> Once the final TessFactors have been converted to fixed point, all remaining tessellator arithmetic (computing domain locations), is performed using fixed point arithmetic with 16 bits of fraction. The last step in domain point coordinate calculation is to convert the coordinates back to float32 for input to the Domain Shader.
+After [edge](#edge-factor-clamping) and [inside](#inside-factor-clamping) clamping and any required integer rounding, the tessellator converts the factors to fixed point with 16 fractional bits, rounding to nearest even. Once the final TessFactors have been converted to fixed point, all remaining tessellator arithmetic (computing domain locations), is performed using fixed point arithmetic with 16 bits of fraction. The last step in domain point coordinate calculation is to convert the coordinates back to float32 for input to the Domain Shader.
 
 The fact that output U/V/W domain coordinates have been quantized to 16 bit fixed point means there is a uniform spacing of representable values across the [0...1] range. This uniform spacing facilitates the symmetry and watertightness issues discussed above.
 
-Due to the fixed point arithmetic involved, it is possible for the tessellator to produce degenerate lines or triangles, where each vertex has identical domain coordinates. <ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:39:modified:revision -->For rasterization, see [degenerate primitives](rasterization.md#degenerate-primitives), [line modes](rasterization.md#line-mode-selection) for lines and [conservative rasterization](rasterization.md#conservative) for triangles.<!-- d3d12-review-inline:end:tessellation:destination-20261218:39:modified:revision --></ins> If the Geometry Shader and/or Stream Output are enabled, the degenerate primitives will appear, and it is the application’s responsibility to be robust to this. For example, Geometry Shader code could check for and discard degenerates if that turns out to be the only way to avoid the algorithm being used from falling over on the degenerate input.
+Due to the fixed point arithmetic involved, it is possible for the tessellator to produce degenerate lines or triangles, where each vertex has identical domain coordinates. For rasterization, see [degenerate primitives](rasterization.md#degenerate-primitives), [line modes](rasterization.md#line-mode-selection) for lines and [conservative rasterization](rasterization.md#conservative) for triangles. If the Geometry Shader and/or Stream Output are enabled, the degenerate primitives will appear, and it is the application’s responsibility to be robust to this. For example, Geometry Shader code could check for and discard degenerates if that turns out to be the only way to avoid the algorithm being used from falling over on the degenerate input.
 
 If the Tessellator’s output primitive is points (as opposed to triangles or lines), this scenario requires only unique points within a patch to be generated. The one exception is that points on the threshold of merging, if TessFactors were to incrementally decrease, may appear in the system as duplicated points
 (with the same U/V coords) in an implementation-dependent way.
@@ -865,11 +856,11 @@ If the Tessellator’s output primitive is points (as opposed to triangles or li
 
 ### Domain shader invocation and inputs
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:41:modified:revision -->The domain shader evaluates the patch once for each domain location generated by the [tessellator](#fixed-function-tessellator) and produces a vertex. Each invocation can read all control points and patch constants output by the [hull shader](#hull-shader).<!-- d3d12-review-inline:end:tessellation:destination-20261218:41:modified:revision --></ins>
+The domain shader evaluates the patch once for each domain location generated by the [tessellator](#fixed-function-tessellator) and produces a vertex. Each invocation can read all control points and patch constants output by the [hull shader](#hull-shader).
 
 <a id="domain-system-values"></a>
 
-<ins><!-- d3d12-review-inline:begin:tessellation:domain-input:0:modified:coordinates -->`SV_DomainLocation` gives the coordinates of the point to evaluate within the patch. It has two float32 components `(u, v)` for quad and isoline domains and three float32 barycentric coordinates `(u, v, w)` for a triangle domain. `SV_PrimitiveID` identifies the patch.<!-- d3d12-review-inline:end:tessellation:domain-input:0:modified:coordinates --></ins>
+`SV_DomainLocation` gives the coordinates of the point to evaluate within the patch. It has two float32 components `(u, v)` for quad and isoline domains and three float32 barycentric coordinates `(u, v, w)` for a triangle domain. `SV_PrimitiveID` identifies the patch.
 
 [InstanceID](vertex-processing.md#instance-id) and [VertexID](vertex-processing.md#vertex-id) can be input as long as the Hull Shader outputs these values (per-Control Point).
 
@@ -878,14 +869,14 @@ If the Tessellator’s output primitive is points (as opposed to triangles or li
 
 ### DXBC logical interface for domain shaders
 
-<ins><!-- d3d12-review-inline:begin:tessellation:opcode-index:1:modified:domain -->The [DXBC instruction index](dxbc.md#opcode-index) identifies the instructions available to domain shaders.<!-- d3d12-review-inline:end:tessellation:opcode-index:1:modified:domain --></ins>
+The [DXBC instruction index](dxbc.md#opcode-index) identifies the instructions available to domain shaders.
 
 The following registers are available in the `ds_5_0` model.
 
 | Register Type | Count | r/w | Dimension | Indexable by `r#` | Defaults | Requires DCL |
 | --- | --- | --- | --- | --- | --- | --- |
 | 32-bit Input Control Points (`vcp[vertex][element]`) | 32, see [control point and patch constant inputs](#domain-cp-pc-inputs) | r | `4(component)*32(element)*32(vert)` | Y | None | Y |
-| 32-bit Input Patch Constants (<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:1:modified:revision -->`vpc[element]`<!-- d3d12-review-inline:end:tessellation:destination-20261218:1:modified:revision --></ins>) | 32, see [control point and patch constant inputs](#domain-cp-pc-inputs) | r | 4 | Y | None | Y |
+| 32-bit Input Patch Constants (`vpc[element]`) | 32, see [control point and patch constant inputs](#domain-cp-pc-inputs) | r | 4 | Y | None | Y |
 | 32-bit [domain location](#domain-system-values) (`vDomain.xy` or `vDomain.xyz`) | 1 | r | 3 | N | n/a | Y |
 | 32-bit UINT Input PrimitiveID (`vPrim`) | 1 | r | 1 | N | n/a | Y |
 | **Output Registers:** |  |  |  |  |  |  |
@@ -893,38 +884,31 @@ The following registers are available in the `ds_5_0` model.
 
 <a id="domain-cp-pc-inputs"></a>
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:46:modified:revision -->**Control point and patch constant inputs.** The domain shader sees the hull shader’s output control points in `vcp` registers and patch constants in `vpc` registers.<!-- d3d12-review-inline:end:tessellation:destination-20261218:46:modified:revision --></ins>
+**Control point and patch constant inputs.** The domain shader sees the hull shader’s output control points in `vcp` registers and patch constants in `vpc` registers.
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:47:modified:revision -->To read [tessellation factors](#tessellation-factor-output), the domain shader must match the hull shader’s declarations, such as `SV_TessFactor`, on the corresponding `vpc` inputs.<!-- d3d12-review-inline:end:tessellation:destination-20261218:47:modified:revision --></ins>
+To read [tessellation factors](#tessellation-factor-output), the domain shader must match the hull shader’s declarations, such as `SV_TessFactor`, on the corresponding `vpc` inputs.
 
 #### DXBC domain location
 
-<ins><!-- d3d12-review-inline:begin:tessellation:domain-input:1:modified:register -->The tessellator supplies the [domain location](#domain-system-values) in the dedicated input register `vDomain`.<!-- d3d12-review-inline:end:tessellation:domain-input:1:modified:register --></ins>
+The tessellator supplies the [domain location](#domain-system-values) in the dedicated input register `vDomain`.
 
 <a id="dxil-domain-shader-processing"></a>
 
 ### DXIL logical interface for domain shaders
 
-<ins><!-- d3d12-review-inline:begin:tessellation:destination-20261218:42:authored:revision -->The [domain shader properties](dxil.md#domain-shader-properties) specify the domain and input control point count. See [pipeline compatibility](pipeline-state.md#compatibility) for matching these properties and the control point and patch constant interfaces to the hull shader.<!-- d3d12-review-inline:end:tessellation:destination-20261218:42:authored:revision --></ins>
+The [domain shader properties](dxil.md#domain-shader-properties) specify the domain and input control point count. See [pipeline compatibility](pipeline-state.md#compatibility) for matching these properties and the control point and patch constant interfaces to the hull shader.
 
-<!-- d3d12-review-alert:begin:tessellation:interfaces:2:authored:ds -->
-
-> [!WARNING]
-> **Authored synthesis - human review pending.**
->
-> | Interface | Representation | Access |
-> | --- | --- | --- |
-> | [Hull shader output control points](#dxil-hull-data-flow) | Input signature for one control point (`DSCPIn`) | [`LoadInput`](dxil.md#loadinput) with a control point index |
-> | Patch constants | Patch constant signature (`DSIn`) | [`LoadPatchConstant`](dxil.md#loadpatchconstant) |
-> | `SV_DomainLocation` | [Domain coordinates](#domain-system-values) outside the signature | [`DomainLocation`](dxil.md#domainlocation) |
-> | `SV_PrimitiveID`, `SV_ViewID` | Patch and view identifiers outside the signature | [`PrimitiveID`](dxil.md#primitiveid), [`ViewID`](dxil.md#viewid) |
-> | Vertex attributes | Output signature (`DSOut`) | [`StoreOutput`](dxil.md#storeoutput) |
-
-<!-- d3d12-review-alert:end:tessellation:interfaces:2:authored:ds -->
+| Interface | Representation | Access |
+| --- | --- | --- |
+| [Hull shader output control points](#dxil-hull-data-flow) | Input signature for one control point (`DSCPIn`) | [`LoadInput`](dxil.md#loadinput) with a control point index |
+| Patch constants | Patch constant signature (`DSIn`) | [`LoadPatchConstant`](dxil.md#loadpatchconstant) |
+| `SV_DomainLocation` | [Domain coordinates](#domain-system-values) outside the signature | [`DomainLocation`](dxil.md#domainlocation) |
+| `SV_PrimitiveID`, `SV_ViewID` | Patch and view identifiers outside the signature | [`PrimitiveID`](dxil.md#primitiveid), [`ViewID`](dxil.md#viewid) |
+| Vertex attributes | Output signature (`DSOut`) | [`StoreOutput`](dxil.md#storeoutput) |
 
 <a id="programmable-geometry-driver"></a>
 <a id="driver-responsibilities"></a>
 
 ## Hull and domain shader creation DDIs
 
-<ins><!-- d3d12-review-inline:begin:tessellation:PC-stage-creation-owner:0:authored:driver-route -->See [driver shader objects](pipeline-state.md#driver-shader-objects) and [device slots](pipeline-state.md#driver-object-slots).<!-- d3d12-review-inline:end:tessellation:PC-stage-creation-owner:0:authored:driver-route --></ins>
+See [driver shader objects](pipeline-state.md#driver-shader-objects) and [device slots](pipeline-state.md#driver-object-slots).

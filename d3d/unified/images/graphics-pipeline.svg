@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="536" viewBox="0 0 800 536" role="img" aria-labelledby="title desc">
+  <title id="title">Vertex and mesh paths through the graphics pipeline</title>
+  <desc id="desc">A draw uses the input assembler and vertex shader, optionally followed by tessellation and a geometry shader. Stream output can capture the last active stage on this path with or without rasterization. DispatchMesh uses an optional amplification shader followed by a mesh shader. Either path can feed the rasterizer, optional pixel shader and output merger.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#34485a"/>
+    </marker>
+  </defs>
+  <rect width="800" height="536" fill="white"/>
+  <g font-family="sans-serif" font-size="17" text-anchor="middle" fill="#172b3b">
+    <g font-weight="bold" font-size="20">
+      <text x="252" y="30">Vertex path</text>
+      <text x="652" y="30">Mesh path</text>
+    </g>
+    <text x="252" y="55">DrawInstanced / DrawIndexedInstanced</text>
+    <text x="652" y="55">DispatchMesh</text>
+    <g fill="#e7f3fb" stroke="#165a88" stroke-width="2">
+      <rect x="146" y="74" width="212" height="40"/>
+      <rect x="146" y="134" width="212" height="40" rx="12"/>
+      <rect x="534" y="276" width="236" height="40" rx="12"/>
+      <rect x="294" y="364" width="212" height="40"/>
+      <rect x="294" y="484" width="212" height="40"/>
+    </g>
+    <g fill="#f8fafc" stroke="#506679" stroke-width="2" stroke-dasharray="6 4">
+      <rect x="18" y="194" width="468" height="62" rx="10"/>
+      <rect x="146" y="276" width="212" height="40" rx="12"/>
+      <rect x="534" y="194" width="236" height="62" rx="12"/>
+      <rect x="18" y="364" width="196" height="40"/>
+      <rect x="294" y="424" width="212" height="40" rx="12"/>
+    </g>
+    <g fill="none" stroke="#34485a" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M252,60 V72"/>
+      <path d="M252,115 V132"/>
+      <path d="M252,175 V192"/>
+      <path d="M252,257 V274"/>
+      <path d="M652,60 V192"/>
+      <path d="M652,257 V274"/>
+      <path d="M252,317 V340 H116 V362"/>
+      <path d="M252,340 H350 V362"/>
+      <path d="M652,317 V340 H450 V362"/>
+      <path d="M400,405 V422"/>
+      <path d="M400,465 V482"/>
+      <path d="M507,384 H556 V504 H508"/>
+    </g>
+    <circle cx="252" cy="340" r="3.5" fill="#34485a"/>
+    <text x="252" y="100">Input assembler</text>
+    <text x="252" y="160">Vertex shader</text>
+    <text x="252" y="218" font-weight="bold">Tessellation</text>
+    <text x="252" y="242">Hull shader &#8594; Tessellator &#8594; Domain shader</text>
+    <text x="252" y="302">Geometry shader</text>
+    <text x="652" y="231">Amplification shader</text>
+    <text x="652" y="302">Mesh shader</text>
+    <text x="116" y="390">Stream output</text>
+    <text x="400" y="390">Rasterizer</text>
+    <text x="400" y="450">Pixel shader</text>
+    <text x="400" y="510">Output merger</text>
+    <text x="571" y="450" text-anchor="start">No pixel shader</text>
+    <path d="M24,450 H66" stroke="#506679" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="78" y="456" text-anchor="start">Optional stage</text>
+  </g>
+</svg>
